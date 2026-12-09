@@ -26,7 +26,7 @@
             {
                 <article class="news-card">
                     <div class="news-date"><span>@story.Year</span><i></i></div>
-                    <div class="news-content"><p class="news-kicker">GOTO++ <span>·</span> ACTUALITÉS</p><h2>@story.Title</h2><p>@story.Summary</p></div>
+                    <div class="news-content"><p class="news-kicker">GOTO++ <span>·</span> ACTUALITÉS</p><h2>@story.Title</h2><p>@story.Summary</p>@if (!string.IsNullOrWhiteSpace(story.InternalLink)) { <a class="news-read-more" href="@story.InternalLink">Lire la nouvelle <span aria-hidden="true">↗</span></a> }</div>
                     <div class="news-glyph" aria-hidden="true">↗</div>
                 </article>
             }
@@ -47,9 +47,10 @@
             .Select(item => new NewsStory(
                 item.Element("title")?.Value.Trim() ?? "Nouvelle",
                 Regex.Match(item.Element("pubDate")?.Value ?? string.Empty, @"\b\d{4}\b").Value,
-                item.Element("description")?.Value.Trim() ?? string.Empty))
+                item.Element("description")?.Value.Trim() ?? string.Empty,
+                item.Element("link")?.Value.Trim() is { } link && link.StartsWith('/') ? link : null))
             .ToArray() ?? [];
     }
 
-    private sealed record NewsStory(string Title, string Year, string Summary);
+    private sealed record NewsStory(string Title, string Year, string Summary, string? InternalLink);
 }
