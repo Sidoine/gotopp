@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   cli:
@@ -81,6 +81,42 @@ jobs:
           path: vscode-gotopp/*.vsix
           if-no-files-found: error
           retention-days: 30
+
+  publish-downloads:
+    name: Publish stable download links
+    if: github.ref == 'refs/heads/master' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    needs: [cli, vscode-extension]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: gotosharp-*
+          path: release-assets
+          merge-multiple: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: gotopp-vscode-extension
+          path: release-assets/vscode
+      - name: Rename executables for direct downloads
+        shell: bash
+        run: |
+          mkdir -p assets
+          cp release-assets/gotosharp-win-x64/GotoSharp.exe assets/GotoSharp-win-x64.exe
+          cp release-assets/gotosharp-linux-x64/GotoSharp assets/GotoSharp-linux-x64
+          cp release-assets/gotosharp-linux-arm64/GotoSharp assets/GotoSharp-linux-arm64
+          cp release-assets/gotosharp-osx-x64/GotoSharp assets/GotoSharp-osx-x64
+          cp release-assets/gotosharp-osx-arm64/GotoSharp assets/GotoSharp-osx-arm64
+          cp release-assets/vscode/*.vsix assets/gotopp-language-support.vsix
+      - name: Create or update continuous release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view continuous >/dev/null 2>&1; then
+            gh release upload continuous assets/* --clobber
+            gh release edit continuous --title "GOTO++ — dernière version" --notes "Téléchargements continus du compilateur GOTO++ et de l’extension VS Code, construits depuis la branche master."
+          else
+            gh release create continuous assets/* --target "$GITHUB_SHA" --title "GOTO++ — dernière version" --notes "Téléchargements continus du compilateur GOTO++ et de l’extension VS Code, construits depuis la branche master." --prerelease
+          fi
 
   website:
     name: Build website

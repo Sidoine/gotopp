@@ -1,0 +1,44 @@
+@page "/telechargements"
+
+<PageTitle>Téléchargements — GOTO++</PageTitle>
+
+<main class="downloads-site">
+    <SiteHeader />
+    <section class="downloads-intro">
+        <p class="eyebrow">OUTILS GOTO++</p>
+        <h1>À vos téléchargements.</h1>
+        <p>Récupérez l’interpréteur autonome ou ajoutez la coloration et l’assistance GOTO++ à Visual Studio Code.</p>
+    </section>
+
+    <section class="download-grid" aria-label="Outils à télécharger">
+        <article class="download-card">
+            <div class="download-icon" aria-hidden="true">&gt;_</div>
+            <p class="download-kicker">INTERPRÉTEUR · VERSION CONTINUE</p>
+            <h2>Outil en ligne de commande</h2>
+            <p>Un exécutable autonome, sans installation de .NET. Choisissez le fichier adapté à votre système.</p>
+            <div class="download-links">
+                <a href="https://github.com/Sidoine/gotopp/releases/download/continuous/GotoSharp-win-x64.exe">Windows · x64 <span>↓</span></a>
+                <a href="https://github.com/Sidoine/gotopp/releases/download/continuous/GotoSharp-linux-x64">Linux · x64 <span>↓</span></a>
+                <a href="https://github.com/Sidoine/gotopp/releases/download/continuous/GotoSharp-linux-arm64">Linux · ARM64 <span>↓</span></a>
+                <a href="https://github.com/Sidoine/gotopp/releases/download/continuous/GotoSharp-osx-x64">macOS · Intel <span>↓</span></a>
+                <a href="https://github.com/Sidoine/gotopp/releases/download/continuous/GotoSharp-osx-arm64">macOS · Apple Silicon <span>↓</span></a>
+            </div>
+            <p class="download-note">Sur Linux et macOS, rendez le fichier exécutable avec <code>chmod +x</code>.</p>
+        </article>
+
+        <article class="download-card extension-card">
+            <div class="download-icon extension-icon" aria-hidden="true">{} </div>
+            <p class="download-kicker">EXTENSION · VISUAL STUDIO CODE</p>
+            <h2>Écrivez du GOTO++ dans VS Code</h2>
+            <p>Coloration syntaxique, diagnostics et complétion, avec le serveur de langage inclus dans le paquet.</p>
+            <a class="download-primary" href="https://github.com/Sidoine/gotopp/releases/download/continuous/gotopp-language-support.vsix">Télécharger l’extension <span>↓</span></a>
+            <p class="download-note">Dans VS Code, ouvrez la palette de commandes et choisissez « Extensions: Install from VSIX… ».</p>
+        </article>
+    </section>
+
+    <div class="downloads-release-link">
+        <span>Les fichiers sont générés automatiquement à chaque publication sur la branche principale.</span>
+        <a href="https://github.com/Sidoine/gotopp/releases/tag/continuous" target="_blank" rel="noreferrer">Notes et détails de la version ↗</a>
+    </div>
+    <footer class="site-footer"><a href="/" class="footer-brand">GOTO++ <span>·</span> Téléchargements</a><a href="/documentation/ligne-de-commande">Guide de l’interpréteur →</a></footer>
+</main>
