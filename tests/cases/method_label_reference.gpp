@@ -1,0 +1,14 @@
+troupeau MonTroupeau
+	pingouin Albert
+	pingouin Bertrand
+	pingouin Glagla
+fintroupeau
+MonTroupeau Bof
+Bof@Glagla=%3MonTroupeau
+Bof@Glagla(*(5))
+GOTOPRINTDUTEXTE() ; &Bof@Albert
+GOTOFIN
+§3:ASV(x):MonTroupeau
+	Albert=&x
+	Bertrand=&x
+APLUS

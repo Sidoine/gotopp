@@ -1,0 +1,9 @@
+troupeau Machin
+pingouin Bertrand
+fintroupeau
+troupeau Boite
+Machin rang<><>
+fintroupeau
+Boite caisse
+caisse@rang<*(2)><*(4)>@Bertrand=*(8)
+GOTOPRINTDUTEXTE(&caisse@rang<*(2)><*(4)>@Bertrand)

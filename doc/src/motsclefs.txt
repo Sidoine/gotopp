@@ -4,35 +4,35 @@ $Divers mots-clefs
 existe
 titre#
 
-Certaines fonctions renvoie une valeur invalide en cas d'erreur. De même,
-les éléments non initialisés d'un tableau ou d'une table de hachage ont
-une valeur invalide. Ce mot-clef sert à vérifier la valaditié d'une valeur.
+Certaines fonctions renvoie une valeur invalide en cas d'erreur. De mÃªme,
+les Ã©lÃ©ments non initialisÃ©s d'un tableau ou d'une table de hachage ont
+une valeur invalide. Ce mot-clef sert Ã  vÃ©rifier la valaditiÃ© d'une valeur.
 
 #titre
 NPARAMS
 titre#
 
-Renvoie le nombre de paramètres d'une fonction.
+Renvoie le nombre de paramÃ¨tres d'une fonction.
 
 Vous pouvez utiliser ce mot-clef si vous voulez exploiter
-un nombre variable de paramètres dans votre fonction.
+un nombre variable de paramÃ¨tres dans votre fonction.
 
 #exemple
 %bidule(*(123) *(234) *(346))
 GOTOFIN 
 
-§bidule:ASV(x)
+Â§bidule:ASV(x)
 	pingouin y
 	pingouin i
 	i=NPARAMS
 	y=x
-	§Debut
+	Â§Debut
 	GOTOGOTO() %%Fin }}*(1)-&i{ MULTIPLICATION ?100{
 		!10 GOTOPRINTDUTEXTE(;&y#)
 		y=&y++*(1)
 		i=-*(1)
 	GOTOGOTO() %%Debut
-	§Fin
+	Â§Fin
 APLUS
 exemple#
 
@@ -48,33 +48,33 @@ titre#
 
 Charge un autre code source (dont le nom suit).
 
-L'extension .gpp ou .gpt est rajoutée au nom. Le fichier source est rajouté
-à l'endroit exact où se trouve le GOTOBIBLIOTHEQUE, tel quel. C'est à dire
-que si ce code source contient des commandes, elles seront exécutées à l'endroit
-où le GOTOBIBLIOTHEQUE a été inséré.
+L'extension .gpp ou .gpt est rajoutÃ©e au nom. Le fichier source est rajoutÃ©
+Ã  l'endroit exact oÃ¹ se trouve le GOTOBIBLIOTHEQUE, tel quel. C'est Ã  dire
+que si ce code source contient des commandes, elles seront exÃ©cutÃ©es Ã  l'endroit
+oÃ¹ le GOTOBIBLIOTHEQUE a Ã©tÃ© insÃ©rÃ©.
 
-Remarquez que cette instruction est ignorée si ce fichier a déjà été chargé
-par un GOTOBIBLIOTHEQUE précédent.
+Remarquez que cette instruction est ignorÃ©e si ce fichier a dÃ©jÃ  Ã©tÃ© chargÃ©
+par un GOTOBIBLIOTHEQUE prÃ©cÃ©dent.
 
 #titre
 estrefvalide
 titre#
 
-Permet de savoir si une référence est valide.
+Permet de savoir si une rÃ©fÃ©rence est valide.
 
-Quand on se déplace dans un tableau ou une table de hachage
-avec une référence, il peut être nécessaire de savoir si la référence
+Quand on se dÃ©place dans un tableau ou une table de hachage
+avec une rÃ©fÃ©rence, il peut Ãªtre nÃ©cessaire de savoir si la rÃ©fÃ©rence
 est valide.
 
 #titre
 BEBEPINGOUIN
 titre#
 
-Ce mot-clef sert surtout à rendre ce langage plus attractif auprès
-du jeune public féminin. Si c'est efficace, les mots-clefs PONEY, CHATON
-et POUPEE seront rajoutés.
+Ce mot-clef sert surtout Ã  rendre ce langage plus attractif auprÃ¨s
+du jeune public fÃ©minin. Si c'est efficace, les mots-clefs PONEY, CHATON
+et POUPEE seront rajoutÃ©s.
 
-Accessoirement, il engendre une nouvelle variable (ou autrement dit un bébé
+Accessoirement, il engendre une nouvelle variable (ou autrement dit un bÃ©bÃ©
 pingouin).
 
 #exemple
@@ -87,35 +87,35 @@ exemple#
 pastrespermissif
 titre#
 
-Interdit la déclaration implicite des variables.
+Interdit la dÃ©claration implicite des variables.
 
-Par défaut, le simple fait de mentionner une variable la définit.
-Si on utilise le mot-clef, cette déclaration est interdite, il faut
-déclarer explicitement les variables comme dans l'exemple ci-dessous.
+Par dÃ©faut, le simple fait de mentionner une variable la dÃ©finit.
+Si on utilise le mot-clef, cette dÃ©claration est interdite, il faut
+dÃ©clarer explicitement les variables comme dans l'exemple ci-dessous.
 
 #exemple
 pastrespermissif
-i=*(5) GOTO Ceci provoque une erreur, i n'est pas déclarée
+i=*(5) GOTO Ceci provoque une erreur, i n'est pas dÃ©clarÃ©e
 entier j
-j=*(5) GOTO Là c'est bon, j a été déclarée
+j=*(5) GOTO LÃ  c'est bon, j a Ã©tÃ© dÃ©clarÃ©e
 exemple#
 
 #titre
 tailleenlongueur
 titre#
 
-Renvoie la taille d'une variable. Faites précéder ce mot-clef d'une référence.
+Renvoie la taille d'une variable. Faites prÃ©cÃ©der ce mot-clef d'une rÃ©fÃ©rence.
 
-Ce mot-clef permet de connaître la taille d'un tableau ou d'une table de hachage
-en nombre d'éléments ou d'une chaîne de caractères en nombre de caractères.
+Ce mot-clef permet de connaÃ®tre la taille d'un tableau ou d'une table de hachage
+en nombre d'Ã©lÃ©ments ou d'une chaÃ®ne de caractÃ¨res en nombre de caractÃ¨res.
 
 #titre
 monpitipingouin
 titre#
 
-Renvoie la valeur du troupeau sur lequel une machine à pingouin est appliquée,
-à partir de cette machine à pingouin (pour donner une idée, dans certains
-langages concurrents, ça s'appelle this).
+Renvoie la valeur du troupeau sur lequel une machine Ã  pingouin est appliquÃ©e,
+Ã  partir de cette machine Ã  pingouin (pour donner une idÃ©e, dans certains
+langages concurrents, Ã§a s'appelle this).
 
 #exemple
 troupeau Essai
@@ -140,37 +140,37 @@ exemple#
 niveaugourou
 titre#
 
-Indique votre niveau de gourou : faites-le suivre d'un chiffre (0 ou plus), le défaut étant 2.
-Plus votre niveau est élevé, moins vous avez le droit à des mots-clefs.
+Indique votre niveau de gourou : faites-le suivre d'un chiffre (0 ou plus), le dÃ©faut Ã©tant 2.
+Plus votre niveau est Ã©levÃ©, moins vous avez le droit Ã  des mots-clefs.
 
 #titre
 `
 titre#
 
-Récupère le numéro d'un type de troupeau.
+RÃ©cupÃ¨re le numÃ©ro d'un type de troupeau.
 
-A chaque type de troupeau (excepté les troupeaux prédéfinis, comme par exemple
-TuerOgre ou Chaussette) est associé un numéro unique qu'il est possible de
-récupérer pour vérifier le type d'un troupeau.
+A chaque type de troupeau (exceptÃ© les troupeaux prÃ©dÃ©finis, comme par exemple
+TuerOgre ou Chaussette) est associÃ© un numÃ©ro unique qu'il est possible de
+rÃ©cupÃ©rer pour vÃ©rifier le type d'un troupeau.
 
-$Goto, boucles et tout ça
+$Goto, boucles et tout Ã§a
 
 #titre
 PouCharque
 titre#
 
-Cette structure de haut niveau est une commodité pour parcourir les élements
+Cette structure de haut niveau est une commoditÃ© pour parcourir les Ã©lements
 d'un troupeau. Elle serait parfaite si une erreur de frappe malheureuse
-n'avait pas altéré son nom.
+n'avait pas altÃ©rÃ© son nom.
 
-Elle crée trois variables locales à la boucle : la variable dont vous avez
-passé le nom en paramètre, une variable entière indice qui contiendra
-l'indice de l'élement actuel et la variable tableau qui est une instance
-du troupeau parcouru. Au cours de la boucle, indice vaudra donc de 0 à
+Elle crÃ©e trois variables locales Ã  la boucle : la variable dont vous avez
+passÃ© le nom en paramÃ¨tre, une variable entiÃ¨re indice qui contiendra
+l'indice de l'Ã©lement actuel et la variable tableau qui est une instance
+du troupeau parcouru. Au cours de la boucle, indice vaudra donc de 0 Ã 
 la taille du troupeau moins 1.
 
 Pour terminer une boucle, on peut utiliser le mot-clef $FinTantQue$. Remarquez
-au passage le soucis d'économie dont j'ai fait preuve.
+au passage le soucis d'Ã©conomie dont j'ai fait preuve.
 
 #exemple
 GOTO Un exemple qui montre tout ce qu'on peut faire avec PouCharque
@@ -185,7 +185,7 @@ PouCharque pingouin z &a
 	AUTOGOTOZ } &indice sup *(1) { /arret
 FinTantQue
 
-GOTO Et en très concis, un simple parcours :
+GOTO Et en trÃ¨s concis, un simple parcours :
 PouCharque pingouin z &a / GOTOPRINTDUTEXTE(&z)
 exemple#
 
@@ -193,18 +193,18 @@ exemple#
 costaud
 titre#
 
-La syntaxe de cette structure est un peu particulière. Après le mot-clef
-on doit mettre un bout de code qui sera exécuté avant la première boucle
-(terminé par / ou par une fin de ligne). Ensuite on met une condition :
-cette condition est vérifiée avant chaque itération. Si elle est fausse,
-la boucle se termine. Enfin, on met un troisième bout de code qui sera
-exécuté à la fin de chaque itération.
+La syntaxe de cette structure est un peu particuliÃ¨re. AprÃ¨s le mot-clef
+on doit mettre un bout de code qui sera exÃ©cutÃ© avant la premiÃ¨re boucle
+(terminÃ© par / ou par une fin de ligne). Ensuite on met une condition :
+cette condition est vÃ©rifiÃ©e avant chaque itÃ©ration. Si elle est fausse,
+la boucle se termine. Enfin, on met un troisiÃ¨me bout de code qui sera
+exÃ©cutÃ© Ã  la fin de chaque itÃ©ration.
 
 Le bloc se termine par $faiblard$.
 
-La syntaxe peut paraître farfelue (j'entends déjà les « C'est n'importe
-quoi ça ! Pourquoi avoir saboté un langage si élégant !? ») mais
-elle est en fait héritée du C.
+La syntaxe peut paraÃ®tre farfelue (j'entends dÃ©jÃ  les Â« C'est n'importe
+quoi Ã§a ! Pourquoi avoir sabotÃ© un langage si Ã©lÃ©gant !? Â») mais
+elle est en fait hÃ©ritÃ©e du C.
 
 #exemple
 niveaugourou 0
@@ -217,30 +217,30 @@ exemple#
 GOTONONNULPOURLESNULS
 titre#
 
-Se rend à l'endroit marqué par une étiquette si le paramètre est non nul.
+Se rend Ã  l'endroit marquÃ© par une Ã©tiquette si le paramÃ¨tre est non nul.
 
-Passez en paramètre une étiquette et un entier.
+Passez en paramÃ¨tre une Ã©tiquette et un entier.
 
-Si l'entier vaut 0, l'exécution du programme continue à la ligne
-suivante, sinon elle continue à l'endroit marqué par l'étiquette.
+Si l'entier vaut 0, l'exÃ©cution du programme continue Ã  la ligne
+suivante, sinon elle continue Ã  l'endroit marquÃ© par l'Ã©tiquette.
 
 #exemple
 J=*(10)
-§1
-J=-(*1)
+Â§1
+J=-*(1)
 GOTOPRINT()
 GOTONONNULPOURLESNULS %1 &J
-GOTO Affiche les nombres de 9 à 0.
+GOTO Affiche les nombres de 9 Ã  0.
 exemple#
 
 #titre
 GOTOPASMALIN
 titre#
 
-Se rend à l'endroit marqué par une étiquette.
+Se rend Ã  l'endroit marquÃ© par une Ã©tiquette.
 
-Ce mot-clef est la honte du GOTO++, il est d'une bêtise sans limite :
-le programme continue tout simplement à l'endroit indiqué par le paramètre qui suit.
+Ce mot-clef est la honte du GOTO++, il est d'une bÃªtise sans limite :
+le programme continue tout simplement Ã  l'endroit indiquÃ© par le paramÃ¨tre qui suit.
 
 Pratique pour sauter des lignes qui contiennent $GOTOBIBLIOTHEQUE$.
 
@@ -248,19 +248,19 @@ Pratique pour sauter des lignes qui contiennent $GOTOBIBLIOTHEQUE$.
 encasderreurGOTO
 titre#
 
-Indique où le programme doit aller quand il rencontre une erreur générée
-par $GOTOerreur$. Il faut donc faire ce suivre ce mot-clef d'une étiquette.
+Indique oÃ¹ le programme doit aller quand il rencontre une erreur gÃ©nÃ©rÃ©e
+par $GOTOerreur$. Il faut donc faire ce suivre ce mot-clef d'une Ã©tiquette.
 
-Remarquez que cette valeur n'est pas conservée après un REGOTO : la valeur
-qu'il y avait avant l'appel de fonction est restaurée.
+Remarquez que cette valeur n'est pas conservÃ©e aprÃ¨s un REGOTO : la valeur
+qu'il y avait avant l'appel de fonction est restaurÃ©e.
 
 #titre
 REGOTO
 titre#
 
-Retourne à l'instruction appelante. Après un $GOTOCHEPA$ ou un appel de fonction, utilisez REGOTO pour revenir à la ligne qui suivait l'instruction qui a fait l'appel.
+Retourne Ã  l'instruction appelante. AprÃ¨s un $GOTOCHEPA$ ou un appel de fonction, utilisez REGOTO pour revenir Ã  la ligne qui suivait l'instruction qui a fait l'appel.
 
-Optionnellement, vous pouvez renvoyer une valeur en la mettant à la suite de REGOTO.
+Optionnellement, vous pouvez renvoyer une valeur en la mettant Ã  la suite de REGOTO.
 
 #exemple
 J=GOTOCHEPA() %3
@@ -268,10 +268,10 @@ GOTOPRINT() GOTO Affiche 5
 Z=%4(*(3) *(4))
 GOTOPRINT() GOTO Affiche 7
 GOTOFIN
-§3
-GOTOPRINTDUTEXTE() ; «On est après l'étiquette 3.»
+Â§3
+GOTOPRINTDUTEXTE() ; Â«On est aprÃ¨s l'Ã©tiquette 3.Â»
 REGOTO *(5)
-§4:ASV(x y)
+Â§4:ASV(x y)
 	REGOTO &x+&y
 APLUS
 exemple#
@@ -280,22 +280,22 @@ exemple#
 GOTOUNIVERSPARALLELEouizzz
 titre#
 
-Crée une nouvelle tâche, renvoyant un troupeau de type universparallele.
+CrÃ©e une nouvelle tÃ¢che, renvoyant un troupeau de type universparallele.
 
-L'exécution du programme se sépare en deux : une partie du temps
-sera consacrée à la tâche exitante, et une autre partie à la nouvelle
-tâche. Dans la tâche actuelle, le programme continue à la ligne suivante.
-Dans la nouvelle tâche, le programme continue à la ligne indiquée par
-£cible£.
+L'exÃ©cution du programme se sÃ©pare en deux : une partie du temps
+sera consacrÃ©e Ã  la tÃ¢che exitante, et une autre partie Ã  la nouvelle
+tÃ¢che. Dans la tÃ¢che actuelle, le programme continue Ã  la ligne suivante.
+Dans la nouvelle tÃ¢che, le programme continue Ã  la ligne indiquÃ©e par
+Â£cibleÂ£.
 
-Les éventuelles variables locales seront toujours accessibles à partir
-de la nouvelle tâche mais elles auront été dupliquées. Autrement dit,
-modifier une variable locale avec une tâche ne modifiera pas la variable
-locale du même nom pour une autre tâche. Notez que les paramètres
-et les variables déclarées à l'intérieur d'une boucle, d'un AUTOGOTOZ,
-voir d'un ASV sans étiquette, sont considérées comme des variables locales.
-Par ailleurs, toujours à partir de cette nouvelle tâche, il n'est pas possible 
-de faire un *REGOTO* pour revenir à la fonction qui a appelé la fonction contenant
+Les Ã©ventuelles variables locales seront toujours accessibles Ã  partir
+de la nouvelle tÃ¢che mais elles auront Ã©tÃ© dupliquÃ©es. Autrement dit,
+modifier une variable locale avec une tÃ¢che ne modifiera pas la variable
+locale du mÃªme nom pour une autre tÃ¢che. Notez que les paramÃ¨tres
+et les variables dÃ©clarÃ©es Ã  l'intÃ©rieur d'une boucle, d'un AUTOGOTOZ,
+voir d'un ASV sans Ã©tiquette, sont considÃ©rÃ©es comme des variables locales.
+Par ailleurs, toujours Ã  partir de cette nouvelle tÃ¢che, il n'est pas possible 
+de faire un *REGOTO* pour revenir Ã  la fonction qui a appelÃ© la fonction contenant
 GOTOUNIVERSPARALLELEouizzz.
 
 #titre
@@ -317,14 +317,14 @@ exemple#
 AUTOGOTOZ
 titre#
 
-Saute des instructions si le paramètre est nul. Terminez par AC. Peut être suivi de $ACAC$, qui permet d'exécuter des instructions si le paramètre passé à $AUTOGOTOZ$ était nul. Le tout se termine par AC.
+Saute des instructions si le paramÃ¨tre est nul. Terminez par AC. Peut Ãªtre suivi de $ACAC$, qui permet d'exÃ©cuter des instructions si le paramÃ¨tre passÃ© Ã  $AUTOGOTOZ$ Ã©tait nul. Le tout se termine par AC.
 
 #exemple
 niveaugourou 0
 AUTOGOTOZ } &j inf *(50){
-	GOTOPRINTDUTEXTE(«j est inférieur à 50.;n»)
+	GOTOPRINTDUTEXTE(Â«j est infÃ©rieur Ã  50.;nÂ»)
 AC
-ACAC/GOTOPRINTDUTEXTE(«j est supérieur à 50.;n»)
+ACAC/GOTOPRINTDUTEXTE(Â«j est supÃ©rieur Ã  50.;nÂ»)
 exemple#
 
 #titre
@@ -335,23 +335,23 @@ Permet de choisir entre plusieurs instructions en fonction de la valeur
 d'un entier.
 
 Dans le bloc, qui se termine par FINGOTOMULTIPLE, vous pouvez placer des
-?choix? au début d'une ligne, où choix est un entier. Si le paramètre
-est égal à cette valeur, le GOTOMULTIPLE saute directement à cette ligne.
-Si £critere£ ne correspond à aucune des choix, l'exécution continue à la ligne
-marquée par ?défaut? si elle existe. Sinon elle continue après le FINGOTOMULTIPLE.
-Vous pouvez placer des $arret$ n'importe où dans le bloc pour en sortir.
+?choix? au dÃ©but d'une ligne, oÃ¹ choix est un entier. Si le paramÃ¨tre
+est Ã©gal Ã  cette valeur, le GOTOMULTIPLE saute directement Ã  cette ligne.
+Si Â£critereÂ£ ne correspond Ã  aucune des choix, l'exÃ©cution continue Ã  la ligne
+marquÃ©e par ?dÃ©faut? si elle existe. Sinon elle continue aprÃ¨s le FINGOTOMULTIPLE.
+Vous pouvez placer des $arret$ n'importe oÃ¹ dans le bloc pour en sortir.
 
 #exemple
 a=*(10)
 GOTOMULTIPLE } &a {
 	?1? 
-		texte=«un»
+		texte=Â«unÂ»
 		arret
 	?2?
-		texte=«deux»
+		texte=Â«deuxÂ»
 		arret
-	?défaut?
-		texte=«ni un, ni deux»
+	?dÃ©faut?
+		texte=Â«ni un, ni deuxÂ»
 FINGOTOMULTIPLE
 GOTOPRINT()
 exemple#
@@ -360,7 +360,7 @@ exemple#
 arret
 titre#
 
-Permet de sortir immédiatement d'un bloc $GOTOMULTIPLE$ ou $TantQue$.
+Permet de sortir immÃ©diatement d'un bloc $GOTOMULTIPLE$ ou $TantQue$.
 
 $Manipulation de la pile
 
@@ -368,18 +368,18 @@ $Manipulation de la pile
 dup
 titre#
 
-Duplique la dernière valeur de la pile.
+Duplique la derniÃ¨re valeur de la pile.
 
-Quand vous voulez utiliser deux fois le même paramètre,
-plutôt que le taper deux fois vous pouvez utiliser dup,
-ce qui est particulièrement utile si ce paramètre est
+Quand vous voulez utiliser deux fois le mÃªme paramÃ¨tre,
+plutÃ´t que le taper deux fois vous pouvez utiliser dup,
+ce qui est particuliÃ¨rement utile si ce paramÃ¨tre est
 complexe (indice de tableau...).
 
 #exemple
 J<*(3)>=*(5)
 x=J<*(3)> * dup
 GOTOPRINT() GOTO Affiche 25
-J<*(3)>= dup # + 3
+J<*(3)>= dup # + *(3)
 GOTOPRINT() GOTO Affiche 8
 exemple#
 
@@ -387,13 +387,13 @@ exemple#
 suppr
 titre#
 
-Supprime le dernier élément de la pile.
+Supprime le dernier Ã©lÃ©ment de la pile.
 
-Ce mot-clef a la particularité de prendre un
-paramètre et de ne rien faire avec. Autrement dit c'est du gâchi
-complet de temps processeur. La qualité d'un code GOTO++ se mesurant
-en nombre d'instructions nécessaires pour faire une tâche, plus il y
-a de suppr, plus le code est de qualité.
+Ce mot-clef a la particularitÃ© de prendre un
+paramÃ¨tre et de ne rien faire avec. Autrement dit c'est du gÃ¢chi
+complet de temps processeur. La qualitÃ© d'un code GOTO++ se mesurant
+en nombre d'instructions nÃ©cessaires pour faire une tÃ¢che, plus il y
+a de suppr, plus le code est de qualitÃ©.
 
 #exemple
 x=*(1028) suppr *(18) suppr *(15)
@@ -402,21 +402,21 @@ exemple#
 
 $Pile secondaire
 
-À côté de la pile normale des variables, il y a une pile secondaire qui n'est utilisée que par les vrais
+Ã€ cÃ´tÃ© de la pile normale des variables, il y a une pile secondaire qui n'est utilisÃ©e que par les vrais
 gourous.
 
-Les symboles qui permettent de la manipuler ont tous une priorité de 1 par rapport aux opérateurs.
+Les symboles qui permettent de la manipuler ont tous une prioritÃ© de 1 par rapport aux opÃ©rateurs.
 
 #table
 2
 @+
 Prend une valeur dans la pile et la rajoute en haut de la pile secondaire.
 @+*
-Transfère toutes les valeurs de la pile primaire vers la pile secondaire.
+TransfÃ¨re toutes les valeurs de la pile primaire vers la pile secondaire.
 @-
-Enlève une valeur du haut de la pile secondaire et la met dans la pile primaire.
+EnlÃ¨ve une valeur du haut de la pile secondaire et la met dans la pile primaire.
 @-*
-Transfère le contenu de la pile secondaire vers la pile primaire.
+TransfÃ¨re le contenu de la pile secondaire vers la pile primaire.
 @:
 Copie la valeur du haut de la pile secondaire dans la pile primaire.
 @:*

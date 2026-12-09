@@ -27,7 +27,7 @@ while ($l=<F>)
 close(F);
 
 undef $/;
-open(F,'../src/commun/global.cpp') || die "Impossible de trouver global.cpp";
+open(F,'../legacy/src/commun/global.cpp') || die "Impossible de trouver global.cpp";
 $truc=<F>;
 close(F);
 $/="\n";
@@ -46,40 +46,40 @@ print F <<"ENTETE";
 <body bgcolor="#FFFFFF">
 <h1>Codes de la machine virtuelle GOTO++</h1>
 <h2>Introduction</h2>
-<p>Le code GOTO++ est une suite d'instructions constituées d'un opérateur
-sur un octet suivi de paramètres. Ces paramètres peuvent être de différents
-types (le nombre entre parenthèses est le numéro du type) :</p>
-<p>Inconnu (0) : valeur indéfinie.</p>
-<p>Fonction (1) : un entier sur 4 octets indiquant un numéro de fonction
-incorporée au compilateur.</p>
+<p>Le code GOTO++ est une suite d'instructions constituÃ©es d'un opÃ©rateur
+sur un octet suivi de paramÃ¨tres. Ces paramÃ¨tres peuvent Ãªtre de diffÃ©rents
+types (le nombre entre parenthÃ¨ses est le numÃ©ro du type) :</p>
+<p>Inconnu (0) : valeur indÃ©finie.</p>
+<p>Fonction (1) : un entier sur 4 octets indiquant un numÃ©ro de fonction
+incorporÃ©e au compilateur.</p>
 <p>Chances (2) : un flottant sur 4 octets.</p>
-<p>Caractère (3) : un caractère sur 1 octet.</p>
-<p>Variable (4) : un numéro de variable sur 4 octets.</p>
+<p>CaractÃ¨re (3) : un caractÃ¨re sur 1 octet.</p>
+<p>Variable (4) : un numÃ©ro de variable sur 4 octets.</p>
 <p>Entier (5) : un entier sur 4 octets.</p>
-<p>Type (6) : un numéro de type de variable, sur 1 octet.</p>
-<p>Code (7) : réservé.</p>
-<p>Chaîne (8) : un entier sur 4 octets valant 1, suivi d'un entier sur
-4 octets indiquant la longueur de la chaîne en octets, et enfin la chaîne, terminée
-par un caractère nul. Pour l'instant chaque caractère tient sur un octet.</p>
-<p>Fichier (9) : réservé.</p>
-<p>Tableau (10) : réservé.</p>
-<p>Référence (11) : réservé.</p>
+<p>Type (6) : un numÃ©ro de type de variable, sur 1 octet.</p>
+<p>Code (7) : rÃ©servÃ©.</p>
+<p>ChaÃ®ne (8) : un entier sur 4 octets valant 1, suivi d'un entier sur
+4 octets indiquant la longueur de la chaÃ®ne en octets, et enfin la chaÃ®ne, terminÃ©e
+par un caractÃ¨re nul. Pour l'instant chaque caractÃ¨re tient sur un octet.</p>
+<p>Fichier (9) : rÃ©servÃ©.</p>
+<p>Tableau (10) : rÃ©servÃ©.</p>
+<p>RÃ©fÃ©rence (11) : rÃ©servÃ©.</p>
 <p>Etiquette (12) : un entier sur 4 octets, ciblant un bout de code, en 
-nombre d'octets à partir du début du code.</p>
-<p>DebutParam (13) : correspond au début des paramètres d'une fonction et n'a pas de valeurs.</p>
-<p>VariableLoc (14) : un numéro de variable locale sur 4 octets.</p>
-<p>EtiqLoc (15) : réservé, utiliser le type Etiquette.</p>
-<p>Hachage (16) : réservé.</p>
-<p>Classe (17) : numéro de classe sur 4 octets.</p>
-<p>EtiqAuto (18) : réservé.</p>
-<p>Bébé (19) : réservé.</p>
-<p>ObjetC (20) : réservé.</p>
-<p>FonctionModule (21) : un entier sur 4 octets, indiquant un numéro de fonction de module.</p>
-<p>EtiqAutoA (22) : réservé.</p>
-<p>ExpReg (23) : 4 octets valant 1, 4 octets valant la longueur de l'expression régulière (y compris ces 8 premiers octets) puis l'expression régulière.</p>
+nombre d'octets Ã  partir du dÃ©but du code.</p>
+<p>DebutParam (13) : correspond au dÃ©but des paramÃ¨tres d'une fonction et n'a pas de valeurs.</p>
+<p>VariableLoc (14) : un numÃ©ro de variable locale sur 4 octets.</p>
+<p>EtiqLoc (15) : rÃ©servÃ©, utiliser le type Etiquette.</p>
+<p>Hachage (16) : rÃ©servÃ©.</p>
+<p>Classe (17) : numÃ©ro de classe sur 4 octets.</p>
+<p>EtiqAuto (18) : rÃ©servÃ©.</p>
+<p>BÃ©bÃ© (19) : rÃ©servÃ©.</p>
+<p>ObjetC (20) : rÃ©servÃ©.</p>
+<p>FonctionModule (21) : un entier sur 4 octets, indiquant un numÃ©ro de fonction de module.</p>
+<p>EtiqAutoA (22) : rÃ©servÃ©.</p>
+<p>ExpReg (23) : 4 octets valant 1, 4 octets valant la longueur de l'expression rÃ©guliÃ¨re (y compris ces 8 premiers octets) puis l'expression rÃ©guliÃ¨re.</p>
 <p>Entier64 (24) : un entier sur 8 octets.</p>
-<p><b>Remarque</b> : la mention « réservé » signifie que ces variables ne peuvent
-pas être inclues dans le code.</p>
+<p><b>Remarque</b> : la mention Â« rÃ©servÃ© Â» signifie que ces variables ne peuvent
+pas Ãªtre inclues dans le code.</p>
 
 
 <h2>Liste des codes</h2>
@@ -90,12 +90,12 @@ ENTETE
 	'TYPE_CHAINE' => 'chaine',
 	'TYPE_INCONNU' => 'inconnu',
 	'TYPE_TYPE' => 'type',
-	'TYPE_VARIABLE' => 'numéro de variable globale',
-	'TYPE_VARIABLELOC' => 'numéro de variable locale',
-	'TYPE_CLASSE' => 'numéro de classe',
-	'TYPE_ETIQUETTE' => 'étiquette',
-	'TYPE_ETIQLOC' => 'étiquette locale',
-	'TYPE_CARAC' => 'caractère',
+	'TYPE_VARIABLE' => 'numÃ©ro de variable globale',
+	'TYPE_VARIABLELOC' => 'numÃ©ro de variable locale',
+	'TYPE_CLASSE' => 'numÃ©ro de classe',
+	'TYPE_ETIQUETTE' => 'Ã©tiquette',
+	'TYPE_ETIQLOC' => 'Ã©tiquette locale',
+	'TYPE_CARAC' => 'caractÃ¨re',
 	'TYPE_FONCTIONC' => 'fonction C',
 	'TYPE_FONCTIONMODULE' => 'fonction module',
 	'TYPE_OBJETC' => 'objet');
@@ -117,7 +117,7 @@ foreach $i (@chose)
 	push(@liste,$nom);
 	print F <<"TRUC";
 <a name="$nom" /><h3>$n - $nom</h3>
-<p><b>Opérandes :</b> 
+<p><b>OpÃ©randes :</b> 
 TRUC
 	if (scalar @type)
 	{
@@ -136,13 +136,13 @@ TRUC
 	print F '</p>';
 	if ($pile{$nom})
 	{
-		print F "<p><b>Paramètres de la pile :</b> $pile{$nom}</p>";
+		print F "<p><b>ParamÃ¨tres de la pile :</b> $pile{$nom}</p>";
 	}
 	print F "<p>$desc{$nom}</p>";
 	$n++;
 }
 
-print F "<h2>Liste alphabétique</h2><table>";
+print F "<h2>Liste alphabÃ©tique</h2><table>";
 $n=0;
 @liste=sort(@liste);
 foreach $l (@liste)

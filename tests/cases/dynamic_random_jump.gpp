@@ -1,0 +1,12 @@
+niveaugourou 0
+chance=*(1)
+zero=*(0)
+GOTOGOTO() %first &chance nimportequoitochances %second &zero nimportequoitochances
+GOTOPRINTDUTEXTE(«fallthrough»)
+GOTOFIN
+§first
+GOTOPRINTDUTEXTE(«first»)
+GOTOFIN
+§second
+GOTOPRINTDUTEXTE(«second»)
+GOTOFIN

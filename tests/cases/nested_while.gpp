@@ -1,0 +1,10 @@
+i=*(0)
+TantQue } &i inf *(2) {
+j=*(0)
+TantQue } &j inf *(2) {
+GOTOPRINTDUTEXTE(&j)
+j=+*(1)
+FinTantQue
+i=+*(1)
+FinTantQue
+GOTOPRINTDUTEXTE(&i)

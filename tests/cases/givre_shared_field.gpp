@@ -1,0 +1,10 @@
+troupeau Glop
+pingouin GIVRE Albert
+fintroupeau
+Glop Blub
+Glop Blob
+Blub@Albert=*(10)
+GOTOPRINTDUTEXTE(&Blob@Albert)
+GOTOPRINTDUTEXTE(&Glop%Albert)
+Glop%Albert=*(12)
+GOTOPRINTDUTEXTE(&Blob@Albert)

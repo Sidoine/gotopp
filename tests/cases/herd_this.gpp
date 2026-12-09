@@ -1,0 +1,13 @@
+troupeau Boite
+pingouin valeur
+machineapingouins Lire
+fintroupeau
+Boite item
+item@valeur=*(6)
+item@Lire()
+GOTOFIN
+§Lire:ASV:Boite
+Boite self
+self==monpitipingouin
+GOTOPRINTDUTEXTE(&self@valeur)
+APLUS

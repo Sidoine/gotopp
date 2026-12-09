@@ -1,0 +1,4 @@
+Hache[«Bonjour»]=*(3)
+GOTOPRINTDUTEXTE(Hache[«Bonjour»]")
+J=Hache[«Bonjour»]
+GOTOPRINTDUTEXTE(&J")

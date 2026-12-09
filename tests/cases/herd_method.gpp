@@ -1,0 +1,14 @@
+troupeau Compteur
+pingouin total
+machineapingouins Ajouter
+fintroupeau
+Compteur c
+c@total=*(1)
+c@Ajouter(*(4))
+GOTOPRINTDUTEXTE(&c@total)
+c@Ajouter(*(3))
+GOTOPRINTDUTEXTE(&c@total)
+GOTOFIN
+§Ajouter:ASV(x):Compteur
+total=+&x
+APLUS

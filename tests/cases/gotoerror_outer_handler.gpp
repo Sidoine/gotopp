@@ -1,0 +1,9 @@
+encasderreurGOTO %caught
+ignored=%raiseerror()
+GOTOFIN
+§caught
+GOTOPRINTDUTEXTE(&TexteErreur)
+GOTOFIN
+§raiseerror:ASV()
+GOTOerreur(«outer»)
+APLUS

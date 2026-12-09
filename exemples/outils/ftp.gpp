@@ -2,8 +2,8 @@ niveaugourou 0
 
 GOTOMODULE chaussettes
 
-Mois BOITEAPINGOUINS(«Jan» «Feb» «Mar» «Apr» «May» «Jun» «Jul» ^
-	«Aug» «Sep» «Oct» «Nov» «Dec»)
+Mois BOITEAPINGOUINS(Â«JanÂ» Â«FebÂ» Â«MarÂ» Â«AprÂ» Â«MayÂ» Â«JunÂ» Â«JulÂ» ^
+	Â«AugÂ» Â«SepÂ» Â«OctÂ» Â«NovÂ» Â«DecÂ»)
 
 MonIP=ResoudreIPvQ(MonNom())
 IPTxt=}&MonIP |> *(24){ _*`,'_ }}&MonIP |> *(16){|* *(255){ ^
@@ -15,38 +15,38 @@ Chaussure Serveur
 PortEnvoye=*(0)
 Port=*(10000)
 
-Chauss@Tricoter(«» «21»)
+Chauss@Tricoter(Â«Â» Â«21Â»)
 
 Reponse=Chauss@Vider()
 AUTOGOTOZ }&Reponse diff *(220){ / GOTOerreur(&Reponse)
 
-Chauss@Remplir(«USER ;r;n»)
+Chauss@Remplir(Â«USER ;r;nÂ»)
 Reponse=Chauss@Vider()
 AUTOGOTOZ }&Reponse diff *(331){ / GOTOerreur(&Reponse)
 
-Chauss@Remplir(«PASS ;r;n»)
+Chauss@Remplir(Â«PASS ;r;nÂ»)
 Reponse=Chauss@Vider()
 AUTOGOTOZ }&Reponse diff *(230){ / GOTOerreur(&Reponse)
 
 
-Chauss@Remplir(«TYPE I;r;n»)
+Chauss@Remplir(Â«TYPE I;r;nÂ»)
 Reponse=Chauss@Vider()
 AUTOGOTOZ }&Reponse diff *(200){ / GOTOerreur(&Reponse)
 
 
-%Traiter(«»)
+%Traiter(Â«Â»)
 
-GOTO %Traiter(«.»)
+GOTO %Traiter(Â«.Â»)
 
-Chauss@Remplir(«QUIT;r;n»)
+Chauss@Remplir(Â«QUIT;r;nÂ»)
 Reponse=Chauss@Vider()
 GOTOPRINTDUTEXTE(&Reponse)
 GOTOFIN
 
-§Traiter:ASV(rep)
+Â§Traiter:ASV(rep)
 
-	GOTOPRINTDUTEXTE(; &rep «Traitement de »)
-	GOTO On lit le répertoire distant
+	GOTOPRINTDUTEXTE(; &rep Â«Traitement de Â»)
+	GOTO On lit le rÃ©pertoire distant
 	
 	pingouin liste
 	%EnvoyerPort()
@@ -54,13 +54,13 @@ GOTOFIN
 	DODO(*(100))
 	
 	
-	Chauss@Remplir(«LIST;r;n»)
+	Chauss@Remplir(Â«LIST;r;nÂ»)
 	Chauss@Vider(Reponse)
 	GOTOPRINTDUTEXTE(&Reponse)
 	
 	AUTOGOTOZ }&Reponse diff *(150){ / GOTOerreur(&Reponse)
 	
-	AUTOGOTOZ }non }OUQUILESTLETEXTE(&Reponse «226»){{
+	AUTOGOTOZ }non }OUQUILESTLETEXTE(&Reponse Â«226Â»){{
 		Chauss@Vider(Reponse)
 		GOTOPRINTDUTEXTE(&Reponse)
 	AC
@@ -68,7 +68,7 @@ GOTOFIN
 	BigCrunch(&tache)
 	liste=&FichierLu
 	
-	GOTO On crée deux hachages (Date et Rep)
+	GOTO On crÃ©e deux hachages (Date et Rep)
 	
 	pingouin rcRep
 	GOTOPRINTDUTEXTE()&liste
@@ -99,12 +99,12 @@ GOTOFIN
 		FinTantQue
 		
 		rDateRep[&t<*(8)>]=DateIncomprehensible(&t<*(6)> &t<*(5)> *(2002))
-		rRepRep[&t<*(8)>]=OUQUILESTLETEXTE(&t<*(0)> «d»)
+		rRepRep[&t<*(8)>]=OUQUILESTLETEXTE(&t<*(0)> Â«dÂ»)
 		prRep=&prRep++*(1)
 	FinTantQue
 	
-	GOTOPRINTDUTEXTE(«Parcours du rep loc;n»)
-	GOTO On parcourt le répertoire local
+	GOTOPRINTDUTEXTE(Â«Parcours du rep loc;nÂ»)
+	GOTO On parcourt le rÃ©pertoire local
 	Repertoire local()
 	local@ChercherPremier(&rep)
 	TantQue }non local@Fini(){
@@ -125,22 +125,22 @@ GOTOFIN
 		AUTOGOTOZ }&rajouter ou &modifier{
 			AUTOGOTOZ }&local@EstRepertoire{
 				AUTOGOTOZ }&rajouter{
-				GOTOPRINTDUTEXTE(; &f «Créer le répertoire »)
-					Chauss@Remplir(«;r;n»_&f_«MKD »)
+				GOTOPRINTDUTEXTE(; &f Â«CrÃ©er le rÃ©pertoire Â»)
+					Chauss@Remplir(Â«;r;nÂ»_&f_Â«MKD Â»)
 					Chauss@Vider(Reponse)
 					GOTOPRINTDUTEXTE(&Reponse)
 					AUTOGOTOZ }&Reponse diff *(257){ / GOTOerreur(&Reponse)
 				AC
 			AC
 			ACAC
-				GOTOPRINTDUTEXTE(; &f «Envoyer le fichier »)
+				GOTOPRINTDUTEXTE(; &f Â«Envoyer le fichier Â»)
 				%EnvoyerPort()
 				%EcrireFichier(ConcatRep(&rep &f))
 				GOTO DODO(*(2000))
-				Chauss@Remplir(«;r;n»_&f_«STOR »)
+				Chauss@Remplir(Â«;r;nÂ»_&f_Â«STOR Â»)
 				Chauss@Vider(Reponse)
 				GOTOPRINTDUTEXTE(&Reponse)
-				AUTOGOTOZ }non }OUQUILESTLETEXTE(&Reponse «226»){{
+				AUTOGOTOZ }non }OUQUILESTLETEXTE(&Reponse Â«226Â»){{
 					Chauss@Vider(Reponse)
 					GOTOPRINTDUTEXTE(&Reponse)
 				AC
@@ -148,66 +148,66 @@ GOTOFIN
 			AC
 		AC
 		
-		GOTO Si c'est un répertoire, on le parcourt récursivement
+		GOTO Si c'est un rÃ©pertoire, on le parcourt rÃ©cursivement
 		AUTOGOTOZ }&local@EstRepertoire{
-			Chauss@Remplir(«;r;n»_&f_«CWD »)
+			Chauss@Remplir(Â«;r;nÂ»_&f_Â«CWD Â»)
 			Chauss@Vider(Reponse)
 			AUTOGOTOZ }&Reponse diff *(250){ / GOTOerreur(&Reponse)
 			GOTOPRINTDUTEXTE(&Reponse)
 			
 			%Traiter(ConcatRep(&rep &f))
 			
-			Chauss@Remplir(«CDUP;r;n»)
+			Chauss@Remplir(Â«CDUP;r;nÂ»)
 			Chauss@Vider(Reponse)
 			GOTOPRINTDUTEXTE(&Reponse)
 		AC
 		local@ChercherSuivant()
 	FinTantQue
-	GOTOPRINTDUTEXTE(;«Fin du parcours»)
+	GOTOPRINTDUTEXTE(;Â«Fin du parcoursÂ»)
 APLUS
 
-§EnvoyerPort:ASV
+Â§EnvoyerPort:ASV
 	encasderreurGOTO %%reessayer
 	
-	§reessayer
+	Â§reessayer
 	Port=+*(1)
 	Serveur@Cordonnier(&Port)
 	
-	GOTOPRINTDUTEXTE(;&Port«Port=»)
+	GOTOPRINTDUTEXTE(;&PortÂ«Port=Â»)
 	encasderreurGOTO %%fin
-	TextePort=«;r;n»_}&Port |* *(255){_*`,'_}&Port |>*(8){_ ^
-		*`,'_&IPTxt_«PORT »
+	TextePort=Â«;r;nÂ»_}&Port |* *(255){_*`,'_}&Port |>*(8){_ ^
+		*`,'_&IPTxt_Â«PORT Â»
 	
 	Chauss@Remplir(&TextePort)
 	Chauss@Vider(Reponse)
 	GOTOPRINTDUTEXTE(&Reponse)
 	AUTOGOTOZ }&Reponse diff *(200){ / GOTOerreur(&Reponse)
-	§fin
+	Â§fin
 APLUS
 
-§ChercherPassif:ASV(Rep)
+Â§ChercherPassif:ASV(Rep)
 	pingouin debut
 	pingouin fin
-	debut=OUQUILESTLETEXTE(&Rep «(»)
-	fin=OUQUILESTLETEXTE(&Rep «)»)
+	debut=OUQUILESTLETEXTE(&Rep Â«(Â»)
+	fin=OUQUILESTLETEXTE(&Rep Â«)Â»)
 	pingouin ip
 	ip=PrendsUnMorceau(&Rep }&debut+*(1){ }&fin{)
 	pingouin tip
-	tip=bananasplit(&ip «,»)
-	PsvServeur=&tip<*(3)>_«.»_&tip<*(2)>_«.»_&tip<*(1)>_«.»_&tip<*(0)>
+	tip=bananasplit(&ip Â«,Â»)
+	PsvServeur=&tip<*(3)>_Â«.Â»_&tip<*(2)>_Â«.Â»_&tip<*(1)>_Â«.Â»_&tip<*(0)>
 	PsvPort=}&tip<*(4)> MULTIPLICATION *(256){+&tip<*(5)>
-	GOTOPRINTDUTEXTE(; &PsvPort «:» &PsvServeur)
+	GOTOPRINTDUTEXTE(; &PsvPort Â«:Â» &PsvServeur)
 APLUS
 
-§LireFichier:ASV
+Â§LireFichier:ASV
 	tache=GOTOUNIVERSPARALLELEouizzz %%ici
 	REGOTO
 	
-	§ici
+	Â§ici
 	Chaussette sauvage c
 	
 	pingouin Texte
-	FichierLu=«»
+	FichierLu=Â«Â»
 	encasderreurGOTO %%Fin
 	GOTO Serveur@Tricoter(&PsvServeur &PsvPort)
 	c=Serveur@Chausser()
@@ -219,27 +219,27 @@ APLUS
 		GOTO ENTRETONTEXTE()
 	FinTantQue
 	
-	§Fin
-	GOTOPRINTDUTEXTE(; «=>Fin» &TexteErreur)
+	Â§Fin
+	GOTOPRINTDUTEXTE(; Â«=>FinÂ» &TexteErreur)
 	GOTOFINTACHE
 APLUS
 
-§EcrireFichier:ASV(nom)
+Â§EcrireFichier:ASV(nom)
 	tache=GOTOUNIVERSPARALLELEouizzz %%ici
 	REGOTO
 	
-	§ici
+	Â§ici
 	Chaussette sauvage c
-	GOTOPRINTDUTEXTE(«Serveur prêt à se lancer;n»)
+	GOTOPRINTDUTEXTE(Â«Serveur prÃªt Ã  se lancer;nÂ»)
 	c=Serveur@Chausser()
-	GOTOPRINTDUTEXTE(«Serveur lancé;n»)
+	GOTOPRINTDUTEXTE(Â«Serveur lancÃ©;nÂ»)
 	pingouin F
 	pingouin Contenu
 	F=OUVRIRFICHIER(&nom *(0) *(1))
 	Contenu=ENTRETONTEXTE(&F TailleFichier(&F))
-	GOTOPRINTDUTEXTE(; « octets» $ Contenu tailleenlongueur)
+	GOTOPRINTDUTEXTE(; Â« octetsÂ» $ Contenu tailleenlongueur)
 	c@Remplir(&Contenu)
-	GOTOPRINTDUTEXTE(«Serveur fermé;n»)
+	GOTOPRINTDUTEXTE(Â«Serveur fermÃ©;nÂ»)
 	c=*(0)	
 	GOTOFINTACHE
 APLUS

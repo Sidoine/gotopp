@@ -2,7 +2,7 @@
 use File::Copy;
 
 my $base='.';
-#Programme pour créer l'aide du langage
+#Programme pour crÃ©er l'aide du langage
 #our %pri;
 $rsortie="$base/chm/html";
 $rchm="$base/chm";
@@ -21,11 +21,11 @@ copy("style.css","$rsortie/style.css");
 &EcrireGrammaire('src/grammaire.txt','Grammaire');
 &EcrireGrammaire('src/technique.txt','Infos techniques');
 &EcrireGrammaire('src/motsclefs.txt','Mots-clefs');
-&EcrireGrammaire('src/operateurs.txt','Opérateurs');
+&EcrireGrammaire('src/operateurs.txt','OpÃ©rateurs');
 &OuvrirReferences();
 &ChargerMotsClefs('src/motsclefs.txt');
-$base="../interpreteur/interne";
-$modules="../modules";
+$base="../legacy/interpreteur/interne";
+$modules="../legacy/modules";
 &Traiter("$base/chaines.cpp","$base/console.cpp","$base/divers.cpp","$base/hasard.cpp",
 	"$base/io.cpp","$base/maths.cpp","$base/systeme.cpp","$base/tableaux.cpp",
 	"$modules/chaussettes/chaussettes.cpp","$modules/tortue/tortue.cpp");
@@ -104,7 +104,7 @@ Contents file=Langage.hhc
 Default topic=$rfichier/intro.html
 Display compile progress=No
 Index file=Langage.hhk
-Language=0x40c Français (standard)
+Language=0x40c FranÃ§ais (standard)
 
 [FILES]
 $rfichier/intro.html
@@ -226,7 +226,7 @@ ENTETE
 				$texte=~s/#titre2(.*?)titre2#/<h3>$1<\/h3>/gs;
 				$texte=~s/#liste(.*?)liste#/&TraiterListe($1)/gse;
 				$texte=~s/#table\s*(.*?)\s*table#/&TraiterTable($1)/gse;
-				$texte=~s/£(.*?)£/<b>$1<\/b>/gs;
+				$texte=~s/Â£(.*?)Â£/<b>$1<\/b>/gs;
 				$texte=~s/\$(.*?)\$/'<a href="'.&url_code($1).".html\">$1<\/a>"/gse;
 				print S $texte;
 				$texte='';
@@ -270,31 +270,31 @@ PAGE
 
 sub OuvrirReferences
 {
-	#Ecriture du livre "Références"
+	#Ecriture du livre "RÃ©fÃ©rences"
 	print G <<"REF";
 		<LI> <OBJECT type="text/sitemap">
-		<param name="Name" value="Références">
+		<param name="Name" value="RÃ©fÃ©rences">
 		</OBJECT>
 		<UL>
 REF
 	print GH <<"REF";
-		<li>Références
+		<li>RÃ©fÃ©rences
 			<ul>
 REF
 }
 
 sub TablePriorites
 {
-	#Table des priorités
+	#Table des prioritÃ©s
 	print G <<"ORDRE";
 <LI> <OBJECT type="text/sitemap">
-		<param name="Name" value="Table des priorités">
+		<param name="Name" value="Table des prioritÃ©s">
 		<param name="Local" value="$rfichier/priorite.html">
 		</OBJECT></LI>
 ORDRE
 
 	print GH <<"ORDRE";
-<li><a href="priorite.html" target="txt">Table des priorités</a></li>
+<li><a href="priorite.html" target="txt">Table des prioritÃ©s</a></li>
 ORDRE
 	
 	print H "$rfichier/priorite.html\n";
@@ -304,19 +304,19 @@ ORDRE
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
-	<title>Table des priorités</title>
+	<title>Table des prioritÃ©s</title>
 	<link rel="stylesheet" type="text/css" href="style.css" />
 </head>
 <body bgcolor="#FFFFFF">
-<h1>Table des priorités</h1>
-<p>Seules les fonctions ayant une priorité différente de 10 et les opérateurs et mots-clefs
-ayant une priorité différente de 1 sont mentionnées dans cette table.
-Toutes les autres fonctions décrites dans ce manuel ont une priorité de 10. Tous les autres mots-clefs
-et les autres opérateurs ont une priorité de 1.
-Toutes les constantes, les variables ou fonctions que vous définissez ont une
-priorité de 1.</p>
+<h1>Table des prioritÃ©s</h1>
+<p>Seules les fonctions ayant une prioritÃ© diffÃ©rente de 10 et les opÃ©rateurs et mots-clefs
+ayant une prioritÃ© diffÃ©rente de 1 sont mentionnÃ©es dans cette table.
+Toutes les autres fonctions dÃ©crites dans ce manuel ont une prioritÃ© de 10. Tous les autres mots-clefs
+et les autres opÃ©rateurs ont une prioritÃ© de 1.
+Toutes les constantes, les variables ou fonctions que vous dÃ©finissez ont une
+prioritÃ© de 1.</p>
 <table>
-<tr><th>Fonction</th><th>Priorité</th></tr>
+<tr><th>Fonction</th><th>PrioritÃ©</th></tr>
 ENTETE
 
 	foreach $fonc (sort {$pri{$b} <=> $pri{$a}} keys %pri)
@@ -527,7 +527,7 @@ ENTETE
 		
 		if (scalar @param)
 		{
-			print F "<h4>Paramètres d'entrée</h4>\n<dl>\n";
+			print F "<h4>ParamÃ¨tres d'entrÃ©e</h4>\n<dl>\n";
 			for my $param (@param)
 			{
 				my @p=@{$param};
@@ -539,15 +539,15 @@ ENTETE
 		{
 			print F "<h4>Retour</h4>\n<dl>\n";
 			
-			$return[1]=~s/£(.*?)£/<a href="#e$1">$1<\/a>/g;
+			$return[1]=~s/Â£(.*?)Â£/<a href="#e$1">$1<\/a>/g;
 			print F "\t<dt><a name=\"#sreturn\" />$return[0]</a></dt>\n<dd>$return[1]</dd>";
 			print F "</dl>\n";
 		}
 		if ($longdesc)
 		{
 			$longdesc=~s/\n\n/<\/p><p>/gs;
-			$longdesc=~s/¤(.*?)¤/<a href="#s$1">$1<\/a>/gs;
-			$longdesc=~s/£(.*?)£/<a href="#e$1">$1<\/a>/gs;
+			$longdesc=~s/Â¤(.*?)Â¤/<a href="#s$1">$1<\/a>/gs;
+			$longdesc=~s/Â£(.*?)Â£/<a href="#e$1">$1<\/a>/gs;
 			$longdesc=~s/\b(\Q$nom\E)\b/<b>$1<\/b>/gs;
 			$longdesc=~s/\$(.*?)\$/'<a href="'.&url_code($1).".html\">$1<\/a>"/gse;
 			print F "<h4>Remarques</h4>\n<p>$longdesc</p>\n";
@@ -603,7 +603,7 @@ TYPE
 		<ul>
 TYPE
 	
-	#Ecriture des catégories de référence
+	#Ecriture des catÃ©gories de rÃ©fÃ©rence
 	foreach my $c (sort {$a cmp $b} keys %cat)
 	{
 		my $cc=&url_code($c);
@@ -680,12 +680,12 @@ sub Illuminer
 	my $exemple=$_[0];
 	$exemple=~s/<\/p><p>/\n\n/gs;
 	$exemple=~s/(\Q$_[1]\E)/<span class="fonction">$1<\/span>/gs;
-	$exemple=~s/(§[\d\w]+)/<span class="etiquette">$1<\/span>/gs;
+	$exemple=~s/(Â§[\d\w]+)/<span class="etiquette">$1<\/span>/gs;
 	$exemple=~s/(%[\d\w]+)/<span class="nombre">$1<\/span>/gs;
 	$exemple=~s/(\?[\d,]+)/<span class="nombre">$1<\/span>/gs;
 	$exemple=~s/(\*`.*')/<span class="carac">$1<\/span>/gs;	
 	$exemple=~s/(\*\(.*?\))/<span class="nombre">$1<\/span>/gs;
-	$exemple=~s/«(.*?)»/<span class="chaine">&laquo;$1&raquo;<\/span>/gs;
+	$exemple=~s/Â«(.*?)Â»/<span class="chaine">&laquo;$1&raquo;<\/span>/gs;
 	$exemple=~s/(\#!.*?!\#)/<span class="commentaire">$1<\/span>/gs;
 	$exemple=~s/(\bGOTO\s.*)/<span class="commentaire">$1<\/span>/g;
 	#$exemple=~s/(\bpingouin\b)/<span class="syntaxe">$1<\/span>/gs;

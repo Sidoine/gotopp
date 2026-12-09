@@ -1,0 +1,5 @@
+niveaugourou 0
+parts=bananasplit(«a,b,c» ^/,/)
+GOTOPRINTDUTEXTE(&parts<*(0)>)
+GOTOPRINTDUTEXTE(&parts<*(1)>)
+GOTOPRINTDUTEXTE(&parts<*(2)>)

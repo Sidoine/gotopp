@@ -1,9 +1,9 @@
 GOTOPRINT()
-ง9110
+ยง9110
 GOTOCMP = &GOTOCMP + *(1)
 GOTOGOTO() *(9110) ?50 *(989) ?50
 GOTOPRINT()
-ง989
+ยง989
 GOTOCMP = *(110)
 GOTOPRINTDUTEXTE() ;*`b' *`o' *`n' *`j' *(110) *`o' *`u' *`r'
 MACHIN=&GOTOCMP - *(15) + *(10)

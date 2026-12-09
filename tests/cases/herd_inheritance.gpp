@@ -1,0 +1,11 @@
+troupeau Base
+pingouin id
+fintroupeau
+troupeau Extended:Base
+pingouin age
+fintroupeau
+Extended user
+user@id=*(17)
+user@age=*(9)
+GOTOPRINTDUTEXTE(&user@id)
+GOTOPRINTDUTEXTE(&user@age)

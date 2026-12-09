@@ -7,16 +7,16 @@ B=A
 GOTOPRINTDUTEXTE() ; &I A ##
 J=*(0)
 
-ง1
+ยง1
 GOTOGOTO() *(2) &I nimportequoitochances *(3) &I nimportequoitochances
 
 GOTOPRINT()
 GOTOFIN
 
-ง2
+ยง2
 J=&J+*(1)
 GOTOGOTO() *(1) ?100
 
-ง3
+ยง3
 J=&J-*(1)
 GOTOGOTO() *(1) ?100

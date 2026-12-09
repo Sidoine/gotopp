@@ -1,0 +1,4 @@
+niveaugourou 0
+expression=TuerOgre@Compiler(«([0-9]+)»)
+GOTOPRINTDUTEXTE(OUQUILESTLETEXTE(«id42» &expression))
+GOTOPRINTDUTEXTE(TuerOgre@Valeur(*(1)))

@@ -1,0 +1,99 @@
+{
+  "name": "gotopp-language-support",
+  "displayName": "GOTO++ Language Support",
+  "description": "Coloration syntaxique, diagnostics et complétion pour GOTO++.",
+  "version": "0.1.0",
+  "publisher": "gotopp",
+  "license": "GPL-2.0-only",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Sidoine/gotopp.git"
+  },
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "activationEvents": [
+    "onLanguage:gotopp"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "languages": [
+      {
+        "id": "gotopp",
+        "aliases": [
+          "GOTO++",
+          "gotopp"
+        ],
+        "extensions": [
+          ".gpp",
+          ".gpt"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "gotopp",
+        "scopeName": "source.gotopp",
+        "path": "./syntaxes/gotopp.tmLanguage.json",
+        "embeddedLanguages": {
+          "meta.embedded.block.gotopp": "gotopp"
+        }
+      },
+      {
+        "scopeName": "gotopp.markdown",
+        "path": "./syntaxes/gotopp-markdown.tmLanguage.json",
+        "injectTo": [
+          "text.html.markdown"
+        ],
+        "embeddedLanguages": {
+          "meta.embedded.block.gotopp": "gotopp"
+        }
+      }
+    ],
+    "configuration": {
+      "title": "GOTO++",
+      "properties": {
+        "gotopp.languageServerPath": {
+          "type": "string",
+          "default": "dotnet",
+          "description": "Commande .NET utilisée pour démarrer le serveur de langage GOTO++."
+        },
+        "gotopp.guruLevel": {
+          "type": "number",
+          "enum": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "default": 3,
+          "description": "Niveau gourou utilisé pour les diagnostics."
+        },
+        "gotopp.languageServerDll": {
+          "type": "string",
+          "default": "${extensionPath}/server/GotoSharp.LanguageServer.dll",
+          "description": "Chemin du DLL publié du serveur de langage."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc --noEmit -p ./ && esbuild src/extension.ts --bundle --platform=node --external:vscode --outfile=out/extension.js --sourcemap",
+    "package-server": "dotnet publish ../GotoSharp.LanguageServer/GotoSharp.LanguageServer.csproj -c Release -p:UseAppHost=false -o server",
+    "package": "vsce package"
+  },
+  "dependencies": {
+    "vscode-languageclient": "^9.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/vscode": "^1.90.0",
+    "@vscode/vsce": "^4.1.1",
+    "esbuild": "^0.28.2",
+    "typescript": "^5.7.2"
+  }
+}

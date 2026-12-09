@@ -1,11 +1,11 @@
 GOTO Premier jeu en Goto++
 
-GOTOPRINTDUTEXTE() ; «Le jeu du [cherche un nombre entre 1 et 100] version 1.1:»
+GOTOPRINTDUTEXTE() ; Â«Le jeu du [cherche un nombre entre 1 et 100] version 1.1:Â»
 nombre = &nombre enentier
 score = *(0)
-§1
+Â§1
 score = &score + *(1)
-GOTOPRINTDUTEXTE() ; «Entre un nombre:» ;
+GOTOPRINTDUTEXTE() ; Â«Entre un nombre:Â» ;
 essai = ENTREUNNOMBRE()
 dif = &essai - &nombre
 test = &dif + *(100)
@@ -13,16 +13,16 @@ test = &test : *(100)
 test = &test enentier
 test = &test MULTIPLICATION *(100)
 GOTOGOTO() *(2) &test nimportequoitochances
-GOTOPRINTDUTEXTE() ; «C'est plus.»
+GOTOPRINTDUTEXTE() ; Â«C'est plus.Â»
 GOTOGOTO() *(1) ?100
 GOTO pour la forme
-§2
+Â§2
 dif = &dif MULTIPLICATION *(100)
 GOTOGOTO() *(100) ?100 *(3) &dif nimportequoitochances
-§3
-GOTOPRINTDUTEXTE() ; «C'est moins.»
+Â§3
+GOTOPRINTDUTEXTE() ; Â«C'est moins.Â»
 GOTOGOTO() *(1) ?100
-§100
-GOTOPRINTDUTEXTE() ; &score «Bravo ! Ton score est de : »
+Â§100
+GOTOPRINTDUTEXTE() ; &score Â«Bravo ! Ton score est de : Â»
 GOTOFIN
 GOTO ouais y a meme des trucs apres la fin

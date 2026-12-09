@@ -1,0 +1,11 @@
+GOTOPASMALIN %debut
+troupeau Machin
+	pingouin Herbert
+	berger
+fintroupeau
+§0:ASV(x):Machin
+	Herbert=&x
+APLUS
+§debut
+Machin Coco(*(2))
+GOTOPRINTDUTEXTE(&Coco@Herbert)

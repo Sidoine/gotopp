@@ -7,6 +7,6 @@ Onyva()
 
 GOTOFIN
 
-§special:ASV(k x y)
-	GOTOPRINTDUTEXTE(; &k « k=» &y « y=» &x « x=»)
+Â§special:ASV(k x y)
+	GOTOPRINTDUTEXTE(; &k Â« k=Â» &y Â« y=Â» &x Â« x=Â»)
 APLUS

@@ -1,0 +1,12 @@
+troupeau Point
+pingouin X
+pingouin Y
+fintroupeau
+Point first
+Point second
+first@X=*(3)
+first@Y=*(4)
+second==&first
+second@X=*(8)
+GOTOPRINTDUTEXTE(&first@X)
+GOTOPRINTDUTEXTE(&first@Y)

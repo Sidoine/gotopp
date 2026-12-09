@@ -1,0 +1,13 @@
+result=%work()
+GOTOPRINTDUTEXTE(&result)
+GOTOFIN
+§work:ASV()
+entier local=*(0)
+task=GOTOUNIVERSPARALLELEouizzz %%child
+local=*(1)
+BigCrunch(&task)
+REGOTO &local
+§child
+local=*(5)
+GOTOFINTACHE
+APLUS

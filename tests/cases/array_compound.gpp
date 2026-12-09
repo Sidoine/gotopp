@@ -1,0 +1,3 @@
+values=tab(*(2) *(3))
+values<*(1)>=+*(4)
+GOTOPRINTDUTEXTE(&values<*(1)>)

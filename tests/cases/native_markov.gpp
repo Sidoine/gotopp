@@ -1,0 +1,5 @@
+text=«abc»
+Markov() %1 text *`a' *`z' «ab» «ba»
+GOTOFIN
+§1
+GOTOPRINTDUTEXTE(&text)

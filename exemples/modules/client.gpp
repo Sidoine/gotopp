@@ -3,11 +3,11 @@ GOTO -t estes ts-
 GOTOMODULE chaussettes
 
 Chaussette Client
-Client@Tricoter(«localhost» *(1255))
-GOTOPRINTDUTEXTE(«Connecté;n»)
-§Boucle
+Client@Tricoter(Â«localhostÂ» *(1255))
+GOTOPRINTDUTEXTE(Â«ConnectÃ©;nÂ»)
+Â§Boucle
 	a=ENTRETONTEXTE()
-	Client@Remplir(«;n»_&a)
+	Client@Remplir(Â«;nÂ»_&a)
 	texte=Client@LireLigne()
-	GOTOPRINTDUTEXTE() ; &texte «Reçu : »
+	GOTOPRINTDUTEXTE() ; &texte Â«ReÃ§u : Â»
 GOTOPASMALIN %Boucle

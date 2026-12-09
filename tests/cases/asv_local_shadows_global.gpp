@@ -1,0 +1,9 @@
+niveaugourou 0
+x=*(10)
+%changeLocal()
+GOTOPRINTDUTEXTE(&x)
+GOTOFIN
+§changeLocal:ASV
+entier x
+x=*(20)
+APLUS

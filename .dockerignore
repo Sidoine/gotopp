@@ -1,0 +1,12 @@
+.git
+.github
+.vs
+**/bin
+**/obj
+**/node_modules
+**/*.vsix
+legacy
+tests
+vscode-gotopp
+build-legacy*
+build-legacy-*

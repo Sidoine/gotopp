@@ -1,0 +1,13 @@
+troupeau GIVRE Glop
+pingouin Albert
+machineapingouins Incrementer
+fintroupeau
+Glop first
+Glop second
+first@Albert=*(2)
+second@Incrementer()
+GOTOPRINTDUTEXTE(&first@Albert)
+GOTOFIN
+§Incrementer:ASV:Glop
+Albert=+*(3)
+APLUS

@@ -1,0 +1,55 @@
+@page "/actualites"
+@using System.Reflection
+@using System.Text.RegularExpressions
+@using System.Xml.Linq
+
+<PageTitle>Actualités — GOTO++</PageTitle>
+
+<main class="news-site">
+    <SiteHeader />
+    <section class="news-intro">
+        <div>
+            <p class="eyebrow"><span class="tiny-green-dot"></span> LE CARNET DU LANGAGE</p>
+            <h1>Actualités</h1>
+            <p>Les nouvelles du GOTO++ : jeux, versions et autres annonces de haute importance.</p>
+        </div>
+        <img src="images/journal.png" alt="Illustration historique du journal des nouvelles" />
+    </section>
+    <section class="news-list" aria-label="Liste des actualités">
+        @if (Stories.Count == 0)
+        {
+            <p class="news-empty">Les nouvelles sont momentanément indisponibles.</p>
+        }
+        else
+        {
+            @foreach (var story in Stories)
+            {
+                <article class="news-card">
+                    <div class="news-date"><span>@story.Year</span><i></i></div>
+                    <div class="news-content"><p class="news-kicker">GOTO++ <span>·</span> ACTUALITÉS</p><h2>@story.Title</h2><p>@story.Summary</p></div>
+                    <div class="news-glyph" aria-hidden="true">↗</div>
+                </article>
+            }
+        }
+    </section>
+    <footer class="site-footer"><a href="/" class="footer-brand">GOTO++ <span>·</span> Actualités</a><a href="/playground">Essayer le langage →</a></footer>
+</main>
+
+@code {
+    private IReadOnlyList<NewsStory> Stories { get; set; } = [];
+
+    protected override void OnInitialized()
+    {
+        using var feed = typeof(Actualites).Assembly.GetManifestResourceStream("GotoSharp.Website.Actualites.fr.xml");
+        if (feed is null) return;
+        var document = XDocument.Load(feed);
+        Stories = document.Root?.Element("channel")?.Elements("item")
+            .Select(item => new NewsStory(
+                item.Element("title")?.Value.Trim() ?? "Nouvelle",
+                Regex.Match(item.Element("pubDate")?.Value ?? string.Empty, @"\b\d{4}\b").Value,
+                item.Element("description")?.Value.Trim() ?? string.Empty))
+            .ToArray() ?? [];
+    }
+
+    private sealed record NewsStory(string Title, string Year, string Summary);
+}

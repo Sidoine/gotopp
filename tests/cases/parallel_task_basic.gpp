@@ -1,0 +1,7 @@
+task=GOTOUNIVERSPARALLELEouizzz %worker
+BigCrunch(&task)
+GOTOPRINTDUTEXTE(&shared)
+GOTOFIN
+§worker
+shared=«done»
+GOTOFINTACHE

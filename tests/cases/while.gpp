@@ -1,0 +1,5 @@
+counter=*(0)
+TantQue } &counter inf *(3) {
+GOTOPRINTDUTEXTE(&counter)
+counter=+*(1)
+FinTantQue

@@ -1,0 +1,5 @@
+GOTOPRINTDUTEXTE(%4(*(3) *(4)))
+GOTOFIN
+§4:ASV(x y)
+	REGOTO &x+&y
+APLUS

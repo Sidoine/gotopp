@@ -1,0 +1,13 @@
+troupeau Compte
+pingouin valeur
+berger
+fintroupeau
+Compte premier
+Compte second
+premier@valeur=+*(2)
+GOTOPRINTDUTEXTE(&premier@valeur)
+GOTOPRINTDUTEXTE(&second@valeur)
+GOTOFIN
+§0:ASV:Compte
+valeur=*(5)
+APLUS

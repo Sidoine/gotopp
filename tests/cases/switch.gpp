@@ -1,0 +1,22 @@
+v=*(0)
+choice=*(2)
+GOTOMULTIPLE } &choice {
+?*(1)?
+v=*(1)
+arret
+?*(2)?
+v=*(2)
+arret
+?défaut?
+v=*(3)
+FINGOTOMULTIPLE
+GOTOPRINTDUTEXTE(&v)
+choice=*(9)
+GOTOMULTIPLE } &choice {
+?*(1)?
+v=*(11)
+arret
+?défaut?
+v=*(9)
+FINGOTOMULTIPLE
+GOTOPRINTDUTEXTE(&v)

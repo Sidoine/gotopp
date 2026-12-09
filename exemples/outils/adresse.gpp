@@ -6,8 +6,8 @@ GOTO /!\ Attention ce code contient des vrais bouts de bonheur !
 
 GOTOPASMALIN %start
 
-GOTOBIBLIOTHEQUE tresrapide
-GOTOBIBLIOTHEQUE chainelib
+GOTOBIBLIOTHEQUE ../divers/tresrapide
+GOTOBIBLIOTHEQUE ../divers/chainelib
 
 troupeau Gars
   pingouin prenom
@@ -25,182 +25,182 @@ fintroupeau
 
 Gars Liste<>
 
-§init:ASV(v):Gars
+Â§init:ASV(v):Gars
 pingouin s
 pingouin i
 s == monpitipingouin
 i = *(0)
-§itemboucle
+Â§itemboucle
 s<&i> = &v
 i=+*(1)
 GOTOGOTO() %%itemboucle &nib - &i - *(1) MULTIPLICATION *(100) nimportequoitochances
 APLUS
 
-§tochaine:ASV(g):Gars
+Â§tochaine:ASV(g):Gars
 pingouin s
 pingouin r
 pingouin i
 s == monpitipingouin
-r = «»
+r = Â«Â»
 i = *(0)
-§itemboucle
+Â§itemboucle
 r = &g _ &s<&i> _ &r
 i=+*(1)
 GOTOGOTO() %%itemboucle &nib - &i - *(1) MULTIPLICATION *(100) nimportequoitochances
 REGOTO &s<&nib - *(1)> _ &r
 APLUS
 
-§edit:ASV:Gars
+Â§edit:ASV:Gars
 pingouin s
 pingouin i
 pingouin t
 s == monpitipingouin
 i = *(-1)
-§itemboucle
+Â§itemboucle
 i =+ *(1)
 GOTOGOTO() %%finboucle &i - &nib + *(1) MULTIPLICATION *(100) nimportequoitochances
-GOTOPRINTDUTEXTE() « -> Nouvelle valeur (rien laisse inchange) : » ; &s<&i> « : » &Liste<*(0)><&i>
+GOTOPRINTDUTEXTE() Â« -> Nouvelle valeur (rien laisse inchange) : Â» ; &s<&i> Â« : Â» &Liste<*(0)><&i>
 t = DecalageASki(}ENTRETONTEXTE(){ *`	' *`	' *` ')
 GOTOGOTO() %%itemboucle *(1) - t tailleenlongueur MULTIPLICATION *(100) nimportequoitochances
 s<&i> = &t
 GOTOPASMALIN %%itemboucle
-§finboucle
+Â§finboucle
 APLUS
 
-§sendmail:ASV:Gars
-GOTOPRINTDUTEXTE() ; «Bon, ca marche qui si vous avez une commande mail et un interpreteur de commande qui fonctionne.»
-GOTOPRINTDUTEXTE() ; «Généralement, cela ne vaut que si vous etes sous un environnement UNIX.»
-GOTOPRINTDUTEXTE() ; «Au fait, un point (.) termine le mail que vous ecrivez.»
+Â§sendmail:ASV:Gars
+GOTOPRINTDUTEXTE() ; Â«Bon, ca marche qui si vous avez une commande mail et un interpreteur de commande qui fonctionne.Â»
+GOTOPRINTDUTEXTE() ; Â«GÃ©nÃ©ralement, cela ne vaut que si vous etes sous un environnement UNIX.Â»
+GOTOPRINTDUTEXTE() ; Â«Au fait, un point (.) termine le mail que vous ecrivez.Â»
 pingouin adr
-adr = «>"» _ &email _ « <» _ &nom _ « » _ &prenom _ «"»
+adr = Â«>"Â» _ &email _ Â« <Â» _ &nom _ Â« Â» _ &prenom _ Â«"Â»
 GOTOPRINTDUTEXTE() ; adr
-GOTODOS(&adr _ «mail »)
-GOTOPRINTDUTEXTE() ; « de facon bien.» &adr «Mail envoyé à »
+GOTODOS(&adr _ Â«mail Â»)
+GOTOPRINTDUTEXTE() ; Â« de facon bien.Â» &adr Â«Mail envoyÃ© Ã  Â»
 APLUS
 
-§quoitataille:ASV:Gars
+Â§quoitataille:ASV:Gars
 pingouin s
 pingouin i
 Gars t
 s == monpitipingouin
 i = *(0)
-§itemboucle
+Â§itemboucle
 t<&i> = s<&i> tailleenlongueur
 i=+*(1)
 GOTOGOTO() %%itemboucle &nib - &i - *(1) MULTIPLICATION *(100) nimportequoitochances
 REGOTO &t
 APLUS
 
-§maxtaille:ASV(t):Gars
+Â§maxtaille:ASV(t):Gars
 Gars zap t
 pingouin s
 pingouin i
 s == monpitipingouin
 i = *(0)
-§itemboucle
+Â§itemboucle
 GOTOGOTO() %%ok &s<&i> - &t<&i> MULTIPLICATION *(100) nimportequoitochances
 s<&i> = &t<&i>
-§ok
+Â§ok
 i=+*(1)
 GOTOGOTO() %%itemboucle &nib - &i - *(1) MULTIPLICATION *(100) nimportequoitochances
 APLUS
 
-§retaille:ASV(t):Gars
+Â§retaille:ASV(t):Gars
 Gars zap t
 pingouin s
 pingouin i
 s == monpitipingouin
 i = *(0)
-§itemboucle
+Â§itemboucle
 s<&i> = }%CaRpet(*` ' &t<&i> - s<&i> tailleenlongueur){ _ &s<&i>
 i=+*(1)
 GOTOGOTO() %%itemboucle &nib - &i - *(1) MULTIPLICATION *(100) nimportequoitochances
 APLUS
 
-§start
+Â§start
 
-GOTOPRINTDUTEXTE() ; «loading...»
+GOTOPRINTDUTEXTE() ; Â«loading...Â»
 
-Liste<*(0)>@prenom = «Prenom»
-Liste<*(0)>@nom = «Nom»
-Liste<*(0)>@tel = «Telephone»
-Liste<*(0)>@email = «E-Mail»
+Liste<*(0)>@prenom = Â«PrenomÂ»
+Liste<*(0)>@nom = Â«NomÂ»
+Liste<*(0)>@tel = Â«TelephoneÂ»
+Liste<*(0)>@email = Â«E-MailÂ»
 
 nib = Liste<*(0)> tailleenlongueur
 
 
 
-fich = «adresse.dat»
+fich = Â«adresse.datÂ»
 GOTOCHEPA() %load ?100
 GOTOPASMALIN %affichemenu
 
-§load:ASV
+Â§load:ASV
 fichier F()
 F@OUVRIR(&fich)
 GOTONONNULPOURLESNULS %%ficherreur }F@Fin(){
 nb=F@LIREUNNOMBRE()
 GOTOPASMALIN %%testload
-§loaditem
+Â§loaditem
 ligne=F@LIREDUTEXTE(&F)
 i=*(0)
-§itemboucle
-trouve=OUQUILESTLETEXTE(&ligne «	»)
+Â§itemboucle
+trouve=OUQUILESTLETEXTE(&ligne Â«	Â»)
 Liste<&nb><&i>=PrendsUnMorceau(&ligne *(0) &trouve)
 ligne = PrendsUnMorceau(&ligne }&trouve + *(1){ *(0))
 i=+*(1)
 GOTOGOTO() %%itemboucle &nib - &i MULTIPLICATION *(100) nimportequoitochances
 nb=-*(1)
-§testload
+Â§testload
 GOTONONNULPOURLESNULS %%loaditem &nb
 F = *(0)
-GOTOPRINTDUTEXTE() ; «" a ete charge de facon bien.» &fich «  -> Le fichier "»
+GOTOPRINTDUTEXTE() ; Â«" a ete charge de facon bien.Â» &fich Â«  -> Le fichier "Â»
 REGOTO
-§ficherreur
-GOTOPRINTDUTEXTE() ; «" n'existe pas.» &fich «/!\ Le fichier "»
+Â§ficherreur
+GOTOPRINTDUTEXTE() ; Â«" n'existe pas.Â» &fich Â«/!\ Le fichier "Â»
 F=*(0)
 REGOTO
 APLUS
 
-§save:ASV
+Â§save:ASV
 nb = Liste tailleenlongueur - *(1)
-GOTOPRINTDUTEXTE() ; &nb «NB 2 : "»
-GOTOPRINTDUTEXTE() ; &fich «Fich : "»
+GOTOPRINTDUTEXTE() ; &nb Â«NB 2 : "Â»
+GOTOPRINTDUTEXTE() ; &fich Â«Fich : "Â»
 fichier F()
 F@OUVRIR(&fich *(1))
-GOTOPRINTDUTEXTE() ; &nb «NB 3 : "»
+GOTOPRINTDUTEXTE() ; &nb Â«NB 3 : "Â»
 GOTOPRINTDUTEXTE() ; &nb &F
-GOTOPRINTDUTEXTE() ; &nb «NB 4 : "»
+GOTOPRINTDUTEXTE() ; &nb Â«NB 4 : "Â»
 GOTOPASMALIN %%testsave
-§saveitem
-GOTOPRINTDUTEXTE() &Liste<&nb>@tochaine(«	») &F
+Â§saveitem
+GOTOPRINTDUTEXTE() &Liste<&nb>@tochaine(Â«	Â») &F
 GOTOPRINTDUTEXTE() ; &F
 nb=-*(1)
-§testsave
-GOTOPRINTDUTEXTE() ; &nb «NB 5 : "»
+Â§testsave
+GOTOPRINTDUTEXTE() ; &nb Â«NB 5 : "Â»
 GOTONONNULPOURLESNULS %%saveitem &nb
-GOTOPRINTDUTEXTE() ; &nb «NB 6 : "»
+GOTOPRINTDUTEXTE() ; &nb Â«NB 6 : "Â»
 F = *(0)
-GOTOPRINTDUTEXTE() ; «Attention, vous devez quitter prorement le programme si vous ne voulez pas perdre vos donnees.» ; «" a ete sauve de facon bien.» &fich «  -> Le fichier "»
+GOTOPRINTDUTEXTE() ; Â«Attention, vous devez quitter prorement le programme si vous ne voulez pas perdre vos donnees.Â» ; Â«" a ete sauve de facon bien.Â» &fich Â«  -> Le fichier "Â»
 REGOTO
 APLUS
 
-§menu
-GOTOPRINTDUTEXTE() «[appuyez sur <Entree> pour continuer]» ;
+Â§menu
+GOTOPRINTDUTEXTE() Â«[appuyez sur <Entree> pour continuer]Â» ;
 ENTREUNNOMBRE()
-§affichemenu
+Â§affichemenu
 INITIALISATION() sortirhe
 INITIALISATION() sortirhehe
 INITIALISATION() sortirhehehe
 sortirhe = } &sortirhe + }&sortirhehe MULTIPLICATION *(100){ + }&sortirhehehe MULTIPLICATION *(10000){ { enentier
-GOTOPRINTDUTEXTE() ; «*************** v 0.11b**» ; «*** CARNET D'ADRESSES ***» ; «*************************» ;;;
-GOTOPRINTDUTEXTE() ; ; « entree(s) dans la base.» }Liste tailleenlongueur - *(1){ «Il y a »
-GOTOPRINTDUTEXTE() ; «[0] - Afficher le carnet d'adresses (par defaut).»
-GOTOPRINTDUTEXTE() ; «[1] - Ajouter une entree.»
-GOTOPRINTDUTEXTE() ; «[2] - Trier.»
-GOTOPRINTDUTEXTE() ; «[3] - Sauvegarder le carnet d'adresses.»
-GOTOPRINTDUTEXTE() ; «[4] - L'envoyer a spamlist@niacland.org (a venir).»
-GOTOPRINTDUTEXTE() ; «] - Quitter ce programme drolement utile (marche pas parfois).» &sortirhe «[»
-GOTOPRINTDUTEXTE() «  -> Votre choix : » ;
+GOTOPRINTDUTEXTE() ; Â«*************** v 0.11b**Â» ; Â«*** CARNET D'ADRESSES ***Â» ; Â«*************************Â» ;;;
+GOTOPRINTDUTEXTE() ; ; Â« entree(s) dans la base.Â» }Liste tailleenlongueur - *(1){ Â«Il y a Â»
+GOTOPRINTDUTEXTE() ; Â«[0] - Afficher le carnet d'adresses (par defaut).Â»
+GOTOPRINTDUTEXTE() ; Â«[1] - Ajouter une entree.Â»
+GOTOPRINTDUTEXTE() ; Â«[2] - Trier.Â»
+GOTOPRINTDUTEXTE() ; Â«[3] - Sauvegarder le carnet d'adresses.Â»
+GOTOPRINTDUTEXTE() ; Â«[4] - L'envoyer a spamlist@niacland.org (a venir).Â»
+GOTOPRINTDUTEXTE() ; Â«] - Quitter ce programme drolement utile (marche pas parfois).Â» &sortirhe Â«[Â»
+GOTOPRINTDUTEXTE() Â«  -> Votre choix : Â» ;
 choix = ENTREUNNOMBRE()
 GOTOPRINTDUTEXTE() ;
 
@@ -210,37 +210,37 @@ GOTOGOTO() %err &choix - *(5) MULTIPLICATION *(100) nimportequoitochances
 
 GOTOGOTO() &choix ?100
 
-§err
-GOTOPRINTDUTEXTE() ; «/!\ Choix invalide espece de gnou !!!»
+Â§err
+GOTOPRINTDUTEXTE() ; Â«/!\ Choix invalide espece de gnou !!!Â»
 GOTOPASMALIN %menu
 
-§0
+Â§0
 max = Liste tailleenlongueur - *(1)
 GOTONONNULPOURLESNULS %affiche &max
-GOTOPRINTDUTEXTE() ; «/!\ Le carnet est vide !!!»
+GOTOPRINTDUTEXTE() ; Â«/!\ Le carnet est vide !!!Â»
 GOTOPASMALIN %menu
-§affiche
+Â§affiche
 Gars taille
 taille@init(*(0))
 nb=*(-1)
-§calctaille
+Â§calctaille
 nb=+*(1)
 taille@maxtaille(&Liste<&nb>@quoitataille())
 GOTOGOTO() %calctaille &max - &nb MULTIPLICATION *(100) nimportequoitochances
 Gars cur
 cur = &Liste<*(0)>
 cur@retaille(&taille)
-GOTOPRINTDUTEXTE() ; ; «*************************» ; «*** CARNET D'ADRESSES ***» ; «*************************» ;;;
-GOTOPRINTDUTEXTE() ; ; cur@tochaine(«   ») «	»
+GOTOPRINTDUTEXTE() ; ; Â«*************************Â» ; Â«*** CARNET D'ADRESSES ***Â» ; Â«*************************Â» ;;;
+GOTOPRINTDUTEXTE() ; ; cur@tochaine(Â«   Â») Â«	Â»
 nb=*(0)
-§afficheitem
+Â§afficheitem
 nb=+*(1)
 cur = &Liste<&nb>
 cur@retaille(&taille)
-GOTOPRINTDUTEXTE() ; cur@tochaine(« | ») «]	» &nb «[»
+GOTOPRINTDUTEXTE() ; cur@tochaine(Â« | Â») Â«]	Â» &nb Â«[Â»
 GOTOGOTO() %afficheitem &max - &nb MULTIPLICATION *(100) nimportequoitochances
-GOTOPRINTDUTEXTE() ; «[0] - Revenir au menu principal (par defaut).»
-GOTOPRINTDUTEXTE() «  -> Entrez un numéro pour envoyer un mail ou son negatif pour editer : » ;
+GOTOPRINTDUTEXTE() ; Â«[0] - Revenir au menu principal (par defaut).Â»
+GOTOPRINTDUTEXTE() Â«  -> Entrez un numÃ©ro pour envoyer un mail ou son negatif pour editer : Â» ;
 choix = ENTREUNNOMBRE()
 GOTOPRINTDUTEXTE() ;
 GOTOGOTO() %err ~ &choix - &max MULTIPLICATION *(100) nimportequoitochances
@@ -249,44 +249,44 @@ GOTOGOTO() %edit ~ &choix MULTIPLICATION *(100) nimportequoitochances
 GOTOGOTO() %affichemenu *(1) - &choix MULTIPLICATION *(100) nimportequoitochances
 Liste<&choix>@sendmail()
 GOTOPASMALIN %0
-§edit
+Â§edit
 Liste<~ &choix>@edit()
 GOTOPASMALIN %0
 
-§1
+Â§1
 max = Liste tailleenlongueur
 INITIALISATION() Liste<&max><*(0)>
 &Liste<&max>@edit()
 GOTOPASMALIN %menu
 
-§tri:ASV(a b)
+Â§tri:ASV(a b)
 Gars zap a
 Gars zap b
 GOTOGOTO() %%rand *(0) - &trigparam MULTIPLICATION *(100) nimportequoitochances
 GOTOGOTO() %%rand &trigparam - &nib + *(1) MULTIPLICATION *(100) nimportequoitochances
 REGOTO Compare(&a<&trigparam> &b<&trigparam>) MULTIPLICATION &trigparamo
-§rand
+Â§rand
 INITIALISATION() a
 REGOTO &a
 APLUS
 
-§2
+Â§2
 max = Liste tailleenlongueur - *(1)
 GOTONONNULPOURLESNULS %options &max
-GOTOPRINTDUTEXTE() ; «/!\ Le carnet est vide !!!»
+GOTOPRINTDUTEXTE() ; Â«/!\ Le carnet est vide !!!Â»
 GOTOPASMALIN %menu
-§options
-GOTOPRINTDUTEXTE() ; ; «*************************» ; «***       TRIER       ***» ; «*************************» ;;;
+Â§options
+GOTOPRINTDUTEXTE() ; ; Â«*************************Â» ; Â«***       TRIER       ***Â» ; Â«*************************Â» ;;;
 nb=*(0)
-§trichamp
-GOTOPRINTDUTEXTE() ; &Liste<*(0)><&nb> «] - Tri croissant : » }}&nb MULTIPLICATION *(2){ + *(1){ «[»
-GOTOPRINTDUTEXTE() ; &Liste<*(0)><&nb> «] - Tri decroissant : » }}&nb MULTIPLICATION *(2){ + *(2){ «[»
+Â§trichamp
+GOTOPRINTDUTEXTE() ; &Liste<*(0)><&nb> Â«] - Tri croissant : Â» }}&nb MULTIPLICATION *(2){ + *(1){ Â«[Â»
+GOTOPRINTDUTEXTE() ; &Liste<*(0)><&nb> Â«] - Tri decroissant : Â» }}&nb MULTIPLICATION *(2){ + *(2){ Â«[Â»
 nb=+*(1)
 GOTOGOTO() %trichamp &nib - &nb MULTIPLICATION *(100) nimportequoitochances
-GOTOPRINTDUTEXTE() ; «[9] - Tri croissant : Portnawak .»
-GOTOPRINTDUTEXTE() ; «[10] - Tri decroissant : Portnawak .»
-GOTOPRINTDUTEXTE() ; «[0] - Revenir au menu principal (par defaut).»
-GOTOPRINTDUTEXTE() «  -> Votre choix : » ;
+GOTOPRINTDUTEXTE() ; Â«[9] - Tri croissant : Portnawak .Â»
+GOTOPRINTDUTEXTE() ; Â«[10] - Tri decroissant : Portnawak .Â»
+GOTOPRINTDUTEXTE() ; Â«[0] - Revenir au menu principal (par defaut).Â»
+GOTOPRINTDUTEXTE() Â«  -> Votre choix : Â» ;
 choix = ENTREUNNOMBRE()
 GOTOPRINTDUTEXTE() ;
 
@@ -297,21 +297,21 @@ GOTOGOTO() %affichemenu *(1) - &choix MULTIPLICATION *(100) nimportequoitochance
 trigparam = &choix - *(1) : ?2
 trigparamo = }&trigparam - &trigparam enentier MULTIPLICATION *(4){ enentier - *(1)
 trigparam = &trigparam enentier
-GOTOPRINTDUTEXTE(«Calcul en cours...;n»)
+GOTOPRINTDUTEXTE(Â«Calcul en cours...;nÂ»)
 RangeCa(&Liste %tri *(1) Liste tailleenlongueur - *(1))
 GOTOPASMALIN %affiche
 
-§3
+Â§3
 GOTOCHEPA() %save ?100
 GOTOPASMALIN %menu
 
-§4
-GOTOPRINTDUTEXTE() ; «Pas implémenté, désolé...»
+Â§4
+GOTOPRINTDUTEXTE() ; Â«Pas implÃ©mentÃ©, dÃ©solÃ©...Â»
 GOTOPASMALIN %menu
 
-§5
-GOTOPRINTDUTEXTE() ; «Mais Mais Mais ?!? Comment êtes-vous venu ici ?»
+Â§5
+GOTOPRINTDUTEXTE() ; Â«Mais Mais Mais ?!? Comment Ãªtes-vous venu ici ?Â»
 GOTOPASMALIN %menu
 
-§exit
-GOTOPRINTDUTEXTE() « Au revoir ! Vous avez de la chance que je sois magnanime et que je ne formate pas votre disque dur !;n» ;
+Â§exit
+GOTOPRINTDUTEXTE() Â« Au revoir ! Vous avez de la chance que je sois magnanime et que je ne formate pas votre disque dur !;nÂ» ;

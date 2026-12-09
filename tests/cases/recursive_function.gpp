@@ -1,0 +1,12 @@
+result=%factorial(*(5))
+GOTOPRINTDUTEXTE(&result)
+GOTOFIN
+§factorial:ASV(n)
+AUTOGOTOZ } &n inf *(2) {
+REGOTO *(1)
+AC
+ACAC
+previous=%factorial(&n - *(1))
+REGOTO &n MULTIPLICATION &previous
+AC
+APLUS

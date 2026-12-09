@@ -1,0 +1,32 @@
+[
+  {
+    "file": "doc/markdown/grammaire.md",
+    "sha256": "870bba74f734524d42f0ea3f85dbb614cbe48f6df9679608a8f9745dfad0a300",
+    "initialization": "troupeau Machin\npingouin Jules\npingouin Gustave\npingouin Bertrand\nfintroupeau"
+  },
+  {
+    "file": "doc/markdown/grammaire.md",
+    "sha256": "cd523fe92c3a24bcff40d646ddc8df2d55ea6179902ae41721767d1dd5d72680",
+    "initialization": "troupeau Machin\npingouin Jules\npingouin Gustave\npingouin Bertrand\nfintroupeau"
+  },
+  {
+    "file": "doc/markdown/grammaire.md",
+    "sha256": "fe04923355b4daa6a5f06f6aecf35bfc88989a6239ae094128f1beba64f1993e",
+    "initialization": "troupeau MonTroupeau\npingouin Albert\npingouin Bertrand\nfintroupeau"
+  },
+  {
+    "file": "doc/markdown/motsclefs.md",
+    "sha256": "b67a6606a8754e124816ee3f4d6ceefab26351b4408e8c28ae2115134810e60f",
+    "reason": "line 3: variable i must be declared before use"
+  },
+  {
+    "file": "doc/markdown/grammaire.md",
+    "sha256": "94af45d4ece8867e6fe26634f42acbadb0809c9faf5f88973444a539bd04d25a",
+    "initialization": "troupeau Machin\npingouin Jules\npingouin Gustave\npingouin Bertrand\nfintroupeau"
+  },
+  {
+    "file": "doc/markdown/reference-modules-natifs.md",
+    "sha256": "66fcaa45ba1df84778c7564a9ff5814c260474e218c62e4a2f4433a2d01ce250",
+    "initialization": "§3\nGOTOFIN\n§4\nGOTOFIN"
+  }
+]

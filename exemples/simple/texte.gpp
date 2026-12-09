@@ -1,15 +1,15 @@
 #!
-	Exemple montrant l'utilisation des fonctions pour les chaînes
+	Exemple montrant l'utilisation des fonctions pour les chaÃ®nes
 	
 	Toujours par Sidoine
 !#
 
-J=«Bonjour Monsieur Crapaud»
-K=OUQUILESTLETEXTE(&J «Monsieur»)
+J=Â«Bonjour Monsieur CrapaudÂ»
+K=OUQUILESTLETEXTE(&J Â«MonsieurÂ»)
 GOTONONNULPOURLESNULS %1 &K
 GOTOFIN
 
-§1
+Â§1
 GOTOPRINTDUTEXTE(; PrendsUnMorceau(&J &K }&K+*(8){))
 GOTOPRINTDUTEXTE(; PrendsUnMorceau(&J &K *(0)))
 GOTOPRINTDUTEXTE(; }LeCaracNumero(&J &K){)

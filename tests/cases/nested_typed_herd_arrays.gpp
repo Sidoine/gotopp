@@ -1,0 +1,10 @@
+troupeau Machin
+pingouin Bertrand
+fintroupeau
+Machin Troupeau<><>
+Troupeau<*(1)><*(18)>@Bertrand=*(5)
+GOTOPRINTDUTEXTE(&Troupeau<*(1)><*(18)>@Bertrand)
+T=tailleenlongueur Troupeau
+GOTOPRINTDUTEXTE(&T)
+T=tailleenlongueur Troupeau<*(1)>
+GOTOPRINTDUTEXTE(&T)

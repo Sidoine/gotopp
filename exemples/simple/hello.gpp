@@ -1,8 +1,8 @@
 GOTO Le premier "Hello world"
 
-ง100
+ยง100
 GOTOPRINTDUTEXTE() ; *`s' *`r' *`e' *`v' *`i' *`n' *`u' *` ' *`o' *`l' *`l' *`e' *`h'
-ง2989
+ยง2989
 GOTOPRINTDUTEXTE() ; *`d' *`l' *`r' *`o' *`w' *` ' *`o' *`l' *`l' *`e' *`h'
 GOTOGOTO() %2989 ?50 %100 ?40
 

@@ -1,0 +1,9 @@
+value=*`x'
+GOTOMULTIPLE value
+?*`x' enentier?
+ GOTOPRINTDUTEXTE(«char»)
+?&TOUCHEECHAP?
+ GOTOPRINTDUTEXTE(«key»)
+?défaut?
+ GOTOPRINTDUTEXTE(«bad»)
+FINGOTOMULTIPLE

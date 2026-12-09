@@ -1,0 +1,11 @@
+niveaugourou 0
+a=tab(*(10) *(5) *(8) *(2))
+PouCharque pingouin z &a
+AUTOGOTOZ } &indice eg *(1) {
+continue
+AC
+GOTOPRINTDUTEXTE(&z)
+AUTOGOTOZ } &indice eg *(2) {
+arret
+AC
+FinTantQue

@@ -1,5 +1,5 @@
 MACHIN = *(0)
-ง10
+ยง10
 GOTOGOTO() *(100) ?49 *(101) ?49
 
 GOTOPRINTDUTEXTE() *` ' *`:' *`t' *`a' *`t' *`l' *`u' *`s' *`e' *`R'
@@ -7,13 +7,13 @@ GOTOPRINT()
 GOTOPRINTDUTEXTE() ;
 GOTOGOTO() *(102) ?100
 
-ง100
+ยง100
 MACHIN = &MACHIN + *(1)
 GOTOGOTO() *(10) ?100
 
-ง101
+ยง101
 MACHIN = &MACHIN - *(1)
 GOTOGOTO() *(10) ?100
 
-ง102
+ยง102
 

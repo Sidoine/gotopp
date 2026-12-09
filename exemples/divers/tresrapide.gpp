@@ -3,7 +3,7 @@
 
 Cette bibliotheque est une implementation du tri rapide (ou "couique sorte" dans la langue de skaquespire... saekeaspeere.. en anglais) avec une sur-couche de programmation parallele.
 
-Donc, si votre machine virtuelle GOTO++ est optimisé pour votre dodecatuple pentium XIX ou votre machine quantique dernier cri, vous avez de quoi exploser tous les benchs pour trier vos tableaux.
+Donc, si votre machine virtuelle GOTO++ est optimisÃ© pour votre dodecatuple pentium XIX ou votre machine quantique dernier cri, vous avez de quoi exploser tous les benchs pour trier vos tableaux.
 
 Synaxe: RangeCaSimple(l fon deb fin)
   l : le tableau a trier
@@ -14,7 +14,7 @@ La fonction de comparaison doit retourner une chance c tel que pour les parametr
   c = 0 si a = b
   c >= 100 si a>b
 
-Comme chez NIACsoftware, on ne fait pas les choses à moitié, il existe une version du tri ou on peut preciser les bornes de debut et de fin du tableau a trier
+Comme chez NIACsoftware, on ne fait pas les choses Ã  moitiÃ©, il existe une version du tri ou on peut preciser les bornes de debut et de fin du tableau a trier
 
 Synaxe: RangeCa(l fon deb fin)
   l : le tableau a trier
@@ -22,7 +22,7 @@ Synaxe: RangeCa(l fon deb fin)
   deb : l'indice de debut du tableau
   fin : l'indice de fin du tableau
 
-Et pour plus de joyeuseté joyeuse, les fonctions suivantes sont également offertes (et pour pas un p'ognon)
+Et pour plus de joyeusetÃ© joyeuse, les fonctions suivantes sont Ã©galement offertes (et pour pas un p'ognon)
 
 Syntaxe: PrintTableau(l) -> chaine
   l : un tableau
@@ -34,7 +34,7 @@ Comportement: une fonction de comparaison d'entiers
 
 Syntaxe: NCompareEntier(a b) -> chance
   a, b : deux entiers
-Comportement: la fonction de comparaison opposée
+Comportement: la fonction de comparaison opposÃ©e
 
 
 Merci ! Et ammusez-vous bien
@@ -60,11 +60,11 @@ GOTO GOTO GOTO GOTO GOTO GOTO GOTO GOTO OTOG OTOG OTOG OTOG OTOG OTOG OTOG OTOG
 GOTONONNULPOURLESNULS %FinBibRapide NumeroBiblio
 GOTOPASMALIN %ExempleBibRapide
 
-§RangeCaSimple:ASV(l fon)
+Â§RangeCaSimple:ASV(l fon)
 REGOTO %RangeCa(&l &fon *(0) l tailleenlongueur - *(1))
 APLUS
 
-§RangeCa:ASV(l fon deb fin)
+Â§RangeCa:ASV(l fon deb fin)
 pingouin p
 pingouin x
 
@@ -72,18 +72,18 @@ p = %TroisQuatorzeVauxHuHuQuelHumour(&l &fon &deb &fin)
 x = GOTOUNIVERSPARALLELEouizzz %%fork
 GOTOGOTO() %%avant &p - &fin + *(2) MULTIPLICATION *(100) nimportequoitochances
 %RangeCa(&l &fon }&p + *(1){ &fin)
-§avant
+Â§avant
 BigCrunch(&x)
 REGOTO
-§fork
+Â§fork
 GOTOGOTO() %%Fin &deb - &p + *(2) MULTIPLICATION *(100) nimportequoitochances
 %RangeCa(&l &fon &deb &p - *(1))
-§Fin
+Â§Fin
 GOTOFINTACHE
 REGOTO
 APLUS
 
-§TroisQuatorzeVauxHuHuQuelHumour:ASV(l fon deb fin)
+Â§TroisQuatorzeVauxHuHuQuelHumour:ASV(l fon deb fin)
 pingouin i
 pingouin j
 pingouin tmp
@@ -91,56 +91,56 @@ pingouin pivot
 pivot == &l<&deb>
 i = &deb
 j = &fin
-§boucle
+Â§boucle
 GOTOGOTO() %%sort &i - &j + *(1) MULTIPLICATION *(100) nimportequoitochances
-§hop
+Â§hop
 GOTOGOTO() %%bof fon(&l<&j> &pivot)
 j =- *(1)
 GOTOPASMALIN %%boucle
-§bof
+Â§bof
 GOTOGOTO() %%ben fon(&pivot &l<&i>)
 i =+ *(1)
 GOTOPASMALIN %%boucle
-§ben
+Â§ben
 tmp==&l<&i>
 l<&i>==&l<&j>
 l<&j>==&tmp
 GOTOPASMALIN %%boucle
-§sort
+Â§sort
 tmp==&l<&deb>
 l<&deb>==&l<&j>
 l<&j>==&tmp
 REGOTO &j
 APLUS
 
-§PrintTableau:ASV(J)
+Â§PrintTableau:ASV(J)
 pingouin o
 pingouin l
 pingouin r
 o=PremierPingouin(J)
 l=tailleenlongueur J
-r = «»
+r = Â«Â»
 GOTONONNULPOURLESNULS %%boucle &l
 REGOTO &r
-§boucle
-r = &o# _ « » _ &r
+Â§boucle
+r = &o# _ Â« Â» _ &r
 o=&o++*(1)
 l=-*(1)
 GOTONONNULPOURLESNULS %%boucle &l
 REGOTO &r
 APLUS
 
-§CompareEntier:ASV(a b)
+Â§CompareEntier:ASV(a b)
 REGOTO &a-&b MULTIPLICATION *(100) nimportequoitochances
 APLUS
 
-§NCompareEntier:ASV(a b)
+Â§NCompareEntier:ASV(a b)
 REGOTO %CompareEntier(&b &a)
 APLUS
 
 GOTO GOTO GOTO GOTO GOTO GOTO GOTO GOTO OTOG OTOG OTOG OTOG OTOG OTOG OTOG OTOG
 
-§ExempleBibRapide
+Â§ExempleBibRapide
 
 L==BOITEAPINGOUINS(*(5) *(4) *(2) *(5) *(4) *(7) *(8) *(6) *(12) *(2) *(1) *(5) *(4) *(2) *(5) *(4) *(7) *(8) *(6) *(12) *(2) *(1) *(5) *(4) *(2) *(5) *(4) *(7) *(8) *(6))
 
@@ -150,4 +150,4 @@ GOTOPRINTDUTEXTE(; PrintTableau(&L))
 RangeCaSimple(&L %NCompareEntier)
 GOTOPRINTDUTEXTE(; PrintTableau(&L))
 
-§FinBibRapide
+Â§FinBibRapide

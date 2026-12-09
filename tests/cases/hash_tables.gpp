@@ -1,0 +1,4 @@
+J[«Albert»]=«vert»
+J[«Bertrand»]=«rouge à pois bleus»
+T=tailleenlongueur J
+GOTOPRINTDUTEXTE(&J[«Bertrand»] «:» &T «:» &J[«Albert»])

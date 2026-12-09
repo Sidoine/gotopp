@@ -1,0 +1,3 @@
+point_entree: "src/main.gpp"
+niveaugourou: 0 # project compiler level
+version: 'pi'

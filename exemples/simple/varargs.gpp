@@ -1,6 +1,6 @@
 #! Dans cet exemple, on a une fonction qui utilise un nombre
-variable de paramètres. Une bonne partie des paramètres est affichée,
-avec des sauts de ligne pour les séparer.
+variable de paramÃ¨tres. Une bonne partie des paramÃ¨tres est affichÃ©e,
+avec des sauts de ligne pour les sÃ©parer.
 
 28 juin 2002 / Sidoine de Wispelaere
 !#
@@ -8,17 +8,17 @@ avec des sauts de ligne pour les séparer.
 %bidule(*(123) *(234) *(346))
 GOTOFIN 
 
-§bidule:ASV(x)
+Â§bidule:ASV(x)
 	pingouin y
 	pingouin i
 	i=NPARAMS
 	y=x
-	§Debut
+	Â§Debut
 	GOTOGOTO() %%Fin }}*(1)-&i{ MULTIPLICATION ?100{
 		!10 GOTOPRINTDUTEXTE(;&y#)
 		y=&y++*(1)
 		i=-*(1)
 	GOTOGOTO() %%Debut
-	§Fin
+	Â§Fin
 APLUS
 

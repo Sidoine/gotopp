@@ -5,9 +5,9 @@ GOTOMODULE chaussettes
 
 Chaussette c
 
-GOTOPRINTDUTEXTE(; &MonNom())
-c@Tricoter(«localhost» *(80))
-c@Remplir(«GET /;r;n»)
+GOTOPRINTDUTEXTE(; MonNom())
+c@Tricoter(Â«localhostÂ» *(80))
+c@Remplir(Â«GET /;r;nÂ»)
 GOTOPRINTDUTEXTE() ; c@Vider()
 
 #!
@@ -27,18 +27,18 @@ troupeau A
 fintroupeau
 
 
-§debut 
+Â§debut 
 A b
 b@test()
 !#
 testobjet c()
 c@Set(*(3))
-GOTOPRINTDUTEXTE()«La valeur est : »
+GOTOPRINTDUTEXTE()Â«La valeur est : Â»
 GOTOPRINTDUTEXTE(c@Get())
 
 
 #!
-test( «bonjour»)
+test( Â«bonjourÂ»)
 
 #!
 niveaugourou 0
@@ -46,31 +46,31 @@ bush b=*(7)
 bush a=*(2)+*(3)MULTIPLICATION&b
 GOTOPRINTDUTEXTE() &a
 
-GOTOPRINTDUTEXTE(Rxmplacxr(«bobobo» ^/o/g «la»))
+GOTOPRINTDUTEXTE(Rxmplacxr(Â«boboboÂ» ^/o/g Â«laÂ»))
 
 
-§1 test=«GOTOPRINTDUTEXTE() «Bonjour !;»
-§2  a=*(3)
-GOTOPRINTDUTEXTE() ;; &a»
+Â§1 test=Â«GOTOPRINTDUTEXTE() Â«Bonjour !;Â»
+Â§2  a=*(3)
+GOTOPRINTDUTEXTE() ;; &aÂ»
 GOTODANSTEXTE(&test)
-GOTODANSTEXTE(«GOTOPASMALIN %2»)
-§4 GOTOPRINTDUTEXTE() &a
+GOTODANSTEXTE(Â«GOTOPASMALIN %2Â»)
+Â§4 GOTOPRINTDUTEXTE() &a
 
 
 #!
-test=«abcd;nababa»
+test=Â«abcd;nababaÂ»
 GOTOPRINTDUTEXTE(NombreDeLettres(&test))
 GOTOPRINTDUTEXTE(LeCaracNumero(&test *(3)))
 #!BLOC
 l=GOTOUNIVERSPARALLELEouizzz %%1
 BigCrunch(&l)
-GOTOPRINTDUTEXTE() «Fin»
+GOTOPRINTDUTEXTE() Â«FinÂ»
 GOTOFIN
 
-§1
+Â§1
 entier i=*(0)
 TantQue }&i inf *(10) et &i inf *(20) {
-	GOTOPRINTDUTEXTE(&i «-»)
+	GOTOPRINTDUTEXTE(&i Â«-Â»)
 	i=+*(1)
 FinTantQue
 
@@ -80,16 +80,16 @@ GOTO encasderreurGOTO %Erreur
 #!
 GOTOMULTIPLE *(5)
 ?*(1)?
-	GOTOPRINTDUTEXTE() «1»
+	GOTOPRINTDUTEXTE() Â«1Â»
 	arret
 ?*(3)?
-	GOTOPRINTDUTEXTE() «3»
+	GOTOPRINTDUTEXTE() Â«3Â»
 	arret
 ?*(5)?
-	GOTOPRINTDUTEXTE() «5»
+	GOTOPRINTDUTEXTE() Â«5Â»
 	arret
-?défaut?
-	GOTOPRINTDUTEXTE() «1»
+?dÃ©faut?
+	GOTOPRINTDUTEXTE() Â«1Â»
 FINGOTOMULTIPLE
 
 %1()
@@ -97,19 +97,19 @@ FINGOTOMULTIPLE
 
 GOTOFIN
 
-§1:ASV
+Â§1:ASV
 	encasderreurGOTO %%Erreur
 	entier i=*(0)
 	TantQue }&i inf *(10) et &i inf *(20) {
-		GOTOPRINTDUTEXTE(&i «-»)
+		GOTOPRINTDUTEXTE(&i Â«-Â»)
 		i=+*(1)
-		GOTOerreur(«oups»)
+		GOTOerreur(Â«oupsÂ»)
 	FinTantQue
 	
-	§Erreur
-		GOTOPRINTDUTEXTE() «Damnation !»
+	Â§Erreur
+		GOTOPRINTDUTEXTE() Â«Damnation !Â»
 APLUS
 
-§Erreur
+Â§Erreur
 
-GOTOPRINTDUTEXTE() «erreur !»!#
+GOTOPRINTDUTEXTE() Â«erreur !Â»!#

@@ -1,0 +1,13 @@
+encasderreurGOTO %caught
+ignored=%armhandler()
+GOTOerreur(«outer»)
+GOTOFIN
+§caught
+GOTOPRINTDUTEXTE(&TexteErreur)
+GOTOFIN
+§armhandler:ASV()
+encasderreurGOTO %%inner
+REGOTO
+§inner
+GOTOerreur(«inner»)
+APLUS

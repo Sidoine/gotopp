@@ -10,19 +10,19 @@ NombreClients=*(0)
 %Serveur()
 GOTOFIN
 
-§Serveur:ASV
+Â§Serveur:ASV
 	Chaussette sauvage conn
 	encasderreurGOTO %%Fin
 
-	§Debut
+	Â§Debut
 		conn=serveur@Chausser()
 		%Client(&conn)
 	GOTOPASMALIN %%Debut
 	
-	§Fin
+	Â§Fin
 APLUS
 
-§Client:ASV(Conn)
+Â§Client:ASV(Conn)
 	Chaussette zap Conn
 	entier noc
 	
@@ -32,24 +32,24 @@ APLUS
 	GOTOUNIVERSPARALLELEouizzz %%Tache
 	REGOTO
 	
-	§Tache
+	Â§Tache
 	encasderreurGOTO %%Fin
 	
 	%Zut()
 	
-	GOTOPRINTDUTEXTE(«Nouveau client...;n»)
-	§Debut
+	GOTOPRINTDUTEXTE(Â«Nouveau client...;nÂ»)
+	Â§Debut
 		Reponse=Conn@LireLigne()
-		GOTOPRINTDUTEXTE(&Reponse « : » &noc «Reçu du client »)
-		Conn@Remplir(«Ouais, c'est ça.;n»)
+		GOTOPRINTDUTEXTE(&Reponse Â« : Â» &noc Â«ReÃ§u du client Â»)
+		Conn@Remplir(Â«Ouais, c'est Ã§a.;nÂ»)
 	GOTOPASMALIN %%Debut
 	
-	§Fin
-	GOTOPRINTDUTEXTE(« déconnecté...;n» &noc «Client »)
+	Â§Fin
+	GOTOPRINTDUTEXTE(Â« dÃ©connectÃ©...;nÂ» &noc Â«Client Â»)
 	GOTOFINTACHE
 APLUS
 
 
-§Zut:ASV
+Â§Zut:ASV
 
 APLUS

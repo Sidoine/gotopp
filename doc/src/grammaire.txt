@@ -1,15 +1,15 @@
-$Présentation
-Tout langage a une syntaxe grâce à laquelle il peut contenir des informations.
+$PrÃ©sentation
+Tout langage a une syntaxe grÃ¢ce Ã  laquelle il peut contenir des informations.
 
-Contrairement à ce qu'on pourrait croire à priori, le GOTO++ possède une syntaxe.
-Etrangère à l'esprit borné d'un petit programmeur formé au Visual Basic,
-(ou pire, au Java) mais tout à fait adaptée au cerveau
-d'un gourou qui programmait en assembleur MIPS quand il était petit.
+Contrairement Ã  ce qu'on pourrait croire Ã  priori, le GOTO++ possÃ¨de une syntaxe.
+EtrangÃ¨re Ã  l'esprit bornÃ© d'un petit programmeur formÃ© au Visual Basic,
+(ou pire, au Java) mais tout Ã  fait adaptÃ©e au cerveau
+d'un gourou qui programmait en assembleur MIPS quand il Ã©tait petit.
 
-Dans ce qui suit, de nombreux exemples seront présentés, pour les comprendre
-il est nécessaire de savoir que GOTO indique un commentaire : tout le reste
-de la ligne est ignoré. De plus $GOTOPRINT$ affiche la valeur de la dernière
-variable modifiée par un =.
+Dans ce qui suit, de nombreux exemples seront prÃ©sentÃ©s, pour les comprendre
+il est nÃ©cessaire de savoir que GOTO indique un commentaire : tout le reste
+de la ligne est ignorÃ©. De plus $GOTOPRINT$ affiche la valeur de la derniÃ¨re
+variable modifiÃ©e par un =.
 
 Par exemple :
 
@@ -18,31 +18,31 @@ J=*(5)
 GOTOPRINT()
 exemple#
 
-Dans cet exemple, la première affecte une valeur à J, qui vaudra alors 5 (la notation
-*(5) est celle d'un nombre entier). $GOTOPRINT$ affiche cette même valeur, les parenthèses
-servant à exécuter la fonction (ce qui la différencie ainsi de J : le compilateur
+Dans cet exemple, la premiÃ¨re affecte une valeur Ã  J, qui vaudra alors 5 (la notation
+*(5) est celle d'un nombre entier). $GOTOPRINT$ affiche cette mÃªme valeur, les parenthÃ¨ses
+servant Ã  exÃ©cuter la fonction (ce qui la diffÃ©rencie ainsi de J : le compilateur
 saura que J n'est pas une fonction).
 
 $Notions de base
-Les instructions sont placées à raison d'une par ligne. Si on veut qu'une instruction
+Les instructions sont placÃ©es Ã  raison d'une par ligne. Si on veut qu'une instruction
 se continue sur plusieurs lignes, on rajoute ^ en fin de ligne.
 
-On peut placer des commentaires. Soit en mettant GOTO, auquel cas tout est ignoré
-jusqu'à la fin de la ligne, soit en mettant #!, auquel cas tout est ignoré
-jusqu'à ce qu'on rencontre !#, sur la même ligne ou sur une ligne suivante.
+On peut placer des commentaires. Soit en mettant GOTO, auquel cas tout est ignorÃ©
+jusqu'Ã  la fin de la ligne, soit en mettant #!, auquel cas tout est ignorÃ©
+jusqu'Ã  ce qu'on rencontre !#, sur la mÃªme ligne ou sur une ligne suivante.
 
-Les mots-clefs, les fonctions, les variables, etc. sont constitués de lettres
+Les mots-clefs, les fonctions, les variables, etc. sont constituÃ©s de lettres
 uniquement (pas de chiffres). Le fait que ces lettres soient minuscule ou majuscule
-est important : ainsi MachiN n'est pas la même chose que mACHIN.
+est important : ainsi MachiN n'est pas la mÃªme chose que mACHIN.
 
-Les fonctions sont appelées en les faisant suivre d'une (. On referme
-à l'aide d'une autre parenthèse. Quand la priorité le permet,
-on n'est pas obligé de mettre les paramètres de la fonction
-entre les parenthèses, le tout est qu'ils suivent la parenthèses ouvrante.
+Les fonctions sont appelÃ©es en les faisant suivre d'une (. On referme
+Ã  l'aide d'une autre parenthÃ¨se. Quand la prioritÃ© le permet,
+on n'est pas obligÃ© de mettre les paramÃ¨tres de la fonction
+entre les parenthÃ¨ses, le tout est qu'ils suivent la parenthÃ¨ses ouvrante.
 
-Les mots-clefs ne doivent pas être suivis de parenthèses.
+Les mots-clefs ne doivent pas Ãªtre suivis de parenthÃ¨ses.
 
-Pour prendre la valeur d'une variable, on la fait précéder du signe &.
+Pour prendre la valeur d'une variable, on la fait prÃ©cÃ©der du signe &.
 
 Pour regrouper des expressions, on utilise } et {. Par exemple :
 
@@ -51,27 +51,27 @@ GOTOPRINTDUTEXTE() }*(3) + *(5){ *(6)
 GOTO Affiche 6 et 8.
 exemple#
 
-Remarquez que si dans l'exemple précédent les accolades n'étaient pas là,
-l'opération + se ferait entre 5 et 6 pour des raisons
-de priorité. Les opérateurs prennent en priorité leurs
-arguments à droite, c'est uniquement si ils n'ont pas
-suffisemment de paramètres disponibles à droite qu'ils prennent
-leurs paramètres à leur gauche.
+Remarquez que si dans l'exemple prÃ©cÃ©dent les accolades n'Ã©taient pas lÃ ,
+l'opÃ©ration + se ferait entre 5 et 6 pour des raisons
+de prioritÃ©. Les opÃ©rateurs prennent en prioritÃ© leurs
+arguments Ã  droite, c'est uniquement si ils n'ont pas
+suffisemment de paramÃ¨tres disponibles Ã  droite qu'ils prennent
+leurs paramÃ¨tres Ã  leur gauche.
 
-Ainsi les opérations suivantes sont toutes équivalentes :
+Ainsi les opÃ©rations suivantes sont toutes Ã©quivalentes :
 
 #exemple
 GOTOPRINTDUTEXTE() + *(2) *(3) *(5)
 GOTOPRINTDUTEXTE() *(2) + *(3) *(5)
 GOTOPRINTDUTEXTE() *(2) *(3) + *(5)
 GOTOPRINTDUTEXTE() *(2) *(3) *(5) +
-GOTO Affiche à chaque fois 8 et 2.
+GOTO Affiche Ã  chaque fois 8 et 2.
 exemple#
 
 Notez que comme les + sont prioritaires sur les fonctions telles que $GOTOPRINTDUTEXTE$,
-les additions sont effectuées avant
-l'affichage, ce qui explique qu'il n'est pas nécessaires de mettre les arguments
-entre les parenthèses, il suffit qu'ils soient après la parenthèse ouvrante.
+les additions sont effectuÃ©es avant
+l'affichage, ce qui explique qu'il n'est pas nÃ©cessaires de mettre les arguments
+entre les parenthÃ¨ses, il suffit qu'ils soient aprÃ¨s la parenthÃ¨se ouvrante.
 
 $Types
 Il existe un grand nombre de types de variables.
@@ -80,9 +80,9 @@ Il existe un grand nombre de types de variables.
 Entiers
 titre#
 
-Les entiers sont des nombres entiers positif ou négatifs. On les place
-dans le code en utilisant la syntaxe *(...) où ... est une suite de lettres
-ou de chiffres, éventuellement précédés d'un signe -.
+Les entiers sont des nombres entiers positif ou nÃ©gatifs. On les place
+dans le code en utilisant la syntaxe *(...) oÃ¹ ... est une suite de lettres
+ou de chiffres, Ã©ventuellement prÃ©cÃ©dÃ©s d'un signe -.
 
 #exemple
 J=*(3)+*(5)
@@ -93,113 +93,113 @@ exemple#
 Chances
 titre#
 
-Les chances sont des nombres à virgules. On les note d'un ? suivi éventuellement
+Les chances sont des nombres Ã  virgules. On les note d'un ? suivi Ã©ventuellement
 d'un signe -, puis de chiffres,
-éventuellement d'une virgule et encore de chiffres. On peut même rajouter un
-exposant, éventuellement précédé d'un -. On indique cet exposant en le séparant
-du reste du nombre avec ê ou Ê.
+Ã©ventuellement d'une virgule et encore de chiffres. On peut mÃªme rajouter un
+exposant, Ã©ventuellement prÃ©cÃ©dÃ© d'un -. On indique cet exposant en le sÃ©parant
+du reste du nombre avec Ãª ou ÃŠ.
 
 #exemple
-J=?-90,5 + ?2ê-18
+J=?-90,5 + ?2Ãª-18
 exemple#
 
 #titre
-Caractère
+CaractÃ¨re
 titre#
 
-Un caractère c'est une lettre, un signe de ponctuation, un chiffre... On les note
-avec *`...' où ... est le caractère en question. Notez que le délimiteur de
-gauche est un accent grave et que le délimiteur de droite est une apostrophe.
+Un caractÃ¨re c'est une lettre, un signe de ponctuation, un chiffre... On les note
+avec *`...' oÃ¹ ... est le caractÃ¨re en question. Notez que le dÃ©limiteur de
+gauche est un accent grave et que le dÃ©limiteur de droite est une apostrophe.
 
 #exemple
 J=*`a'
 exemple#
 
 #titre
-Caractère de contrôle
+CaractÃ¨re de contrÃ´le
 titre#
 
-On peut également donner des constantes de caractères qui ne sont pas imprimables.
-Pour ce faire on met un point virgule puis éventuellement une lettre ou un chiffre.
-En l'absence d'une lettre ou d'un chiffre, on considère que c'est un retour à la ligne.
+On peut Ã©galement donner des constantes de caractÃ¨res qui ne sont pas imprimables.
+Pour ce faire on met un point virgule puis Ã©ventuellement une lettre ou un chiffre.
+En l'absence d'une lettre ou d'un chiffre, on considÃ¨re que c'est un retour Ã  la ligne.
 
 #table
 2
-Caractère
+CaractÃ¨re
 Signification
 n
 Ligne suivante
 r
-Début de ligne
+DÃ©but de ligne
 t
 Tabulation
 0
-Caractère nul
+CaractÃ¨re nul
 table#
 
 #titre
-Chaîne de caractères
+ChaÃ®ne de caractÃ¨res
 titre#
 
-Les chaînes de caractères sont des chaînes de caractères. Difficile d'être
+Les chaÃ®nes de caractÃ¨res sont des chaÃ®nes de caractÃ¨res. Difficile d'Ãªtre
 plus clair. Elles permettent de stocker du texte. Elles commencent par
-« et se terminent par ». Par exemple :
+Â« et se terminent par Â». Par exemple :
 
 #exemple
-J=«Ceci est du texte»
+J=Â«Ceci est du texteÂ»
 exemple#
 
-Les chaînes de caractères peuvent s'étendre sur plusieurs lignes, il peut
-y avoir n'importe quoi entre « et ». Pour insérer un » faites-le précéder
+Les chaÃ®nes de caractÃ¨res peuvent s'Ã©tendre sur plusieurs lignes, il peut
+y avoir n'importe quoi entre Â« et Â». Pour insÃ©rer un Â» faites-le prÃ©cÃ©der
 d'un point-virgule.
 
-Vous pouvez mettre des caractères de contrôle directement dans la chaîne.
-Pour insérer un point virgule, doublez-le. 
+Vous pouvez mettre des caractÃ¨res de contrÃ´le directement dans la chaÃ®ne.
+Pour insÃ©rer un point virgule, doublez-le. 
 
 #exemple
-J=«Un exemple avec une tabulation ;t et un retour à la ligne ;n et un point virgule
-;;.»
+J=Â«Un exemple avec une tabulation ;t et un retour Ã  la ligne ;n et un point virgule
+;;.Â»
 exemple#
 
 $Etiquettes
-Les étiquettes permettent de marquer la position de morceaux de code.
-En règle générale, les lignes sont exécutées de haut en bas mais
-à l'aide de commandes telles que $GOTOGOTO$ ou $GOTOPASMALIN$
+Les Ã©tiquettes permettent de marquer la position de morceaux de code.
+En rÃ¨gle gÃ©nÃ©rale, les lignes sont exÃ©cutÃ©es de haut en bas mais
+Ã  l'aide de commandes telles que $GOTOGOTO$ ou $GOTOPASMALIN$
 il est possible de se rendre
-directement à une autre étiquette (qu'elle se situe avant ou après).
+directement Ã  une autre Ã©tiquette (qu'elle se situe avant ou aprÃ¨s).
 
-Les étiquettes doivent se trouver au début d'une ligne et son notées
-à l'aide d'un § suivi de lettres et de chiffres. Ces lettres et ces
-chiffres sont transformés en un nombre, qui doit être unique.
+Les Ã©tiquettes doivent se trouver au dÃ©but d'une ligne et son notÃ©es
+Ã  l'aide d'un Â§ suivi de lettres et de chiffres. Ces lettres et ces
+chiffres sont transformÃ©s en un nombre, qui doit Ãªtre unique.
 
-Pour faire référence à une étiquette globale on met un % suivi de son nom.
+Pour faire rÃ©fÃ©rence Ã  une Ã©tiquette globale on met un % suivi de son nom.
 
 #exemple
 GOTO Etape 1
 GOTOPASMALIN %2
-§1 GOTO Etape 3
+Â§1 GOTO Etape 3
 GOTOFIN
 
-§2 GOTO Etape 2
+Â§2 GOTO Etape 2
 GOTOPASMALIN %1
 exemple#
 
-Optionnellement, une étiquette peut être suivie de :ASV. Toutes les lignes
-suivantes jusqu'à £APLUS£ forment un bloc local. Toutes les variables
-déclarées dans un bloc local sont des variables locales, c'est à dire qu'on ne
-peut pas y accéder depuis l'extérieur du bloc. Toutes les
-étiquettes déclarées dans un bloc local sont des étiquettes locales.
+Optionnellement, une Ã©tiquette peut Ãªtre suivie de :ASV. Toutes les lignes
+suivantes jusqu'Ã  Â£APLUSÂ£ forment un bloc local. Toutes les variables
+dÃ©clarÃ©es dans un bloc local sont des variables locales, c'est Ã  dire qu'on ne
+peut pas y accÃ©der depuis l'extÃ©rieur du bloc. Toutes les
+Ã©tiquettes dÃ©clarÃ©es dans un bloc local sont des Ã©tiquettes locales.
 
-Pour faire référence à une étiquette locale, on met deux % suivis de son nom.
+Pour faire rÃ©fÃ©rence Ã  une Ã©tiquette locale, on met deux % suivis de son nom.
 
-Pour déclarer une variable locale, on met £pingouin£ suivi de son nom. On peut aussi
+Pour dÃ©clarer une variable locale, on met Â£pingouinÂ£ suivi de son nom. On peut aussi
 utiliser un nom de troupeau suivi de son nom.
 
-Il est fortement déconseillé de se rendre à une étiquette de ce type en utilisant
-autre chose que l'appel direct d'étiquettes ou un $GOTOCHEPA$. L'appel direct
-consiste à mettre directement le nom de l'étiquette suivi de parenthèses.
-Quand l'exécution en arrive à £APLUS£, le programme reprend où il en était avant
-d'arriver à l'étiquette. On peut aussi utiliser $REGOTO$ pour revenir à partir
+Il est fortement dÃ©conseillÃ© de se rendre Ã  une Ã©tiquette de ce type en utilisant
+autre chose que l'appel direct d'Ã©tiquettes ou un $GOTOCHEPA$. L'appel direct
+consiste Ã  mettre directement le nom de l'Ã©tiquette suivi de parenthÃ¨ses.
+Quand l'exÃ©cution en arrive Ã  Â£APLUSÂ£, le programme reprend oÃ¹ il en Ã©tait avant
+d'arriver Ã  l'Ã©tiquette. On peut aussi utiliser $REGOTO$ pour revenir Ã  partir
 de n'importe quel point du bloc.
 
 #exemple
@@ -210,23 +210,23 @@ GOTO Etape 5
 GOTOPRINTDUTEXTE() &a GOTO Affiche 1
 GOTOFIN
 
-§truc:ASV
+Â§truc:ASV
 	GOTO Etape 2
 	pingouin a GOTO Cette variable est locale
 	GOTOPASMALIN %%2
-§1	GOTO Etape 4
+Â§1	GOTO Etape 4
 	REGOTO
-§2	GOTO Etape 3
+Â§2	GOTO Etape 3
 	a=*(5)
 	GOTOPASMALIN %%1
 APLUS
 exemple#
 
-Après ASV il est également possible d'ajouter des paramètres entre parenthèses. 
-Ces paramètres prendront la valeur de ce qui a été mis entre parenthèses lors
+AprÃ¨s ASV il est Ã©galement possible d'ajouter des paramÃ¨tres entre parenthÃ¨ses. 
+Ces paramÃ¨tres prendront la valeur de ce qui a Ã©tÃ© mis entre parenthÃ¨ses lors
 de l'appel direct.
 
-De plus, il est possible de mettre une valeur après le $REGOTO$, qui sera renvoyée
+De plus, il est possible de mettre une valeur aprÃ¨s le $REGOTO$, qui sera renvoyÃ©e
 par l'appel direct ou le $GOTOCHEPA$.
 
 #exemple
@@ -234,7 +234,7 @@ J=%truc(*(3))
 GOTOPRINT() GOTO Affiche 9
 GOTOFIN
 
-§truc:ASV(x)
+Â§truc:ASV(x)
 	REGOTO &x MULTIPLICATION dup
 APLUS
 exemple#
@@ -242,36 +242,36 @@ exemple#
 $Troupeaux
 Les troupeaux permettent de regrouper plusieurs pingouins. On distingue
 deux types de troupeaux : les troupeaux de pingouins anonymes et les
-troupeaux de pingouins déclarés.
+troupeaux de pingouins dÃ©clarÃ©s.
 
 #titre
 Troupeaux de pingouins anonymes
 titre#
 
 Toute variable est potentiellement un troupeau de pingouins. Si vous
-la considérez en tant que tel, alors ce sera un troupeau de pingouins.
-Pour accéder à un pingouin du troupeau, il suffit de donner son numéro
-entre < et > (le premier pingouin a le numéro 0). Exemple :
+la considÃ©rez en tant que tel, alors ce sera un troupeau de pingouins.
+Pour accÃ©der Ã  un pingouin du troupeau, il suffit de donner son numÃ©ro
+entre < et > (le premier pingouin a le numÃ©ro 0). Exemple :
 
 #exemple
-J=*(3) GOTO Là J est un entier
+J=*(3) GOTO LÃ  J est un entier
 J<*(3)>=*(5) GOTO Maintenant J est un troupeau
-GOTO Le quatrième pingouin vaut 5
+GOTO Le quatriÃ¨me pingouin vaut 5
 Z=&J<*(3)>
-GOTO Z vaut à présent 5
+GOTO Z vaut Ã  prÃ©sent 5
 Z=&J<*(2)+*(1)>
-GOTO Là aussi...
+GOTO LÃ  aussi...
 exemple#
 
 #titre
-Troupeaux de pingouins déclarés
+Troupeaux de pingouins dÃ©clarÃ©s
 titre#
 
-Pour déclarer un troupeau de pingouin, il faut utiliser le mot-clef £troupeau£. On
+Pour dÃ©clarer un troupeau de pingouin, il faut utiliser le mot-clef Â£troupeauÂ£. On
 donne ensuite le nom de tous les pingouins, dans l'ordre.
 
-Plutôt qu'un long discours, donnons un exemple, dans lequel on définit un type
-de troupeau nommé Machin.
+PlutÃ´t qu'un long discours, donnons un exemple, dans lequel on dÃ©finit un type
+de troupeau nommÃ© Machin.
 
 #exemple
 troupeau Machin
@@ -281,20 +281,20 @@ troupeau Machin
 fintroupeau
 exemple#
 
-Autrement dit, on écrit sur chaque ligne £pingouin£ puis le nom du pingouin.
-Quand on a fini la description on met une ligne avec écrit £fintroupeau£.
+Autrement dit, on Ã©crit sur chaque ligne Â£pingouinÂ£ puis le nom du pingouin.
+Quand on a fini la description on met une ligne avec Ã©crit Â£fintroupeauÂ£.
 
-Ensuite il faut déclarer que la variable est un troupeau de type Machin (on
-peut avoir autant de troupeaux du même type que l'on souhaite). Pour cela
+Ensuite il faut dÃ©clarer que la variable est un troupeau de type Machin (on
+peut avoir autant de troupeaux du mÃªme type que l'on souhaite). Pour cela
 on met le nom du type de troupeau suivis du nom de la variable. Par exemple :
 
 #exemple
 Machin MonTroupeau
 exemple#
 
-Pour accéder à un pingouin du troupeau, on peut faire comme au paragraphe précédent,
-en utilisant le numéro du pingouin, mais évidemment c'est sans intérêt. Tout le truc
-c'est qu'à présent on peut accéder à un pingouin particulier en utilisant son nom :
+Pour accÃ©der Ã  un pingouin du troupeau, on peut faire comme au paragraphe prÃ©cÃ©dent,
+en utilisant le numÃ©ro du pingouin, mais Ã©videmment c'est sans intÃ©rÃªt. Tout le truc
+c'est qu'Ã  prÃ©sent on peut accÃ©der Ã  un pingouin particulier en utilisant son nom :
 pour cela on met le nom du troupeau, le symbole @ puis enfin le nom du pingouin.
 Par exemple :
 
@@ -304,15 +304,15 @@ GOTOPRINTDUTEXTE() ; &MonTroupeau@Bertrand
 GOTO ... ce qui affiche 5.
 exemple#
 
-Mais ce n'est pas si simple. D'abord on peut très bien mettre des troupeaux
-dans d'autres troupeaux, en mettant le nom du troupeau à la place de £pingouin£.
+Mais ce n'est pas si simple. D'abord on peut trÃ¨s bien mettre des troupeaux
+dans d'autres troupeaux, en mettant le nom du troupeau Ã  la place de Â£pingouinÂ£.
 Par exemple :
 
 #exemple
 troupeau GrandTroupeau
 	pingouin Lechef
 	Machin Lesvieux
-	Truc Lesjeunes
+	Machin Lesjeunes
 	pingouin Lesouschef
 fintroupeau
 
@@ -321,22 +321,22 @@ GT@Lesvieux@Bertrand=*(5)
 exemple#
 
 #titre
-Troupeau anonyme de troupeaux déclarés
+Troupeau anonyme de troupeaux dÃ©clarÃ©s
 titre#
 
-Mais là ne s'arrêtent pas là les possibilités incroyables du GOTO++ car il est
-tout à fait possible de mettre dans une variable un troupeau anonyme de troupeaux
-déclarés. Ou des troupeaux déclarés dans des troupeaux anonymes de troupeaux anonymes.
-Ou... Pour cela on utilise <> qu'on rajoute autant de fois que nécessaire après
-le nom de la variable quand on la déclare :
+Mais lÃ  ne s'arrÃªtent pas lÃ  les possibilitÃ©s incroyables du GOTO++ car il est
+tout Ã  fait possible de mettre dans une variable un troupeau anonyme de troupeaux
+dÃ©clarÃ©s. Ou des troupeaux dÃ©clarÃ©s dans des troupeaux anonymes de troupeaux anonymes.
+Ou... Pour cela on utilise <> qu'on rajoute autant de fois que nÃ©cessaire aprÃ¨s
+le nom de la variable quand on la dÃ©clare :
 
 #exemple
 Machin TroupeauDeTroupeauxDeTroupeaux<><>
 TroupeauDeTroupeauxDeTroupeaux<*(1)><*(18)>@Bertrand=*(5)
 exemple#
 
-Et bien sûr il est tout à fait possible de mettre ces troupeaux anonymes dans
-des troupeaux déclarés :
+Et bien sÃ»r il est tout Ã  fait possible de mettre ces troupeaux anonymes dans
+des troupeaux dÃ©clarÃ©s :
 
 #exemple
 troupeau Complique
@@ -349,18 +349,18 @@ Aie<*(2)>@Troupeau<*(5)>@Bertrand=*(5)
 exemple#
 
 #titre
-Machines à pingouins
+Machines Ã  pingouins
 titre#
 
-GOTO++ mérite son nom acquis de fière lutte de langage objet grâce à certaines
-particularités.
+GOTO++ mÃ©rite son nom acquis de fiÃ¨re lutte de langage objet grÃ¢ce Ã  certaines
+particularitÃ©s.
 
-La première est qu'il est possible de rajouter des machines à pingouins dans
+La premiÃ¨re est qu'il est possible de rajouter des machines Ã  pingouins dans
 un troupeau. En gros ce sont des fonctions qui agissent directement sur les pingouins
-du troupeau. Pour ce faire il faut rajouter le mot-clef £machineapingouins£ dans
-la déclaration du troupeau, suivis de son nom. Ce nom, accolé au nom du type
-de troupeau, sera une étiquette qui pourra être la cible d'un appel de fonction
-qui est particulier car la fonction peut directement accéder aux pingouins membre
+du troupeau. Pour ce faire il faut rajouter le mot-clef Â£machineapingouinsÂ£ dans
+la dÃ©claration du troupeau, suivis de son nom. Ce nom, accolÃ© au nom du type
+de troupeau, sera une Ã©tiquette qui pourra Ãªtre la cible d'un appel de fonction
+qui est particulier car la fonction peut directement accÃ©der aux pingouins membre
 du troupeau. Comme ce n'est pas clair, voici un exemple :
 
 #exemple
@@ -371,23 +371,23 @@ troupeau MonTroupeau
 fintroupeau
 
 MonTroupeau J
-J@Albert=2
-J@Bertrand=1
+J@Albert=*(2)
+J@Bertrand=*(1)
 J@Glagla(*(3))
 GOTOPRINTDUTEXTE() ; J@Albert GOTO Affiche 5
 GOTOFIN
 
-§Glagla:ASV(a):MonTroupeau
+Â§Glagla:ASV(a):MonTroupeau
 	Albert=+&a
 	Bertrand=+&a
 APLUS
 exemple#
 
-Vous avez sûrement remarqué qu'il faut rajouter : puis le nom du troupeau après
+Vous avez sÃ»rement remarquÃ© qu'il faut rajouter : puis le nom du troupeau aprÃ¨s
 le mot-clef ASV de la fonction.
 
-Remarquez qu'un pingouin peut être transformé en machine à pingouin. C'est cruel,
-mais utile. Pour cela rajouter un pingouin dans la structure puis affectez lui une étiquette. 
+Remarquez qu'un pingouin peut Ãªtre transformÃ© en machine Ã  pingouin. C'est cruel,
+mais utile. Pour cela rajouter un pingouin dans la structure puis affectez lui une Ã©tiquette. 
 Par exemple :
 
 #exemple
@@ -402,18 +402,18 @@ Bof@Glagla=%3MonTroupeau
 Bof@Glagla(*(5))
 GOTOFIN
 
-§3:ASV(x):MonTroupeau
+Â§3:ASV(x):MonTroupeau
 	Albert=&x
 	Bertrand=&x
 APLUS
 exemple#
 
 #titre
-Dérivation de troupeau
+DÃ©rivation de troupeau
 titre#
 
-Un troupeau peut être vilement copié sur un autre troupeau, vous lui rajoutez
-simplement de nouveaux pingouins. Pour cela après le nom du type de troupeau,
+Un troupeau peut Ãªtre vilement copiÃ© sur un autre troupeau, vous lui rajoutez
+simplement de nouveaux pingouins. Pour cela aprÃ¨s le nom du type de troupeau,
 rajoutez : puis le nom du type de troupeau de base.
 
 #exemple
@@ -430,10 +430,10 @@ exemple#
 Berger
 titre#
 
-Cerise sur le gâteau au pingouin, une machine à troupeau peut être appelée lors de la déclaration
-d'une variable comme étant de ce type de troupeau. Pour cela rajoutez £berger£ 
-n'importe où dans la définition du troupeau. La méthode 0NomDuTroupeau sera automatiquement
-appelée à l'endroit où vous déclarez la variable.
+Cerise sur le gÃ¢teau au pingouin, une machine Ã  troupeau peut Ãªtre appelÃ©e lors de la dÃ©claration
+d'une variable comme Ã©tant de ce type de troupeau. Pour cela rajoutez Â£bergerÂ£ 
+n'importe oÃ¹ dans la dÃ©finition du troupeau. La mÃ©thode 0NomDuTroupeau sera automatiquement
+appelÃ©e Ã  l'endroit oÃ¹ vous dÃ©clarez la variable.
 
 #exemple
 troupeau Glop
@@ -442,21 +442,21 @@ troupeau Glop
 fintroupeau
 
 Glop Z
-GOTO Z@Youpi vaut à présent 3.
+GOTO Z@Youpi vaut Ã  prÃ©sent 3.
 GOTOFIN
 
-§0:ASV:Glop
+Â§0:ASV:Glop
 	Youpi=*(3)
 APLUS
 exemple#
 
 #titre
-Pingouins givré
+Pingouins givrÃ©
 titre#
 
-Un pingouin givré est partagé par tous les troupeaux d'un même type.
-Pour dire qu'un pingouin d'un type de troupeau est givré, il faut rajouter
-£GIVRE£ avant son nom.
+Un pingouin givrÃ© est partagÃ© par tous les troupeaux d'un mÃªme type.
+Pour dire qu'un pingouin d'un type de troupeau est givrÃ©, il faut rajouter
+Â£GIVREÂ£ avant son nom.
 
 #exemple
 troupeau Glop
@@ -470,9 +470,9 @@ GOTOPRINTDUTEXTE() ; &Blob@Albert
 GOTO Affiche 10
 exemple#
 
-Une machine à pingouin peut être givrée elle aussi, auquel cas elle ne peut
-accéder qu'aux pingouins givrés. Il faut également rajouter le mot-clef
-£GIVRE£ avant son nom.
+Une machine Ã  pingouin peut Ãªtre givrÃ©e elle aussi, auquel cas elle ne peut
+accÃ©der qu'aux pingouins givrÃ©s. Il faut Ã©galement rajouter le mot-clef
+Â£GIVREÂ£ avant son nom.
 
 #exemple
 troupeau Glop
@@ -492,77 +492,77 @@ Multiplicatrice:ASV:Glop
 APLUS
 exemple#
 
-Le berger peut aussi être givré : il est alors appelé à l'endroit où le troupeau
-est défini.
+Le berger peut aussi Ãªtre givrÃ© : il est alors appelÃ© Ã  l'endroit oÃ¹ le troupeau
+est dÃ©fini.
 
-Vous pouvez rajouter le mot-clef £GIVRE£ directement avant le nom
+Vous pouvez rajouter le mot-clef Â£GIVREÂ£ directement avant le nom
 du type de troupeau, auquel cas tous les pingouins, toutes les 
-machines à pingouin et l'éventuel berger seront givrés.
+machines Ã  pingouin et l'Ã©ventuel berger seront givrÃ©s.
 
-Remarque : il est aussi possible d'accéder à un pingouin givré ou à une machine
-à pingouin givrée en remplaçant le nom du troupeau par le nom du type de troupeau.
-Ainsi dans l'exemple précédent on aurait pu mettre Glop@Multiplicatrice à la
+Remarque : il est aussi possible d'accÃ©der Ã  un pingouin givrÃ© ou Ã  une machine
+Ã  pingouin givrÃ©e en remplaÃ§ant le nom du troupeau par le nom du type de troupeau.
+Ainsi dans l'exemple prÃ©cÃ©dent on aurait pu mettre Glop@Multiplicatrice Ã  la
 place de Blob@Multiplicatrice.
 
 $Tables de hachage
-Les tables de hachage servent à hacher des pingouins, dans le jargon du
-GOTO++ (ce n'est pas à prendre au sens propre). Autrement dit, cela permet
-de créer un troupeau de pingouins où l'on associe dynamiquement un pingouin
-à une étiquette texte. Pour créer un dictionnaire, en quelque sorte.
+Les tables de hachage servent Ã  hacher des pingouins, dans le jargon du
+GOTO++ (ce n'est pas Ã  prendre au sens propre). Autrement dit, cela permet
+de crÃ©er un troupeau de pingouins oÃ¹ l'on associe dynamiquement un pingouin
+Ã  une Ã©tiquette texte. Pour crÃ©er un dictionnaire, en quelque sorte.
 
-La notation utilisée ressemble à celle d'un troupeau anonyme, mis à part
-que les indices sont entre crochets et que ces indices doivent être
+La notation utilisÃ©e ressemble Ã  celle d'un troupeau anonyme, mis Ã  part
+que les indices sont entre crochets et que ces indices doivent Ãªtre
 du texte.
 
 #exemple
-J[«Albert»]=«vert»
-J[«Bertrand»]=«rouge à pois bleus»
-GOTOPRINTDUTEXTE() ; &J[«Bertrand»] «Bertrand est un pingouin »
-GOTO Affiche Bertrand est un pingouin rouge à pois bleus.
+J[Â«AlbertÂ»]=Â«vertÂ»
+J[Â«BertrandÂ»]=Â«rouge Ã  pois bleusÂ»
+GOTOPRINTDUTEXTE() ; &J[Â«BertrandÂ»] Â«Bertrand est un pingouin Â»
+GOTO Affiche Bertrand est un pingouin rouge Ã  pois bleus.
 exemple#
 
-Remarquez qu'à partir d'une référence, on peut non seulement accéder
-à la valeur mais aussi à la clef (la clef c'est l'indice d'une table
-de hachage, Bertrand ou Albert dans l'exemple précédent). Pour cela
-on utilise l'opérateur $"$.
+Remarquez qu'Ã  partir d'une rÃ©fÃ©rence, on peut non seulement accÃ©der
+Ã  la valeur mais aussi Ã  la clef (la clef c'est l'indice d'une table
+de hachage, Bertrand ou Albert dans l'exemple prÃ©cÃ©dent). Pour cela
+on utilise l'opÃ©rateur $"$.
 
 #exemple
-Z=J[«Albert»]
-GOTOPRINTDUTEXTE() ; &Z" « est un pingouin » &Z#
+Z=J[Â«AlbertÂ»]
+GOTOPRINTDUTEXTE() ; &Z" Â« est un pingouin Â» &Z#
 exemple#
 
-Pour parcourir les différents éléments d'une table de hachage on utilise
-l'opérateur $++$. Pour se placer sur le premier élément de la table
+Pour parcourir les diffÃ©rents Ã©lÃ©ments d'une table de hachage on utilise
+l'opÃ©rateur $++$. Pour se placer sur le premier Ã©lÃ©ment de la table
 on utilise la fonction $PremierPingouin$.
 
 #exemple
 Z=PremierPingouin(J)
 Taille=tailleenlongueur J
-§1	GOTOPRINTDUTEXTE() ; &Z" « est un pingouin » &Z#
+Â§1	GOTOPRINTDUTEXTE() ; &Z" Â« est un pingouin Â» &Z#
 	Taille=-*(1)
 	Z=&Z++*(1)
 	GOTONONNULPOURLESNULS %1 &Taille
 exemple#
 $Les modules
 
-Les modules rajoutent des fonctions à l'interpréteur GOTO++. Pour charger un
+Les modules rajoutent des fonctions Ã  l'interprÃ©teur GOTO++. Pour charger un
 module, il faut utiliser l'instruction $GOTOMODULE$.
 
 Ces modules contiennent essentiellement des types de troupeaux proposant
-des machines à pingouins.
+des machines Ã  pingouins.
 
-$Trucs avancés
+$Trucs avancÃ©s
 #titre
-Probabilité de sauter une ligne
+ProbabilitÃ© de sauter une ligne
 titre#
 
-Pour qu'une ligne ait une certaine probabilité de ne pas être exécutée, 
-rajouter ! immédiatemment suivi de chiffres. Ces chiffres sont la probabilité
-en pourcentage que la ligne ne soit pas exécutée.
+Pour qu'une ligne ait une certaine probabilitÃ© de ne pas Ãªtre exÃ©cutÃ©e, 
+rajouter ! immÃ©diatemment suivi de chiffres. Ces chiffres sont la probabilitÃ©
+en pourcentage que la ligne ne soit pas exÃ©cutÃ©e.
 
 #exemple
-!25 GOTOPRINTDUTEXTE() «Trois chances sur quatre d'être affiché»
-!75 GOTOPRINTDUTEXTE() «Une chance sur quatre d'être affiché»
+!25 GOTOPRINTDUTEXTE() Â«Trois chances sur quatre d'Ãªtre affichÃ©Â»
+!75 GOTOPRINTDUTEXTE() Â«Une chance sur quatre d'Ãªtre affichÃ©Â»
 exemple#
 
 #titre
@@ -570,7 +570,7 @@ Changement de type de troupeau
 titre#
 
 Vous pouvez indiquer le type d'un troupeau existant
-en rajoutant le mot-clef £zap£ après le type de troupeau.
+en rajoutant le mot-clef Â£zapÂ£ aprÃ¨s le type de troupeau.
 
 #exemple
 troupeau Essai
@@ -584,10 +584,10 @@ GOTO Affiche 10
 exemple#
 
 #titre
-Numéro d'une propriété
+NumÃ©ro d'une propriÃ©tÃ©
 titre#
 
-La syntaxe Classe^^Propriété permet de connaître le numéro de la propriété.
+La syntaxe Classe^^PropriÃ©tÃ© permet de connaÃ®tre le numÃ©ro de la propriÃ©tÃ©.
 
 #exemple
 troupeau Test
@@ -604,101 +604,101 @@ exemple#
 Machins en vrac
 titre#
 
-Quand on déclare une variable, on peut l'initialiser :
+Quand on dÃ©clare une variable, on peut l'initialiser :
 
 #exemple
 pingouin a=*(5)
 exemple#
 
-Il y a quelques classes par défaut : entier, chaine, chances...
+Il y a quelques classes par dÃ©faut : entier, chaine, chances...
 
-Les variables locales peuvent être aussi bien locales à des
-fonctions qu'à des boucles, des AUTOGOTOZ, etc.
+Les variables locales peuvent Ãªtre aussi bien locales Ã  des
+fonctions qu'Ã  des boucles, des AUTOGOTOZ, etc.
 
-$Les expressions régulières
+$Les expressions rÃ©guliÃ¨res
 
-Les expressions régulières sont reprises telles quelles du Perl, ce qui
+Les expressions rÃ©guliÃ¨res sont reprises telles quelles du Perl, ce qui
 est en quelque sorte une marque de respect pour elles. Elles servent
-à repérer des motifs complexes dans du texte.
+Ã  repÃ©rer des motifs complexes dans du texte.
 
 #titre
-Création
+CrÃ©ation
 titre#
 
-Les expressions régulières sont des valeurs scalaires, semblables aux
-entiers ou aux chaînes de caractères. Vous pouvez entrer directement
-une expression régulière constante en la faisant commencer par le symbole
-^ suivi d'un délimiteur quelconque. Ce délimiteur indiquera également
-la fin de l'expression régulière. Par exemple, si on choisit le délimiteur
-/ on écrira :
+Les expressions rÃ©guliÃ¨res sont des valeurs scalaires, semblables aux
+entiers ou aux chaÃ®nes de caractÃ¨res. Vous pouvez entrer directement
+une expression rÃ©guliÃ¨re constante en la faisant commencer par le symbole
+^ suivi d'un dÃ©limiteur quelconque. Ce dÃ©limiteur indiquera Ã©galement
+la fin de l'expression rÃ©guliÃ¨re. Par exemple, si on choisit le dÃ©limiteur
+/ on Ã©crira :
 
 #exemple
 a=^/abc/
 exemple#
 
-Vous pouvez également créer une expression régulière à partir d'une chaîne
-de caractère en utilisant la fonction TuerOgre@Compiler() (TuerOgre
-est un type de troupeau et Compiler est une machine à pingouin givrée). Exemple :
+Vous pouvez Ã©galement crÃ©er une expression rÃ©guliÃ¨re Ã  partir d'une chaÃ®ne
+de caractÃ¨re en utilisant la fonction TuerOgre@Compiler() (TuerOgre
+est un type de troupeau et Compiler est une machine Ã  pingouin givrÃ©e). Exemple :
 
 #exemple
-a=TuerOgre@Compiler(«abc»)
+a=TuerOgre@Compiler(Â«abcÂ»)
 exemple#
 
 #titre
 Utilisation
 titre#
 
-L'expression régulière peut être utilisée dans les fonctions $OUQUILESTLETEXTE$
-et $bananasplit$ à la place du motif.
+L'expression rÃ©guliÃ¨re peut Ãªtre utilisÃ©e dans les fonctions $OUQUILESTLETEXTE$
+et $bananasplit$ Ã  la place du motif.
 
 #titre
 Syntaxe
 titre#
 
-Les expressions régulières du GOTO++ sont basées sur le code de Henry Spencer.
-Quelques possibilités y ont été rajoutées, mais on est loin de pouvoir faire
+Les expressions rÃ©guliÃ¨res du GOTO++ sont basÃ©es sur le code de Henry Spencer.
+Quelques possibilitÃ©s y ont Ã©tÃ© rajoutÃ©es, mais on est loin de pouvoir faire
 tout ce qu'on peut faire en Perl.
 
 #titre2
-Classes de caractères
+Classes de caractÃ¨res
 titre2#
 
-Vous pouvez utiliser des classes de caractères, genre [a-z02-9], qui signifie
-« un caractère entre a et z ou un 0 ou un caractère entre 2 et 9 ». Vous
-pouvez aussi utiliser sa négation, en rajoutant au début un ^, genre [^a-z02-9].
+Vous pouvez utiliser des classes de caractÃ¨res, genre [a-z02-9], qui signifie
+Â« un caractÃ¨re entre a et z ou un 0 ou un caractÃ¨re entre 2 et 9 Â». Vous
+pouvez aussi utiliser sa nÃ©gation, en rajoutant au dÃ©but un ^, genre [^a-z02-9].
 
 #titre2
-Parenthèses
+ParenthÃ¨ses
 titre2#
 
-Vous pouvez mettre des bidules entre parenthèses, et séparer plusieurs choix
-avec |. Par exemple (abc|def|ghi) signifie « abc ou def ou ghi ». En plus
-la machine d'expression régulière se rappelera de ce qui correspond au machin
-entre parenthèses et vous pourrez y faire référence par la suite en utilisant
-un numéro de 1 à 9.
+Vous pouvez mettre des bidules entre parenthÃ¨ses, et sÃ©parer plusieurs choix
+avec |. Par exemple (abc|def|ghi) signifie Â« abc ou def ou ghi Â». En plus
+la machine d'expression rÃ©guliÃ¨re se rappelera de ce qui correspond au machin
+entre parenthÃ¨ses et vous pourrez y faire rÃ©fÃ©rence par la suite en utilisant
+un numÃ©ro de 1 Ã  9.
 
 #liste
-- soit dans l'expression régulière elle-même avec \1 à \9 ;
-- soit en dehors de l'expression régulière avec la machine à pingouin givrée
-Valeur de TuerOgre, à laquelle il faut passer le numéro des parenthèses en
-paramètre.
+- soit dans l'expression rÃ©guliÃ¨re elle-mÃªme avec \1 Ã  \9 ;
+- soit en dehors de l'expression rÃ©guliÃ¨re avec la machine Ã  pingouin givrÃ©e
+Valeur de TuerOgre, Ã  laquelle il faut passer le numÃ©ro des parenthÃ¨ses en
+paramÃ¨tre.
 liste#
 
 #exemple
 a=^/([a-z][a-z])\1/
-GOTO Cette expression régulière repère deux paires identiques de lettres
-GOTO qui se suivent genre «bfbf».
-OUQUILESTLETEXTE(«azertrty» &a)
+GOTO Cette expression rÃ©guliÃ¨re repÃ¨re deux paires identiques de lettres
+GOTO qui se suivent genre Â«bfbfÂ».
+OUQUILESTLETEXTE(Â«azertrtyÂ» &a)
 GOTOPRINTDUTEXTE(;TuerOgre@Valeur(*(1))) GOTO Affiche rt
 exemple#
 
 #titre2
-Répétitions
+RÃ©pÃ©titions
 titre2#
 
-Vous pouvez indiquer qu'un motif (un caractère, un truc entre parenthèses ou
-une classe de caractères) se répète. Si vous mettez +, il se répète une
-ou plusieurs fois, si vous mettez *, soit il est absent soit il se répète
+Vous pouvez indiquer qu'un motif (un caractÃ¨re, un truc entre parenthÃ¨ses ou
+une classe de caractÃ¨res) se rÃ©pÃ¨te. Si vous mettez +, il se rÃ©pÃ¨te une
+ou plusieurs fois, si vous mettez *, soit il est absent soit il se rÃ©pÃ¨te
 une ou plusieurs fois. Enfin le ? indique que le motif est optionnel.
 
 #exemple
@@ -708,7 +708,7 @@ une ou plusieurs fois. Enfin le ? indique que le motif est optionnel.
 exemple#
 
 #titre2
-Caractères spéciaux
+CaractÃ¨res spÃ©ciaux
 titre2#
 
 Ils commencent par \.
@@ -717,16 +717,16 @@ Ils commencent par \.
 - \n est la nouvelle ligne ;
 - \r est le retour chariot ;
 - \\ est \ ;
-- \0 est le caractère nul ;
+- \0 est le caractÃ¨re nul ;
 liste#
 
-Il y a aussi les classes de caractères :
+Il y a aussi les classes de caractÃ¨res :
 #liste
-- \w est équivalent à [0-9a-z_] ;
-- \W est équivalent à [^0-9a-z_] ;
-- \s est équivalent à [\n\r\t ] ;
-- \S est équivalent à [^\n\r\t ] ;
-- \d est équivalent à [0-9] ;
-- \D est équivalent à [^0-9]. 
+- \w est Ã©quivalent Ã  [0-9a-z_] ;
+- \W est Ã©quivalent Ã  [^0-9a-z_] ;
+- \s est Ã©quivalent Ã  [\n\r\t ] ;
+- \S est Ã©quivalent Ã  [^\n\r\t ] ;
+- \d est Ã©quivalent Ã  [0-9] ;
+- \D est Ã©quivalent Ã  [^0-9]. 
 liste#
 $

@@ -1,0 +1,12 @@
+troupeau Adresse
+pingouin rue
+fintroupeau
+troupeau Personne
+Adresse domicile
+pingouin age
+fintroupeau
+Personne alice
+alice@domicile@rue=«rue des Pingouins»
+alice@age=*(12)
+GOTOPRINTDUTEXTE(&alice@domicile@rue)
+GOTOPRINTDUTEXTE(&alice@age)

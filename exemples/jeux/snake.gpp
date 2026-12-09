@@ -29,7 +29,7 @@ fintroupeau
 entier Phase
 entier Points
 
-§Debut
+Â§Debut
 
 Points=*(0)
 
@@ -59,7 +59,7 @@ vy=*(0)
 Phase=*(0)
 GOTOUNIVERSPARALLELEouizzz %Jeu
 
-§Clavier
+Â§Clavier
 	c=TapeUneTouche()
 	AUTOGOTOZ } &Phase eg *(1) {
 		GOTOMULTIPLE &c
@@ -100,16 +100,16 @@ GOTOUNIVERSPARALLELEouizzz %Jeu
 	AC
 GOTOPASMALIN %Clavier
 
-§Jeu
-	%Afficher(&Pommes<*(0)>@x &Pommes<*(0)>@y «()»)
-	%Afficher(&x &y «[]»)
+Â§Jeu
+	%Afficher(&Pommes<*(0)>@x &Pommes<*(0)>@y Â«()Â»)
+	%Afficher(&x &y Â«[]Â»)
 	x=+&vx
 	y=+&vy
 	AUTOGOTOZ } &x inf *(0) { / x=+&largeur
 	AUTOGOTOZ } &x supeg &largeur { / x=-&largeur
 	AUTOGOTOZ } &y inf *(0) { / y=+&hauteur
 	AUTOGOTOZ } &y supeg &hauteur { / y=-&hauteur
-	%Afficher(&x &y «<>»)
+	%Afficher(&x &y Â«<>Â»)
 	entier coll
 	coll=%Collision(&x &y)
 	Pousse(Serpent $ tab(&x &y))
@@ -117,11 +117,11 @@ GOTOPASMALIN %Clavier
 	?*(0)?
 		Ecaille derniere
 		derniere=EnleveDessous(Serpent)
-		%Afficher(&derniere@x &derniere@y «  »)
+		%Afficher(&derniere@x &derniere@y Â«  Â»)
 		arret
 	?*(-1)?
 		GOTOPASMALIN %Perdu
-	?défaut?
+	?dÃ©faut?
 		EnleveMilieu(Pommes $ &coll-*(1))
 		%AjouterPoints(*(1))
 		%NouvellePomme()
@@ -129,15 +129,15 @@ GOTOPASMALIN %Clavier
 	DODO(*(100))
 GOTOPASMALIN %Jeu
 
-§Perdu
+Â§Perdu
 	Phase=*(1)
 	NettoyerEcran()
 	InfosConsole(infos)
-	%CentrerPhrase(« points»_&Points_«Vous avez gagné » $ &infos<*(0)> $ &infos<*(1)>:*(2))
-	%CentrerPhrase(«Recommencer ? (O/N)» $ &infos<*(0)> $ }&infos<*(1)>:*(2){+*(1))
+	%CentrerPhrase(Â« pointsÂ»_&Points_Â«Vous avez gagnÃ© Â» $ &infos<*(0)> $ &infos<*(1)>:*(2))
+	%CentrerPhrase(Â«Recommencer ? (O/N)Â» $ &infos<*(0)> $ }&infos<*(1)>:*(2){+*(1))
 	GOTOFINTACHE
 	
-§CentrerPhrase:ASV(texte x y)
+Â§CentrerPhrase:ASV(texte x y)
 	entier zap x
 	entier zap y
 	
@@ -147,7 +147,7 @@ GOTOPASMALIN %Jeu
 	GOTOPRINTDUTEXTE(&texte)
 APLUS
 
-§Collision:ASV(x y)
+Â§Collision:ASV(x y)
 	entier zap x
 	entier zap y
 	
@@ -170,7 +170,7 @@ APLUS
 	REGOTO *(0)
 APLUS
 
-§NouvellePomme:ASV
+Â§NouvellePomme:ASV
 	entier Continuer
 	entier x
 	entier y
@@ -182,23 +182,23 @@ APLUS
 		y=}}&y : ?100{MULTIPLICATION &hauteur{enentier
 		AUTOGOTOZ } %Collision(&x &y) eg *(0) { / arret
 	FinTantQue
-	%Afficher(&x &y «()»)
+	%Afficher(&x &y Â«()Â»)
 	Pousse(Pommes $ tab(&x &y))
 APLUS
 
-§Afficher:ASV(x y quoi)
+Â§Afficher:ASV(x y quoi)
 	gotoXY(}&x MULTIPLICATION *(2){+*(1)$ &y+*(2))
 	GOTOPRINTDUTEXTE(&quoi)
 APLUS
 
-§AjouterPoints:ASV(combien)
+Â§AjouterPoints:ASV(combien)
 	entier zap combien
 	Points=+&combien
 	gotoXY(*(0) *(0))
-	GOTOPRINTDUTEXTE( « points» &Points)
+	GOTOPRINTDUTEXTE( Â« pointsÂ» &Points)
 APLUS
 
-§ViderCarte:ASV
+Â§ViderCarte:ASV
 	NettoyerEcran()
 	entier i
 	i=*(1)
@@ -206,17 +206,17 @@ APLUS
 	largd=&largeur+&largeur
 	TantQue }&i infeg &largd{
 		gotoXY(&i *(1))
-		GOTOPRINTDUTEXTE(«-»)
+		GOTOPRINTDUTEXTE(Â«-Â»)
 		gotoXY(&i $ &hauteur+*(2))
-		GOTOPRINTDUTEXTE(«-»)
+		GOTOPRINTDUTEXTE(Â«-Â»)
 		i=+*(1)
 	FinTantQue
 	i=*(1)
 	TantQue } &i infeg &hauteur {
 		gotoXY(*(0) $ &i + *(1))
-		GOTOPRINTDUTEXTE(«|»)
+		GOTOPRINTDUTEXTE(Â«|Â»)
 		gotoXY(&largd+*(1)$ &i  + *(1))
-		GOTOPRINTDUTEXTE(«|»)
+		GOTOPRINTDUTEXTE(Â«|Â»)
 		i=+*(1)
 	FinTantQue
 APLUS

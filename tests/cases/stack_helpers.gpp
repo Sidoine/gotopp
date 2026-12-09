@@ -1,0 +1,4 @@
+niveaugourou 0
+a=tab(*(5) *(6))
+x=a<*(0)> * dup
+GOTOPRINTDUTEXTE(&x)

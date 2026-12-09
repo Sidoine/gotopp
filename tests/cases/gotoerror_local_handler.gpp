@@ -1,0 +1,11 @@
+ignored=%raiseerror()
+GOTOFIN
+§raiseerror:ASV()
+encasderreurGOTO %%caught
+GOTOerreur(«local»)
+GOTOPRINTDUTEXTE(«bad»)
+REGOTO
+§caught
+GOTOPRINTDUTEXTE(&TexteErreur)
+REGOTO
+APLUS

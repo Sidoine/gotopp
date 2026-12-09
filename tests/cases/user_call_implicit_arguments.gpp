@@ -1,0 +1,5 @@
+§affiche:ASV(a b)
+ GOTOPRINTDUTEXTE() &a &b
+ REGOTO
+APLUS
+%affiche() «first» «second»

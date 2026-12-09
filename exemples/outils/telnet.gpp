@@ -3,32 +3,32 @@ GOTOMODULE chaussettes
 
 Chaussette Chauss
 
-Chauss@Tricoter(«ares» «23»)
+Chauss@Tricoter(Â«aresÂ» Â«23Â»)
 
 GOTOUNIVERSPARALLELEouizzz %Afficheur
 
-Chauss@Remplir(«log»)
-Chauss@Remplir(«in Sidoine gotopp;r;n»)
-Chauss@Remplir(«newegg Ducon;r;n»)
+Chauss@Remplir(Â«logÂ»)
+Chauss@Remplir(Â«in Sidoine gotopp;r;nÂ»)
+Chauss@Remplir(Â«newegg Ducon;r;nÂ»)
 
 TantQue *(1)
 	Ligne=ENTRETONTEXTE()
-	Chauss@Remplir(«;r;n»_&Ligne)
+	Chauss@Remplir(Â«;r;nÂ»_&Ligne)
 FinTantQue
 
 GOTOFIN
 
-§Afficheur
+Â§Afficheur
 
 TantQue *(1)
 	Chauss@Vider(Reponse)
 	GOTOPRINTDUTEXTE(&Reponse)
-	AUTOGOTOZ }&PasEnvoyeLogin et OUQUILESTLETEXTE(&Reponse «login:»){
-		Chauss@Remplir(«sidoine;r;n»)
+	AUTOGOTOZ }&PasEnvoyeLogin et OUQUILESTLETEXTE(&Reponse Â«login:Â»){
+		Chauss@Remplir(Â«sidoine;r;nÂ»)
 		PasEnvoyeLogin=*(0)
 	AC
-	ACAC/AUTOGOTOZ }&PasEnvoyeMdp et OUQUILESTLETEXTE(&Reponse «password:»){
-		Chauss@Remplir(«;r;n»)
+	ACAC/AUTOGOTOZ }&PasEnvoyeMdp et OUQUILESTLETEXTE(&Reponse Â«password:Â»){
+		Chauss@Remplir(Â«;r;nÂ»)
 		PasEnvoyeMdp=*(0)
 	AC
 	ACAC

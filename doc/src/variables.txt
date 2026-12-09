@@ -3,9 +3,9 @@ parametre
 $CATEG
 Diverses variables
 $DESC
-Troupeau contenant l'ensemble des paramètres passés au programme.
+Troupeau contenant l'ensemble des paramÃ¨tres passÃ©s au programme.
 
-parametre<*(0)> est le premier paramètre.
+parametre<*(0)> est le premier paramÃ¨tre.
 */
 
 /*AIDE
@@ -13,7 +13,7 @@ entreestd
 $CATEG
 Diverses variables
 $DESC
-Fichier de l'entrée standard.
+Fichier de l'entrÃ©e standard.
 */
 
 /*AIDE
@@ -37,5 +37,5 @@ TexteErreur
 $CATEG
 Diverses variables
 $DESC
-Contient la valeur passée en paramètre à $GOTOerreur$.
+Contient la valeur passÃ©e en paramÃ¨tre Ã  $GOTOerreur$.
 */

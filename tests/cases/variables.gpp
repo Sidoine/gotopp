@@ -1,0 +1,3 @@
+value=*(7)
+value=+*(5)
+GOTOPRINT()

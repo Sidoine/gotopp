@@ -5,7 +5,7 @@ GOTOPASMALIN %Debut
 GOTOMODULE chaussettes
 GOTOBIBLIOTHEQUE present
 
-§Debut
+Â§Debut
 
 %Presentation()
 MontrerCurseur(*(0))
@@ -15,7 +15,7 @@ chaine serveur
 entier port
 
 AUTOGOTOZ }}parametre tailleenlongueur{ inf *(1) {
-	serveur = «»
+	serveur = Â«Â»
 AC
 ACAC
 	serveur = &parametre<*(0)>
@@ -29,23 +29,23 @@ AC
 
 AUTOGOTOZ }NombreDeLettres(&serveur) eg *(0){
 	gotoXY(*(0) *(0))
-	GOTOPRINTDUTEXTE(«Serveur (localhost) : »)
+	GOTOPRINTDUTEXTE(Â«Serveur (localhost) : Â»)
 	serveur=ENTRETONTEXTE()
 AC
 AUTOGOTOZ }NombreDeLettres(&serveur) eg *(0){/^
-	serveur=«localhost»
+	serveur=Â«localhostÂ»
 
 Chaussette Client
 Client@Tricoter(&serveur &port)
-GOTO GOTOPRINTDUTEXTE(«Connecté;n»)
-Client@Remplir(; _&TOUCHEHAUT_«,»_&TOUCHEBAS_«,»_&TOUCHEGAUCHE_«,» ^
-	_&TOUCHEDROITE_«,»_}*` ' enentier{_«,»_}*`x' enentier{_«~»)
-GOTO GOTOPRINTDUTEXTE(«Attente de la réponse;n»)
+GOTO GOTOPRINTDUTEXTE(Â«ConnectÃ©;nÂ»)
+Client@Remplir(; _&TOUCHEHAUT_Â«,Â»_&TOUCHEBAS_Â«,Â»_&TOUCHEGAUCHE_Â«,Â» ^
+	_&TOUCHEDROITE_Â«,Â»_}*` ' enentier{_Â«,Â»_}*`x' enentier{_Â«~Â»)
+GOTO GOTOPRINTDUTEXTE(Â«Attente de la rÃ©ponse;nÂ»)
 
 
 GOTOUNIVERSPARALLELEouizzz %Touches
 
-§Affichage
+Â§Affichage
 	chaine Ligne
 	Ligne=Client@LireLigne()
 	chaine truc<>
@@ -56,7 +56,7 @@ GOTOUNIVERSPARALLELEouizzz %Touches
 	ACAC/NettoyerEcran()
 GOTOPASMALIN %Affichage
 
-§Touches
+Â§Touches
 entier touche=}TapeUneTouche(){ enentier
-Client@Remplir(«;n»_&touche)
+Client@Remplir(Â«;nÂ»_&touche)
 GOTOPASMALIN %Touches

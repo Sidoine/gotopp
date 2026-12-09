@@ -1,0 +1,4 @@
+GOTOPRINTDUTEXTE( *(2) inf *(3) )
+GOTOPRINTDUTEXTE( *(3) inf *(2) )
+GOTOPRINTDUTEXTE( *(4) eg *(4) )
+GOTOPRINTDUTEXTE( *(4) diff *(5) )

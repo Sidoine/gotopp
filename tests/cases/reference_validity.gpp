@@ -1,0 +1,6 @@
+niveaugourou 0
+a=tab(*(5) *(6))
+GOTOPRINTDUTEXTE(a<*(0)> estrefvalide)
+GOTOPRINTDUTEXTE(a<*(1)> estrefvalide)
+GOTOPRINTDUTEXTE(a<*(0)> existe)
+GOTOPRINTDUTEXTE(a<*(1)> existe)

@@ -1,23 +1,23 @@
 GOTOMODULE chaussettes
 
 Chaussette Client
-Client@Tricoter(«localhost» *(25))
+Client@Tricoter(Â«localhostÂ» *(25))
 Reponse=Client@Vider()
-Client@Remplir(«EHLO sidotron;r;n»)
-Reponse=Client@Vider()
-GOTOPRINTDUTEXTE() &Reponse
-Client@Remplir(«MAIL FROM: <sidoine@wanadoo.fr>;r;n»)
+Client@Remplir(Â«EHLO sidotron;r;nÂ»)
 Reponse=Client@Vider()
 GOTOPRINTDUTEXTE() &Reponse
-Client@Remplir(«RCPT TO: <sidoine@wanadoo.fr>;r;n»)
+Client@Remplir(Â«MAIL FROM: <sidoine@wanadoo.fr>;r;nÂ»)
 Reponse=Client@Vider()
 GOTOPRINTDUTEXTE() &Reponse
-Client@Remplir(«DATA;r;n»)
+Client@Remplir(Â«RCPT TO: <sidoine@wanadoo.fr>;r;nÂ»)
 Reponse=Client@Vider()
 GOTOPRINTDUTEXTE() &Reponse
-Client@Remplir(«From: sidoine@ldv.univ-montp2.fr;r;nSubject:GOTO++;r;n;r;nCe message a été envoyé par un envoyeur de courrier en GOTO++;r;n.;r;n»)
+Client@Remplir(Â«DATA;r;nÂ»)
 Reponse=Client@Vider()
 GOTOPRINTDUTEXTE() &Reponse
-Client@Remplir(«QUIT;r;n»)
+Client@Remplir(Â«From: sidoine@ldv.univ-montp2.fr;r;nSubject:GOTO++;r;n;r;nCe message a Ã©tÃ© envoyÃ© par un envoyeur de courrier en GOTO++;r;n.;r;nÂ»)
+Reponse=Client@Vider()
+GOTOPRINTDUTEXTE() &Reponse
+Client@Remplir(Â«QUIT;r;nÂ»)
 Reponse=Client@Vider()
 GOTOPRINTDUTEXTE() &Reponse

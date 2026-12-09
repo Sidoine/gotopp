@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8" ?>
+	<rss version="2.0">
+
+	<channel>
+
+		<title>GOTO++</title>
+		<link>http://www.gotopp.org</link>
+		<description>Informations sur le GOTO++</description>
+
+
+		<language>fr</language>
+		<pubDate>Fri, 26 Apr 2019 11:32:37 GMT</pubDate>
+		
+
+		<item>
+			<title>Github</title>
+			<pubDate>undefined, 12 undefined 2015 21:55:00 GMT</pubDate>
+			<link>http://www.gotopp.org/index.html#n$datefic</link>
+			<description>Le projet a été rajouté sur Github</description>
+		</item>
+
+		<item>
+			<title>Beuaar cerveaaauuuu</title>
+			<pubDate>undefined, 21 undefined 2009 10:37:00 GMT</pubDate>
+			<link>http://www.gotopp.org/index.html#n$datefic</link>
+			<description>Je suis sorti de ma tombe pour vous annoncer la parution d'un nouveau jeu programmé en GOTO++, doté d'une magnifique introduction et d'un gameplay novateur : Gotong, programmé par le génial Gavos. Vous aurez peut être déjà joué à pong (qui plagie honteusement Gotong), ben là c'est pareil mais avec une difficulté bien mieux dosée pour s'adapter aux réflexes stupéfiants des nouvelles générations élevées au surimi d'oursin.
+</description>
+		</item>
+
+		<item>
+			<title>Version Windows qui ne marchait pas</title>
+			<pubDate>undefined, 05 undefined 2006 01:00:00 GMT</pubDate>
+			<link>http://www.gotopp.org/index.html#n$datefic</link>
+			<description>Le GOTO++, c'est aussi une équipe de testeurs dévoués qui testent à fond le produit avant la diffusion d'une nouvelle version. C'est pourquoi la version mise en ligne hier plantait systématiquement au bout de quelques microsecondes. J'ai corrigé ça et mis en ligne une version qui ne devrait planter qu'au bout de quelques secondes.</description>
+		</item>
+
+		<item>
+			<title>Procrastination</title>
+			<pubDate>undefined, 04 undefined 2006 00:44:00 GMT</pubDate>
+			<link>http://www.gotopp.org/index.html#n$datefic</link>
+			<description>Enfin voici venue une nouvelle version du GOTO++ ! C'est la version 0.30 et elle rajoute des tas de bugs, youpi ! Le langage a légèrement changé mais la doc n'a été que partiellement mise à jour, histoire de compliquer encore plus la transition. Derrière le capot, on passe à un garbage collector automatique, celui de monsieur Boehm. L'interface avec les fonctions écrites en C++ a été très largement améliorée, ce qui devrait faciliter l'écriture des modules. Du point de vue du programmeur, la principale modification du langage, c'est l'introduction de vrais espaces de nommage (ce qui permet par exemple de mettre du code directement dans la définition d'un troupeau). Mais je me suis abstenu de tester ça en profondeur, donc ça marche peut-être pas trop. Remarque : apparemment sous Linux, quand on compile en mode Release, on a droit à des plantages dans BomberNIAC. C'est bien triste, vous allez devoir programmer au lieu de jouer.</description>
+		</item>
+
+		<item>
+			<title>Gentoo++</title>
+			<pubDate>undefined, 22 Dec 2005 19:44:00 GMT</pubDate>
+			<link>http://www.gotopp.org/index.html#n$datefic</link>
+			<description>Alexandre continue à œuvrer pour la cause en proposant un script d'installation sur Gentoo du GOTO++.</description>
+		</item>
+
+		<item>
+			<title>Mise-à-jour mineure</title>
+			<pubDate>undefined, 19 Dec 2005 13:19:00 GMT</pubDate>
+			<link>http://www.gotopp.org/index.html#n$datefic</link>
+			<description>J'ai légèrement modifié les sources pour permettre la compilation avec GCC 4. Merci à Alexandre de m'avoir signalé le problème. J'en ai profité pour mettre tout ça sur Subversion. Le dépôt est public et accessible en ligne.</description>
+		</item>
+
+		<item>
+			<title>Logiciel de dessin</title>
+			<pubDate>undefined, 10 undefined 2005 12:31:00 GMT</pubDate>
+			<link>http://www.gotopp.org/index.html#n$datefic</link>
+			<description>Adobe va bientôt fermer les portes parce que Zplay vient de sortir un logiciel de dessin en GOTO++. Il dispose de fonctionnalités affolantes : une profondeur de 1 couleur, une résolution déterminée par la taille de votre terminal, etc. Citons le mode d'emploi : « Par défaut, quand on bouge les touches fléchées ça dessine, si on
+appuie sur "c" ça efface tout, "w" pour le menu des caractères,
+ensuite faut appuyer sur un chiffre pour le changer. "x" pour ne plus
+dessiner et pouvoir effacer avec espace. »
+</description>
+		</item>
+
+		<item>
+			<title>Nain farceur</title>
+			<pubDate>undefined, 07 undefined 2005 16:47:00 GMT</pubDate>
+			<link>http://www.gotopp.org/index.html#n$datefic</link>
+			<description>Pour démarrer l'année sous le signe de la non productivité, vous allez pouvoir jouer à un jeu tout à fait passionant, par Quentin, le célèbre auteur de Loutre et castor : Le nain farceur.</description>
+		</item>
+
+		<item>
+			<title>Loutre</title>
+			<pubDate>undefined, 24 Nov 2004 12:30:00 GMT</pubDate>
+			<link>http://www.gotopp.org/index.html#n$datefic</link>
+			<description>La nouvelle version de l'interpréteur GOTO++ se faisant attendre, je vous propose de jouer en attendant à Loutre ou castor, un jeu fabuleux de Quentin.</description>
+		</item>
+
+		<item>
+			<title>Coincoin</title>
+			<pubDate>undefined, 10 undefined 2004 20:08:00 GMT</pubDate>
+			<link>http://www.gotopp.org/index.html#n$datefic</link>
+			<description>La tribune est à présent compatible avec les coincoins pour la plus grande joie de personne. Le serveur est www.sidoine.net, l'URL pour l'ajout d'un message est /gpp/tribune/add.cgi, pour la lecture /gpp/tribune/board.xml, le format d'envoi est message=%s (ou les dérivés) et le cookie est auteur=Surnom.</description>
+		</item>
+
+		<item>
+			<title>De retour chez soi</title>
+			<pubDate>undefined, 20 undefined 2004 15:03:00 GMT</pubDate>
+			<link>http://www.gotopp.org/index.html#n$datefic</link>
+			<description>niacland.net est de retour, ce site est donc de nouveau en ligne à sa bonne adresse, pour la joie de tous. Et bientôt, une nouvelle version de l'interpréteur qui nous approchera à grands pas de la version finale. Bon, en fait finalement j'ai fait une simple redirection, parce que le CGI marche pas pour l'instant sur niacland.net</description>
+		</item>
+
+		<item>
+			<title>Version 0.28 « castor »</title>
+			<pubDate>undefined, 09 undefined 2004 22:48:00 GMT</pubDate>
+			<link>http://www.gotopp.org/index.html#n$datefic</link>
+			<description>Une nouvelle version du GOTO++ est disponible.
+Elle comporte pas mal de nouveautés mais c'est surtout la façon dont c'est distribué qui a changé. J'utilise à présent CMake, un machin multi-plateforme bien mieux que le traditionnel automake/autoconf. En plus dans un accès de bonté j'ai inclus les projets pour Visual Studio .NET dans les sources.</description>
+		</item>
+
+		<item>
+			<title>Nouvelle page</title>
+			<pubDate>undefined, 17 undefined 2004 11:54:00 GMT</pubDate>
+			<link>http://www.gotopp.org/index.html#n$datefic</link>
+			<description>En attendant que le site de NIACland soit de retour,
+ce site est mis en place. Une redirection vers le bon site
+sera faite en temps voulu, donc cette adresse est permanente.</description>
+		</item>
+
+		<item>
+			<title>Linuxfr adopte le GOTO++</title>
+			<pubDate>undefined, 16 undefined 2003 20:14:00 GMT</pubDate>
+			<link>http://www.gotopp.org/index.html#n$datefic</link>
+			<description>Le site linuxfr
+propose maintenant d'afficher la ligne des nouvelles du GOTO++
+sur sa page d'accueil. Pour cela modifiez vite vos préférences
+pour rester à l'avant-garde du monde de la programmation !</description>
+		</item>
+
+		<item>
+			<title>Changement de serveur</title>
+			<pubDate>undefined, 14 undefined 2003 20:10:00 GMT</pubDate>
+			<link>http://www.gotopp.org/index.html#n$datefic</link>
+			<description>Youpi ! niacland.net
+déménage sur un nouveau serveur ! A terme, cela nous permettra
+d'avoir un serveur fonctionnant entièrement en GOTO++.</description>
+		</item>
+
+		<item>
+			<title>Modification du langage</title>
+			<pubDate>undefined, 01 undefined 2003 27:18:00 GMT</pubDate>
+			<link>http://www.gotopp.org/index.html#n$datefic</link>
+			<description>Le GOTO++ va subir une importante mise à jour qui verra sa syntaxe
+améliorée. Notamment les goto vont être supprimés, les espaces
+de nommage vont être introduits et le support Linux sera arrêté. Par ailleurs
+le code source ne sera plus disponible.
+Hum, y'a pas à dire, c'est crédible comme poisson d'avril...</description>
+		</item>
+
+	</channel>
+	</rss>
+	

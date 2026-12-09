@@ -1,0 +1,5 @@
+x=*(3)
+&x @+
+y=@:
+z=@-
+GOTOPRINTDUTEXTE(&y &z)

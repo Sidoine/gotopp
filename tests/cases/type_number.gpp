@@ -1,0 +1,7 @@
+niveaugourou 0
+troupeau Test
+fintroupeau
+troupeau Autre
+fintroupeau
+GOTOPRINTDUTEXTE(Test` eg Test`)
+GOTOPRINTDUTEXTE(Test` diff Autre`)

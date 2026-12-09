@@ -43,8 +43,8 @@ chaine Decors<>
 
 %ValeursDefaut()
 
-NomBonus==   tab(«:(» «BO» «FL» «VI» «PO» «LA» «AR»)
-Decors==	   tab(«  » «##» «[]» «<>» «::»)
+NomBonus==   tab(Â«:(Â» Â«BOÂ» Â«FLÂ» Â«VIÂ» Â«POÂ» Â«LAÂ» Â«ARÂ»)
+Decors==	   tab(Â«  Â» Â«##Â» Â«[]Â» Â«<>Â» Â«::Â»)
 
 Chaussure Serveur
 
@@ -110,7 +110,7 @@ GOTOUNIVERSPARALLELEouizzz %TacheServeur
 %SauverRecords()
 GOTOFIN
 
-§TacheServeur
+Â§TacheServeur
 Serveur@Cordonnier(*(1257))
 %LancerServeur()
 GOTOFINTACHE
@@ -125,7 +125,7 @@ troupeau Menu
 	machineapingouins ModifierVal
 fintroupeau
 
-§Afficher:ASV:Menu
+Â§Afficher:ASV:Menu
 	NettoyerEcran()
 
 	gotoXY(*(3) *(0))
@@ -139,8 +139,8 @@ fintroupeau
 	FinTantQue
 APLUS
 
-§Deplacer:ASV:Menu
-	§Debut
+Â§Deplacer:ASV:Menu
+	Â§Debut
 	gotoXY(*(1) $ &pos +*(2))
 	GOTOPRINTDUTEXTE() *`>'
 	entier t=TapeUneTouche()
@@ -156,31 +156,31 @@ APLUS
 		pos=+*(1)
 		AUTOGOTOZ } &pos eg }nom tailleenlongueur{{/pos=*(0)
 		arret
-	?défaut?
+	?dÃ©faut?
 		REGOTO &t
 	FINGOTOMULTIPLE
 	GOTOPASMALIN %%Debut
 APLUS
 
-§ModifierVal:ASV(numero nouveau):Menu
+Â§ModifierVal:ASV(numero nouveau):Menu
 	gotoXY(*(30) $ &numero+*(2))
-	GOTOPRINTDUTEXTE(BEGUEBEGUE(« » $ NombreDeLettres(&valeur<&numero>)))
+	GOTOPRINTDUTEXTE(BEGUEBEGUE(Â« Â» $ NombreDeLettres(&valeur<&numero>)))
 	gotoXY(*(30) $ &numero+*(2))
 	valeur<&numero>=&nouveau
 	GOTOPRINTDUTEXTE() &nouveau
 APLUS
 
-§MenuPlanDefaut:ASV
+Â§MenuPlanDefaut:ASV
 	Menu m
 
 	m@pos=*(0)
-	m@titre=«Configuration du plan»
-	m@nom==tab(«Lancer !» «Largeur» «Hauteur» «Min flamme» «Max flamme» «Bombes depart» ^
-		«Duree bombe» )
-	m@valeur==tab(«» &largeur &hauteur &longmin &longmax &ndefbombes &avantexplo )
+	m@titre=Â«Configuration du planÂ»
+	m@nom==tab(Â«Lancer !Â» Â«LargeurÂ» Â«HauteurÂ» Â«Min flammeÂ» Â«Max flammeÂ» Â«Bombes departÂ» ^
+		Â«Duree bombeÂ» )
+	m@valeur==tab(Â«Â» &largeur &hauteur &longmin &longmax &ndefbombes &avantexplo )
 	m@Afficher()
 	
-	§DebutMenu
+	Â§DebutMenu
 	
 	entier touc=m@Deplacer()
 	entier modif=*(0)
@@ -245,19 +245,19 @@ APLUS
 	GOTOPASMALIN %%DebutMenu
 APLUS
 
-§LancerMenu:ASV
+Â§LancerMenu:ASV
 	Menu m
 
 	m@pos=*(0)
-	m@titre=«BOMBERNIAC - GOTO++»
-	m@nom==tab(«Plan...» «Plan par défaut...» «Points pour la victoire» )
-	m@valeur==tab(«» «» &nbvict)
+	m@titre=Â«BOMBERNIAC - GOTO++Â»
+	m@nom==tab(Â«Plan...Â» Â«Plan par dÃ©faut...Â» Â«Points pour la victoireÂ» )
+	m@valeur==tab(Â«Â» Â«Â» &nbvict)
 	m@Afficher()
 
 	entier modif
 	entier touc
 
-	§DebutMenu
+	Â§DebutMenu
 	
 	touc=m@Deplacer()
 	
@@ -302,7 +302,7 @@ APLUS
 	GOTOPASMALIN %%DebutMenu
 APLUS
 
-§ListePlans:ASV
+Â§ListePlans:ASV
 	Repertoire rep()
 	chaine Plan<>
 	
@@ -336,12 +336,12 @@ APLUS
 			REGOTO &Plan<&i>
 		?*`q' enentier?
 		?&TOUCHEECHAP?
-			REGOTO «»
+			REGOTO Â«Â»
 		FINGOTOMULTIPLE
 	FinTantQue
 APLUS
 
-§ChargerPlan:ASV(nomplan)
+Â§ChargerPlan:ASV(nomplan)
 	%ValeursDefaut()
 	
 	fichier F()
@@ -354,10 +354,10 @@ APLUS
 			entier y=*(0)
 			TantQue}non} F@Fin(){{
 				ligne=F@LIREDUTEXTE()
-				AUTOGOTOZ }ORDRALPHABETIX(&ligne «fin») eg *(0){/arret
+				AUTOGOTOZ }ORDRALPHABETIX(&ligne Â«finÂ») eg *(0){/arret
 	
 				AUTOGOTOZ }&largeur eg *(0){/largeur=ligne tailleenlongueur
-				AUTOGOTOZ }&largeur diff }ligne tailleenlongueur{{/GOTOerreur(«la largeur n'est pas constante»)
+				AUTOGOTOZ }&largeur diff }ligne tailleenlongueur{{/GOTOerreur(Â«la largeur n'est pas constanteÂ»)
 				costaud entier x=*(0)/&x inf &largeur/x=+*(1)
 					GOTOMULTIPLE }LeCaracNumero(&ligne $ &x+*(1)){
 					?*` ' enentier?
@@ -388,8 +388,8 @@ APLUS
 						plan<&x><&y>=&VIDE
 						PosDepart<*(3)>=tab(&x &y)
 						arret										
-					?défaut?
-						GOTOerreur(«caractère non reconnu dans le plan»)
+					?dÃ©faut?
+						GOTOerreur(Â«caractÃ¨re non reconnu dans le planÂ»)
 					FINGOTOMULTIPLE
 				faiblard	
 				y=+*(1)		
@@ -399,58 +399,58 @@ APLUS
 		ACAC/AUTOGOTOZ } OUQUILESTLETEXTE(&ligne ^/^(\w+)=(.+)$/){
 			chaine clef=TuerOgre%DerValeur(*(1))
 			chaine valeur=TuerOgre%DerValeur(*(2))
-			AUTOGOTOZ } ORDRALPHABETIX(&clef «ndefbombes») eg *(0){
+			AUTOGOTOZ } ORDRALPHABETIX(&clef Â«ndefbombesÂ») eg *(0){
 				ndefbombes=&valeur enentier
 			AC
-			ACAC/AUTOGOTOZ } ORDRALPHABETIX(&clef «lflammesmin») eg *(0){/^
+			ACAC/AUTOGOTOZ } ORDRALPHABETIX(&clef Â«lflammesminÂ») eg *(0){/^
 				longmin=&valeur enentier
-			ACAC/AUTOGOTOZ } ORDRALPHABETIX(&clef «lflammesmax») eg *(0){/^
+			ACAC/AUTOGOTOZ } ORDRALPHABETIX(&clef Â«lflammesmaxÂ») eg *(0){/^
 				longmax=&valeur enentier
-			ACAC/AUTOGOTOZ } ORDRALPHABETIX(&clef «tempsmine») eg *(0){/^
+			ACAC/AUTOGOTOZ } ORDRALPHABETIX(&clef Â«tempsmineÂ») eg *(0){/^
 				avantexplo=&valeur enentier
-			ACAC/AUTOGOTOZ } ORDRALPHABETIX(&clef «ratiomurs») eg *(0){/^
+			ACAC/AUTOGOTOZ } ORDRALPHABETIX(&clef Â«ratiomursÂ») eg *(0){/^
 				RatioMurs=&valeur nimportequoitochances					
-			ACAC/AUTOGOTOZ } ORDRALPHABETIX(&clef «chancesbonus») eg *(0){/^
+			ACAC/AUTOGOTOZ } ORDRALPHABETIX(&clef Â«chancesbonusÂ») eg *(0){/^
 				ChanceBonus=bananasplit(&valeur ^/\s+/)
-			ACAC/AUTOGOTOZ } ORDRALPHABETIX(&clef «ratiobonus») eg *(0){/^
+			ACAC/AUTOGOTOZ } ORDRALPHABETIX(&clef Â«ratiobonusÂ») eg *(0){/^
 				RatioBonus=&valeur nimportequoitochances
-			ACAC/AUTOGOTOZ } ORDRALPHABETIX(&clef «peutlancer») eg *(0){/^
+			ACAC/AUTOGOTOZ } ORDRALPHABETIX(&clef Â«peutlancerÂ») eg *(0){/^
 				DefPeutLancer=&valeur enentier
-			ACAC/GOTOerreur(« inconnu»_&clef_«Mot-clef »)
+			ACAC/GOTOerreur(Â« inconnuÂ»_&clef_Â«Mot-clef Â»)
 			
 		AC
 		ACAC/AUTOGOTOZ } non}ligne tailleenlongueur eg *(0){{/^
-			GOTOerreur(«] invalide»_&ligne_«Ligne [»)		
+			GOTOerreur(Â«] invalideÂ»_&ligne_Â«Ligne [Â»)		
 	FinTantQue
 APLUS
 
-§LanceJeu:ASV
+Â§LanceJeu:ASV
 	NettoyerEcran()
  	%NouvellePartie()
 	PartieEncours=*(1)
 	GOTOUNIVERSPARALLELEouizzz %%Stop
  	%Jeu()
 	%EffacerEcran()
-	%Ecrire(*(5) *(10) «Partie arrêtée...»)
-	%Ecrire(*(5) *(11) «Patience, jeune BomberNIAC»)
+	%Ecrire(*(5) *(10) Â«Partie arrÃªtÃ©e...Â»)
+	%Ecrire(*(5) *(11) Â«Patience, jeune BomberNIACÂ»)
 	REGOTO
 	
-	§Stop
+	Â§Stop
 	TapeUneTouche()
 	PartieEncours=*(0)
 	GOTOFINTACHE
 APLUS
 
-§LancerServeur:ASV
+Â§LancerServeur:ASV
 	Chaussette sauvage Conn
 	
-	§Debut
+	Â§Debut
 		Conn=Serveur@Chausser()
 		%Client(&Conn)
 	GOTOPASMALIN %%Debut
 APLUS
 
-§Client:ASV(Conn)
+Â§Client:ASV(Conn)
 	Chaussette zap Conn
 	entier noc
 
@@ -471,7 +471,7 @@ APLUS
 		
 	joueur<&noc>@Utilise=*(1)
 	joueur<&noc>@c=&Conn
-	joueur<&noc>@fig=}&noc+*(1){_«@»
+	joueur<&noc>@fig=}&noc+*(1){_Â«@Â»
 	joueur<&noc>@nPoints=*(0)
 	joueur<&noc>@Vivant=&PartieEncours
 	joueur<&noc>@Init(&noc)
@@ -480,17 +480,17 @@ APLUS
 	GOTOUNIVERSPARALLELEouizzz %%DebutClavier
 	REGOTO
 	
-	§Erreur
+	Â§Erreur
 	joueur<&noc>@c=*(1)
 	joueur<&noc>@Vivant=*(0)
 	joueur<&noc>@Utilise=*(0)
 	nVivants=-*(1)
 	nClients=-*(1)
-	%Ecrire(&joueur<&noc>@x &joueur<&noc>@y «  »)
+	%Ecrire(&joueur<&noc>@x &joueur<&noc>@y Â«  Â»)
 	%EffacerPoints(&noc)
 	GOTOFINTACHE
 	
-	§DebutClavier
+	Â§DebutClavier
 	encasderreurGOTO %%Erreur
 	gotoXY(*(20) *(0))
 	
@@ -501,12 +501,12 @@ APLUS
 		joueur<&noc>@EcrirePoints(&noc)
 	AC
 	ACAC
-		joueur<&noc>@Ecrire(*(5) *(10) «Pas de partie en cours...»)
-		joueur<&noc>@Ecrire(*(5) *(11) «Patience, jeune BomberNIAC»)
+		joueur<&noc>@Ecrire(*(5) *(10) Â«Pas de partie en cours...Â»)
+		joueur<&noc>@Ecrire(*(5) *(11) Â«Patience, jeune BomberNIACÂ»)
 	AC
 	Joueur jo==&joueur<&noc>
 
-	§Clavier
+	Â§Clavier
 
 	pingouin c
 
@@ -516,7 +516,7 @@ APLUS
 
 	AUTOGOTOZ }OUQUILESTLETEXTE(&c ^/^~/){
 		c=PrendsUnMorceau(&c *(2) *(0))
-		jo@Touches=bananasplit(&c «,»)
+		jo@Touches=bananasplit(&c Â«,Â»)
 		GOTOPASMALIN %%Clavier
 	AC
 	
@@ -561,7 +561,7 @@ APLUS
 	GOTOPASMALIN %%Clavier
 APLUS
 
-§Deplace:ASV:Joueur
+Â§Deplace:ASV:Joueur
 	AUTOGOTOZ } &vx eg *(0) et &vy eg *(0) {/REGOTO
 
 	entier svx = &x + &vx
@@ -613,23 +613,23 @@ APLUS
 			arret
 		?*(6)?
 			Armure=*(1)
-			fig=}&Numero+*(1){_«§»
+			fig=}&Numero+*(1){_Â«Â§Â»
 			arret
-		?défaut?
-			GOTOerreur(«Bonus inconnu»)
+		?dÃ©faut?
+			GOTOerreur(Â«Bonus inconnuÂ»)
 		FINGOTOMULTIPLE
 		carte<&svx><&svy>=*(0)
 	AC
 
-	%Ecrire(&x &y «  »)
+	%Ecrire(&x &y Â«  Â»)
 	x=&svx / y=&svy
 	%Ecrire(&x &y &fig)
 APLUS
 
-§Mort:ASV():Joueur
+Â§Mort:ASV():Joueur
 	AUTOGOTOZ } &Armure {
 		Armure=*(0)
-		fig=}&Numero+*(1){_«@»
+		fig=}&Numero+*(1){_Â«@Â»
 		%Ecrire(&x &y &fig)
 		REGOTO
 	AC
@@ -637,14 +637,14 @@ APLUS
 	nVivants=-*(1)
 APLUS
 
-§NouvellePartie:ASV()
+Â§NouvellePartie:ASV()
 	PouCharque Joueur j &joueur
 		AUTOGOTOZ } &j@Utilise {
 			AUTOGOTOZ } &j@Vivant { / j@nPoints=+*(1)
 			AUTOGOTOZ } &j@nPoints supeg &nbvict {
 				%EffaceScore()
-				%Ecrire(*(0) $ &hauteur $ « remporte la VICTOIRE !»_}&indice +^
-				*(1){_«Joueur »)
+				%Ecrire(*(0) $ &hauteur $ Â« remporte la VICTOIRE !Â»_}&indice +^
+				*(1){_Â«Joueur Â»)
 				DODO(*(2000))
 				%EffaceScore()
 				PouCharque Joueur k &joueur
@@ -663,21 +663,21 @@ APLUS
 	%NouvelleCarte()
 APLUS
 
-§EffaceScore:ASV()
+Â§EffaceScore:ASV()
 	entier i
 	TantQue } &i inf &largeur {
-		%Ecrire(&i $ &hauteur $ «  »)
+		%Ecrire(&i $ &hauteur $ Â«  Â»)
 		i =+ *(1)
 	FinTantQue
 APLUS
 
-§Positionner:ASV(noc)
+Â§Positionner:ASV(noc)
 	joueur<&noc>@x=&PosDepart<&noc>@x
 	joueur<&noc>@y=&PosDepart<&noc>@y	
 APLUS
 
-§Jeu:ASV
-	§DebutJeu
+Â§Jeu:ASV
+	Â§DebutJeu
 	AUTOGOTOZ } non &PartieEncours { /REGOTO
 	
 	GOTOMULTIPLE &nClients
@@ -686,7 +686,7 @@ APLUS
 	?*(1)?
 		AUTOGOTOZ } &nVivants inf *(1) { / %NouvellePartie()
 		arret
-	?défaut?
+	?dÃ©faut?
 		AUTOGOTOZ } &nVivants inf *(2) { / %NouvellePartie()
 	FINGOTOMULTIPLE
 
@@ -707,10 +707,10 @@ APLUS
 			AUTOGOTOZ } &b@y inf *(0) {/b@y=&hauteur-*(1)
 			AUTOGOTOZ } &b@x eg &largeur {/b@x=*(0)
 			AUTOGOTOZ } &b@y eg &hauteur {/b@y=*(0)
-			%Ecrire(&b@x &b@y «()»)
+			%Ecrire(&b@x &b@y Â«()Â»)
 			AUTOGOTOZ } &b@Vol sup *(1) {
 				b@Vol=-*(1)
-				GOTO Si il y a un joueur, il prend la bombe dans la tête
+				GOTO Si il y a un joueur, il prend la bombe dans la tÃªte
 				PouCharque Joueur j &joueur
 					AUTOGOTOZ } &j@Vivant et &j@x eg &b@x et &j@y eg &b@y {/^
 						b@Vol=*(0)
@@ -723,7 +723,7 @@ APLUS
 					AC
 				FinTantQue
 				AUTOGOTOZ }&carte<&b@x><&b@y> eg &VIDE{/b@Vol=*(0)
-				§Sauter
+				Â§Sauter
 			AC
 	FinTantQue
 	
@@ -737,13 +737,13 @@ APLUS
 					continue
 				AC
 				AUTOGOTOZ }}&b@cycle RESTEDELADIVISIONPAR *(2){ eg *(0){ /^
-					%Ecrire(&b@x &b@y «()»)
+					%Ecrire(&b@x &b@y Â«()Â»)
 				ACAC/^
-					%Ecrire(&b@x &b@y «{}»)
+					%Ecrire(&b@x &b@y Â«{}Â»)
 	
 				b@cycle =- *(1)
 				AUTOGOTOZ }&b@cycle eg *(0){
-					GOTO Première étape : on explose
+					GOTO PremiÃ¨re Ã©tape : on explose
 					AUTOGOTOZ }&carte<&b@x><&b@y> diff *(3){
 						%Explose(&b@x &b@y *(1) &b@LongFlamme)
 					AC
@@ -751,7 +751,7 @@ APLUS
 			AC
 			ACAC
 				AUTOGOTOZ } &b@cycle eg *(0) {
-					GOTO Deuxième étape : on efface
+					GOTO DeuxiÃ¨me Ã©tape : on efface
 					%Explose(&b@x &b@y *(0) &b@LongFlamme)
 					b@Effacer()
 				AC
@@ -768,7 +768,7 @@ APLUS
 	GOTOPASMALIN %%DebutJeu
 APLUS
 
-§AfficherCarte:ASV
+Â§AfficherCarte:ASV
 	entier i
 	entier j
 
@@ -779,13 +779,13 @@ GOTO		GOTOPRINTDUTEXTE() &i
 		TantQue } &j inf &hauteur {
 			GOTOMULTIPLE &carte<&i><&j>
 			?*(0)?
-				%Ecrire(&i &j «  »)
+				%Ecrire(&i &j Â«  Â»)
 				arret
 			?*(1)?
-				%Ecrire(&i &j «##»)
+				%Ecrire(&i &j Â«##Â»)
 				arret
 			?*(2)?
-				%Ecrire(&i &j «[]»)
+				%Ecrire(&i &j Â«[]Â»)
 				arret
 			FINGOTOMULTIPLE
 			j=+*(1)
@@ -794,7 +794,7 @@ GOTO		GOTOPRINTDUTEXTE() &i
 	FinTantQue
 APLUS
 
-§AjouteBombe:ASV(noc)
+Â§AjouteBombe:ASV(noc)
 	Joueur j==&joueur<&noc>
 	
 	entier i=LesBombes tailleenlongueur
@@ -819,22 +819,22 @@ APLUS
 	REGOTO &i
 APLUS
 
-§LancerBombe:ASV(noc)
+Â§LancerBombe:ASV(noc)
 	entier i=%AjouteBombe(&noc)
 	LesBombes<&i>@Vol=&TempsVol
 	LesBombes<&i>@vx=&joueur<&noc>@avx
 	LesBombes<&i>@vy=&joueur<&noc>@avy
 	LesBombes<&i>@x=+&LesBombes<&i>@vx
 	LesBombes<&i>@y=+&LesBombes<&i>@vy
-	%Ecrire(&LesBombes<&i>@x &LesBombes<&i>@y «()»)
+	%Ecrire(&LesBombes<&i>@x &LesBombes<&i>@y Â«()Â»)
 APLUS
 
-§Effacer:ASV:Bombe
+Â§Effacer:ASV:Bombe
 	cycle = *(-1)
 	joueur<&poseur>@nBombesPosees=-*(1)
 APLUS
 
-§Pousser:ASV(vx vy):Bombe
+Â§Pousser:ASV(vx vy):Bombe
 	entier svx=&x+&vx
 	entier svy=&y+&vy
 	AUTOGOTOZ } &carte<&svx><&svy> diff &VIDE { / REGOTO *(0)
@@ -853,11 +853,11 @@ APLUS
 	FinTantQue
 	x=&svx
 	y=&svy
-	%Ecrire(&x &y «()»)
+	%Ecrire(&x &y Â«()Â»)
 	REGOTO *(1)
 APLUS
 
-§EnleveBombe:ASV(x y)
+Â§EnleveBombe:ASV(x y)
 	PouCharque Bombe b &LesBombes
 		AUTOGOTOZ } &b@x eg &x et &b@y eg &y {
 			b@Effacer()
@@ -866,7 +866,7 @@ APLUS
 	FinTantQue
 APLUS
 
-§Explose:ASV(a b type long)
+Â§Explose:ASV(a b type long)
 	entier zap a
 	entier zap b
 	entier zap long
@@ -874,10 +874,10 @@ APLUS
 	chaine texpl
 	
 	AUTOGOTOZ } &type eg *(1) {
-		texpl = «<>»
+		texpl = Â«<>Â»
 	AC
 	ACAC
-		texpl = «  »
+		texpl = Â«  Â»
 	AC
 	entier i
 	entier j
@@ -928,7 +928,7 @@ APLUS
 	FinTantQue
 APLUS
 
-§ExplCase:ASV(a b type texpl)
+Â§ExplCase:ASV(a b type texpl)
 	AUTOGOTOZ }&type eg *(0){ GOTO On efface les flammes
 		PouCharque Joueur j &joueur
 	        	AUTOGOTOZ }&j@Vivant et &a eg &j@x et &b eg &j@y{
@@ -950,7 +950,7 @@ APLUS
         			%Ecrire(&a &b &NomBonus<&nb>)
         			REGOTO *(1)
         		FINBLOC
-        		§PasBonus
+        		Â§PasBonus
 			%Ecrire(&a &b &texpl)
         		carte<&a><&b>=&VIDE
 			REGOTO *(1)
@@ -959,12 +959,12 @@ APLUS
 		REGOTO *(0)
 	AC
 	   
-	GOTO On crée une flamme
+	GOTO On crÃ©e une flamme
 	AUTOGOTOZ } &carte<&a><&b> eg &RUINE {
 		REGOTO *(1)
 	AC
 	AUTOGOTOZ } &carte<&a><&b> eg &CASSABLE {
-        	%Ecrire(&a &b «::»)
+        	%Ecrire(&a &b Â«::Â»)
         	carte<&a><&b>=&RUINE
 		REGOTO *(1)
      AC
@@ -987,19 +987,19 @@ APLUS
 	REGOTO *(0)
 APLUS
 
-§Ecrire:ASV(x y quoi):Joueur
+Â§Ecrire:ASV(x y quoi):Joueur
 	entier zap x
 	entier zap y
-	AUTOGOTOZ } &Utilise { /	c@Remplir(«;r;n»_&quoi_«,»_&y_«,»_&x)
+	AUTOGOTOZ } &Utilise { /	c@Remplir(Â«;r;nÂ»_&quoi_Â«,Â»_&y_Â«,Â»_&x)
 APLUS
 
-§EffacerEcran:ASV
+Â§EffacerEcran:ASV
 	PouCharque Joueur j &joueur
-		AUTOGOTOZ } &j@Utilise { /j@c@Remplir(«;r;n»)
+		AUTOGOTOZ } &j@Utilise { /j@c@Remplir(Â«;r;nÂ»)
 	FinTantQue
 APLUS
 
-§Ecrire:ASV(x y quoi)
+Â§Ecrire:ASV(x y quoi)
 	entier zap x
 	entier zap y
 	gotoXY(}&x MULTIPLICATION *(2){ &y)
@@ -1010,47 +1010,47 @@ APLUS
 	FinTantQue
 APLUS
 
-§SymboleCarte:ASV(x y)
+Â§SymboleCarte:ASV(x y)
 	entier e=&carte<&x><&y>
 	AUTOGOTOZ }&e supeg &Bonus {/^
 		REGOTO &NomBonus<&e-&Bonus>
 	ACAC/REGOTO &Decors<&e>
 APLUS
 
-§EnvoyerCarte:ASV(Conn)
+Â§EnvoyerCarte:ASV(Conn)
 	Chaussette zap Conn
 	
-	chaine reponse=«»
+	chaine reponse=Â«Â»
 
 	costaud entier j=*(0) / &j inf &hauteur / j=+*(1)
-		reponse=«,»_&j_«0,»_&reponse
+		reponse=Â«,Â»_&j_Â«0,Â»_&reponse
 		costaud entier i=*(0) / &i inf &largeur / i=+*(1)
 			reponse= }%SymboleCarte(&i &j){_&reponse
 		faiblard
-		reponse=«;r;n»_&reponse
+		reponse=Â«;r;nÂ»_&reponse
 	faiblard
 
 	Conn@Remplir(&reponse)
 	
 	PouCharque Joueur j &joueur
 		AUTOGOTOZ } &j@Vivant {
-			Conn@Remplir(«;r;n»_&j@fig_«,»_&j@y_«,»_&j@x)
+			Conn@Remplir(Â«;r;nÂ»_&j@fig_Â«,Â»_&j@y_Â«,Â»_&j@x)
 		AC
 	FinTantQue
 APLUS
 
-§EcrirePoints:ASV(i):Joueur
-	%Ecrire(}&i MULTIPLICATION } &largeur : *(4){{ $ &hauteur $ &nPoints_« : »_}&i+*(1){)
+Â§EcrirePoints:ASV(i):Joueur
+	%Ecrire(}&i MULTIPLICATION } &largeur : *(4){{ $ &hauteur $ &nPoints_Â« : Â»_}&i+*(1){)
 APLUS		
 
-§EffacerPoints:ASV(i)
-	chaine c=«»
+Â§EffacerPoints:ASV(i)
+	chaine c=Â«Â»
 	costaud entier i=*(0) / &i inf } &largeur : *(4) { / i=+*(1) /^
-		c=« »_&c
+		c=Â« Â»_&c
 	%Ecrire(}&i MULTIPLICATION } &largeur : *(4){{ $ &hauteur $ &c)
 APLUS
 
-§PlanDefaut:ASV
+Â§PlanDefaut:ASV
 
 	costaud entier i=*(0) / &i inf &largeur / i=+*(1)
 		costaud entier j=*(0) / &j inf &hauteur / j=+*(1)
@@ -1093,7 +1093,7 @@ APLUS
 	PosDepart<*(3)>==tab(*(1) $ &hauteur -*(2))
 APLUS
 
-§NouvelleCarte:ASV
+Â§NouvelleCarte:ASV
 	LesBombes=*(0)
 	
 	costaud entier i=*(0) / &i inf &largeur / i=+*(1)
@@ -1103,7 +1103,7 @@ APLUS
 				carte<&i><&j>=&VIDE
 				GOTOGOTO() %%Saut &RatioMurs
 					carte<&i><&j>=&CASSABLE
-				§Saut
+				Â§Saut
 			AC
 		faiblard
 	faiblard
@@ -1112,9 +1112,9 @@ APLUS
 	PouCharque Joueur j &joueur / AUTOGOTOZ } &j@Utilise { / %EnvoyerCarte(&j@c)
 APLUS
 
-§Init:ASV(num):Joueur
+Â§Init:ASV(num):Joueur
 	Numero=&num
-	fig=}&Numero+*(1){_«@»
+	fig=}&Numero+*(1){_Â«@Â»
 	MalusAntiBombe=*(0)
 	nBombes=&ndefbombes
 	nBombesPosees=*(0)
@@ -1125,7 +1125,7 @@ APLUS
 	Armure=*(0)
 APLUS
 
-§ValeursDefaut:ASV
+Â§ValeursDefaut:ASV
 	longmin = *(4)
 	longmax = *(8)
 	ndefbombes = *(1)
@@ -1136,9 +1136,9 @@ APLUS
 	DefPeutLancer=*(0)
 APLUS
 
-§ChargerRecords:ASV
+Â§ChargerRecords:ASV
 #!	fichier F
-	F@OUVRIR(ConcatRep(ETTelephone(«bomberniac») $ «records.txt»))
+	F@OUVRIR(ConcatRep(ETTelephone(Â«bomberniacÂ») $ Â«records.txtÂ»))
 	TantQue}non F@Fin(){
 		chaine ligne=F@LIREDUTEXTE()
 		AUTOGOTOZ }OUQUILESTLETEXTE(&ligne ^/^(\w)+=(\d+)$/){
@@ -1147,10 +1147,10 @@ APLUS
 	FinTantQue!#
 APLUS
 
-§SauverRecords:ASV
+Â§SauverRecords:ASV
 #!	fichier F
-	F@OUVRIR(ConcatRep(ETTelephone(«bomberniac») $ «records.txt») $ *(1))
+	F@OUVRIR(ConcatRep(ETTelephone(Â«bomberniacÂ») $ Â«records.txtÂ») $ *(1))
 	costaud pingouin z=PremierPingouin(Record)/&z estrefvalide/z=&z++*(1)
-		F@ECRIREDUTEXTE(; &z# «=» &z")
+		F@ECRIREDUTEXTE(; &z# Â«=Â» &z")
 	faiblard!#
 APLUS

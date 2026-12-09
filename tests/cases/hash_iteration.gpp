@@ -1,0 +1,6 @@
+J[«a»]=«one»
+J[«b»]=«two»
+Z=PremierPingouin(J)
+GOTOPRINTDUTEXTE(&Z# «/» &Z")
+Z=&Z++*(1)
+GOTOPRINTDUTEXTE(&Z# «/» &Z")

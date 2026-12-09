@@ -1,0 +1,3 @@
+letter=*`a'
+letter=&letter ++ *(1)
+GOTOPRINTDUTEXTE(&letter)

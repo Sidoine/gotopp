@@ -1,1 +1,1 @@
-<p>Ce document décrit le GOTO++.</p>
+<p>Ce document dÃ©crit le GOTO++.</p>

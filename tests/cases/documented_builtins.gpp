@@ -1,0 +1,7 @@
+items=tab(*(5) *(6) *(7))
+GOTOPRINTDUTEXTE(tailleenlongueur items)
+GOTOPRINTDUTEXTE(;n)
+GOTOPRINTDUTEXTE(«A» ;t «B»)
+GOTOPRINTDUTEXTE(;n)
+chat=«chat»
+GOTOPRINTDUTEXTE(tailleenlongueur chat)

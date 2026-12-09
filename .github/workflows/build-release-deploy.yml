@@ -1,0 +1,129 @@
+name: Build, package and deploy
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  cli:
+    name: CLI (${{ matrix.rid }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        rid: [win-x64, linux-x64, linux-arm64, osx-x64, osx-arm64]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Publish standalone executable
+        run: >-
+          dotnet publish GotoSharp/GotoSharp.csproj
+          --configuration Release
+          --runtime ${{ matrix.rid }}
+          --self-contained true
+          -p:PublishSingleFile=true
+          -p:IncludeNativeLibrariesForSelfExtract=true
+          -p:DebugType=none
+          -p:DebugSymbols=false
+          --output publish
+      - name: Keep only the portable executable
+        shell: bash
+        run: |
+          mkdir -p artifact
+          if [[ "${{ matrix.rid }}" == win-* ]]; then
+            cp publish/GotoSharp.exe artifact/
+          else
+            cp publish/GotoSharp artifact/
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gotosharp-${{ matrix.rid }}
+          path: artifact/GotoSharp*
+          if-no-files-found: error
+          retention-days: 30
+
+  vscode-extension:
+    name: VS Code extension
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: vscode-gotopp/package-lock.json
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Install dependencies
+        working-directory: vscode-gotopp
+        run: npm ci
+      - name: Compile extension
+        working-directory: vscode-gotopp
+        run: npm run compile
+      - name: Publish language server
+        working-directory: vscode-gotopp
+        run: npm run package-server
+      - name: Package VSIX
+        working-directory: vscode-gotopp
+        run: npm run package
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gotopp-vscode-extension
+          path: vscode-gotopp/*.vsix
+          if-no-files-found: error
+          retention-days: 30
+
+  website:
+    name: Build website
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Publish Blazor WebAssembly site
+        run: dotnet publish GotoSharp.Website/GotoSharp.Website.csproj --configuration Release --output publish/site
+
+  deploy:
+    name: Deploy gotopp.org to Dokku
+    if: github.ref == 'refs/heads/master' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    needs: [website]
+    runs-on: ubuntu-latest
+    concurrency:
+      group: dokku-gotopp-production
+      cancel-in-progress: false
+    env:
+      DOKKU_HOST: sidoine.net
+      DOKKU_APP: gotopp
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Configure Dokku SSH access
+        env:
+          DOKKU_SSH_PRIVATE_KEY: ${{ secrets.DOKKU_SSH_PRIVATE_KEY }}
+        run: |
+          if [[ -z "$DOKKU_SSH_PRIVATE_KEY" ]]; then
+            echo "::error::Configure the DOKKU_SSH_PRIVATE_KEY repository secret with a key authorized for the Dokku SSH user."
+            exit 1
+          fi
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$DOKKU_SSH_PRIVATE_KEY" | tr -d '\r' > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          ssh-keyscan -H "$DOKKU_HOST" >> ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/known_hosts
+      - name: Select the Dockerfile builder
+        run: ssh "dokku@${DOKKU_HOST}" builder:set "$DOKKU_APP" selected dockerfile
+      - name: Deploy current commit to the Dokku app
+        run: |
+          git remote add dokku "dokku@${DOKKU_HOST}:${DOKKU_APP}"
+          git push --force dokku "${GITHUB_SHA}:master"

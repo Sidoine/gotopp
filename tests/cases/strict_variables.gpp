@@ -1,0 +1,4 @@
+pastrespermissif
+entier valeur
+valeur=*(5)
+GOTOPRINTDUTEXTE(&valeur)

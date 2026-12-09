@@ -1,0 +1,103 @@
+@page "/documentation"
+@page "/documentation/{Slug}"
+@using Markdig
+@using GotoPP
+
+<PageTitle>@PageTitleText — Documentation GOTO++</PageTitle>
+
+<main class="docs-site">
+    <SiteHeader />
+    <section class="docs-intro">
+        <p class="eyebrow">MANUEL DU LANGAGE</p>
+        <h1>Documentation GOTO++</h1>
+        <p>Les guides et références du langage, directement depuis le dépôt.</p>
+    </section>
+    <div class="docs-layout">
+        <aside class="docs-sidebar" aria-label="Sommaire de la documentation">
+            <p>GUIDES & RÉFÉRENCES</p>
+            @foreach (var section in Sections)
+            {
+                <NavLink href="@($"/documentation/{section.Slug}")" Match="NavLinkMatch.All">@section.Title</NavLink>
+            }
+        </aside>
+        <article class="docs-article">
+            @if (isLoading)
+            {
+                <div class="docs-loading"><span class="spinner"></span> Chargement de la documentation…</div>
+            }
+            else if (!string.IsNullOrEmpty(LoadError))
+            {
+                <div class="docs-error"><h2>Document indisponible</h2><p>@LoadError</p><a href="/documentation">Revenir à l’introduction</a></div>
+            }
+            else
+            {
+                @((MarkupString)Html)
+                <div class="docs-article-footer"><span>Source : <code>doc/markdown/@CurrentFile</code></span><a href="https://github.com/Sidoine/gotopp/tree/master/doc/markdown" target="_blank" rel="noreferrer">Voir les sources ↗</a></div>
+            }
+        </article>
+    </div>
+    <footer class="site-footer"><a href="/" class="footer-brand">GOTO++ <span>·</span> Documentation</a><a href="/playground">Essayer dans le playground →</a></footer>
+</main>
+
+@code {
+    [Parameter] public string? Slug { get; set; }
+    private string Html { get; set; } = string.Empty;
+    private string LoadError { get; set; } = string.Empty;
+    private bool isLoading = true;
+    private string CurrentFile = "introduction.md";
+    private string PageTitleText = "Introduction";
+
+    private static readonly (string Slug, string Title, string File)[] Sections =
+    [
+        ("introduction", "Introduction", "introduction.md"),
+        ("grammaire", "Grammaire et langage", "grammaire.md"),
+        ("utilisation", "Utilisation et lancement", "utilisation.md"),
+        ("motsclefs", "Mots-clefs", "motsclefs.md"),
+        ("operateurs", "Opérateurs", "operateurs.md"),
+        ("variables", "Variables prédéfinies", "variables.md"),
+        ("code-machine", "Instructions du code machine", "code-machine.md"),
+        ("technique", "Informations techniques", "technique.md"),
+        ("ligne-de-commande", "Interpréteur en ligne de commande", "ligne-de-commande.md"),
+        ("reference-modules-natifs", "Fonctions et modules natifs", "reference-modules-natifs.md"),
+        ("projets", "Projets GOTO++", "projets.md")
+    ];
+
+    protected override async Task OnParametersSetAsync()
+    {
+        isLoading = true;
+        LoadError = string.Empty;
+        var page = Sections.FirstOrDefault(section => section.Slug == (Slug ?? "introduction"));
+        if (page.Slug is null)
+        {
+            LoadError = $"La page « {Slug} » n’existe pas.";
+            isLoading = false;
+            return;
+        }
+        CurrentFile = page.File;
+        PageTitleText = page.Title;
+        try
+        {
+            await using var documentStream = typeof(Documentation).Assembly.GetManifestResourceStream($"GotoSharp.Website.Documentation.{page.File}")
+                ?? throw new FileNotFoundException($"Le document {page.File} n’est pas embarqué dans le site.");
+            using var reader = new StreamReader(documentStream);
+            var markdown = await reader.ReadToEndAsync();
+            var pipeline = new Markdig.MarkdownPipelineBuilder().UseAdvancedExtensions().DisableHtml().Build();
+            Html = Markdig.Markdown.ToHtml(markdown, pipeline);
+            Html = System.Text.RegularExpressions.Regex.Replace(Html,
+                "<pre><code class=\\\"language-(?:gotopp|gpp)\\\">([\\s\\S]*?)</code></pre>", match =>
+                "<pre class=\\\"gpp-code-block\\\"><code class=\\\"language-gotopp\\\">" + GotoLanguageService.RenderHtml(System.Net.WebUtility.HtmlDecode(match.Groups[1].Value)) + "</code></pre>",
+                System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+            Html = System.Text.RegularExpressions.Regex.Replace(Html, "href=\\\"([^\\\"]+)\\.md(?:#([^\\\"]*))?\\\"", match =>
+            {
+                var target = Path.GetFileNameWithoutExtension(match.Groups[1].Value);
+                var targetPage = Sections.FirstOrDefault(section => section.Slug == target || Path.GetFileNameWithoutExtension(section.File) == target);
+                return targetPage.Slug is null ? match.Value : $"href=\"/documentation/{targetPage.Slug}{(match.Groups[2].Success ? $"#{match.Groups[2].Value}" : string.Empty)}\"";
+            }, System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+        }
+        catch (Exception exception)
+        {
+            LoadError = $"Impossible de charger {page.File} : {exception.Message}";
+        }
+        isLoading = false;
+    }
+}

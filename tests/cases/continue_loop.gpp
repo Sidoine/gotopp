@@ -1,0 +1,8 @@
+i=*(0)
+TantQue } &i inf *(4) {
+i=+*(1)
+AUTOGOTOZ } &i eg *(2) {
+continue
+AC
+GOTOPRINTDUTEXTE(&i)
+FinTantQue

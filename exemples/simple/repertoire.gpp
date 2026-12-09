@@ -3,7 +3,7 @@ niveaugourou 0
 %dir(RepCourant())
 GOTOFIN
 
-§dir:ASV(base)
+Â§dir:ASV(base)
 	Repertoire rep()
 	rep@ChercherPremier(&base)
 	TantQue } non rep@Fini() {

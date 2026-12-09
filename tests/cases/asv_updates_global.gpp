@@ -1,0 +1,9 @@
+niveaugourou 0
+Points=*(0)
+%AjouterPoints(*(5))
+GOTOPRINTDUTEXTE(&Points)
+GOTOFIN
+§AjouterPoints:ASV(combien)
+entier zap combien
+Points=+&combien
+APLUS

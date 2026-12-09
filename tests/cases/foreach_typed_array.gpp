@@ -1,0 +1,10 @@
+niveaugourou 0
+troupeau Oiseau
+pingouin nom
+fintroupeau
+Oiseau oiseaux<>
+oiseaux<*(0)>@nom=*(4)
+oiseaux<*(1)>@nom=*(7)
+PouCharque Oiseau oiseau &oiseaux
+GOTOPRINTDUTEXTE(&oiseau@nom)
+FinTantQue

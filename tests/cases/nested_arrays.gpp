@@ -1,0 +1,6 @@
+outer=tab(tab(*(1) *(2)) tab(*(3) *(4)))
+GOTOPRINTDUTEXTE(&outer<*(0)><*(1)>)
+outer<*(1)><*(0)>=*(9)
+outer<*(1)><*(1)>=+*(5)
+GOTOPRINTDUTEXTE(&outer<*(1)><*(0)>)
+GOTOPRINTDUTEXTE(&outer<*(1)><*(1)>)

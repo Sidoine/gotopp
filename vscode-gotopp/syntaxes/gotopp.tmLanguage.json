@@ -1,0 +1,29 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "GOTO++",
+  "scopeName": "source.gotopp",
+  "patterns": [
+    { "include": "#block-comment" },
+    { "include": "#line-comment" },
+    { "include": "#string" },
+    { "include": "#character" },
+    { "include": "#number" },
+    { "include": "#label" },
+    { "include": "#case" },
+    { "include": "#keyword" },
+    { "include": "#builtin" },
+    { "include": "#operator" }
+  ],
+  "repository": {
+    "block-comment": { "name": "comment.block.gotopp", "begin": "#!", "end": "!#" },
+    "line-comment": { "name": "comment.line.gotopp", "match": "^\\s*GOTO[^A-Za-z].*$|^\\s*GOTO$" },
+    "string": { "name": "string.quoted.other.gotopp", "begin": "«", "end": "»", "patterns": [{ "name": "constant.character.escape.gotopp", "match": ";[;nr t0«»]" }] },
+    "character": { "name": "constant.character.gotopp", "match": "\\*`[^']'|;[nrt0]" },
+    "number": { "name": "constant.numeric.gotopp", "match": "\\*\\(-?[0-9]+\\)|\\?\\-?[0-9]+(?:,[0-9]*)?(?:[êÊ][+-]?[0-9]+)?|![0-9]+" },
+    "label": { "name": "entity.name.label.gotopp", "match": "[§¤][\\p{L}\\p{N}_]+" },
+    "case": { "name": "keyword.control.case.gotopp", "match": "\\?[^?\\n]+\\?" },
+    "keyword": { "name": "keyword.control.gotopp", "match": "\\b(?:AC|ASV|BLOC|FINBLOC|TantQue|FinTantQue|Si|Alors|Sinon|FinSi|Pour|FinPour|Choix|FinChoix|troupeau|fintroupeau|GOTOFIN|GOTOMODULE|GOTOCHARGEMODULE|GOTOGOTO|GOTOCHEPA|REGOTO|RETOUR|niveaugourou|pastrespermissif|encasderreurGOTO|entier|chaine|chances|caractere|pingouin|bush|zap|enentier|et|ou|non|inf|sup|diff|eg|infeg|supeg|default|défaut)\\b" },
+    "builtin": { "name": "support.function.gotopp", "match": "\\b(?:GOTOPRINTDUTEXTE|GOTOPRINT|ENTRETONTEXTE|ENTRETONTEXTEFURTIF|ENTREUNNOMBRE|NombreDeLettres|LeCaracNumero|PrendsUnMorceau|PremierPingouin|BOITEAPINGOUINS|GOTODANSTEXTE|GOTODOS|Chomp|chomp|tab)\\b" },
+    "operator": { "name": "keyword.operator.gotopp", "match": "\\|[+*<>]|\\^\\^|==|=\\+|=-|\\*=|:=|\\+\\+|[+\\-~:*=&%$_/!@#{}()<>\\[\\]`^,]" }
+  }
+}

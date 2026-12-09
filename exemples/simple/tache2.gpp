@@ -1,20 +1,20 @@
 a=*(0)
 
 id=GOTOUNIVERSPARALLELEouizzz %1
-GOTOPRINTDUTEXTE() ; &a «Tâche un :»
+GOTOPRINTDUTEXTE() ; &a Â«TÃ¢che un :Â»
 BigCrunch(&id)
-GOTOPRINTDUTEXTE() ; «Fini :»
+GOTOPRINTDUTEXTE() ; Â«Fini :Â»
 GOTOFIN
 
-§1
+Â§1
 nTours=*(10000)
-§3
+Â§3
 b=%multip(&b *(3))
-GOTOPRINTDUTEXTE() ; &b «Tâche deux :»
+GOTOPRINTDUTEXTE() ; &b Â«TÃ¢che deux :Â»
 nTours=-*(1)
 GOTONONNULPOURLESNULS %3 &nTours
 GOTOFINTACHE
 
-§multip:ASV(x y)
+Â§multip:ASV(x y)
 	REGOTO &x + &y
 APLUS

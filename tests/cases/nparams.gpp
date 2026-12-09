@@ -1,0 +1,6 @@
+result=%count(*(10) *(20) *(30))
+GOTOPRINTDUTEXTE(&result)
+GOTOFIN
+§count:ASV(a b c)
+REGOTO NPARAMS
+APLUS

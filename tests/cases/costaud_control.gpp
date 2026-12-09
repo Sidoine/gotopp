@@ -1,0 +1,10 @@
+niveaugourou 0
+costaud entier i=*(0) / &i inf *(5) / i=+*(1)
+AUTOGOTOZ } &i eg *(2) {
+continue
+AC
+GOTOPRINTDUTEXTE(&i)
+AUTOGOTOZ } &i eg *(3) {
+arret
+AC
+faiblard

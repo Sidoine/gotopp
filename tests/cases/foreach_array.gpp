@@ -1,0 +1,6 @@
+niveaugourou 0
+a=tab(*(10) *(5) *(8) *(2))
+PouCharque pingouin z &a
+GOTOPRINTDUTEXTE(&indice)
+GOTOPRINTDUTEXTE(&z)
+FinTantQue

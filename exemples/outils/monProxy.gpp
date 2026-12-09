@@ -3,16 +3,16 @@
 	gotoProxy++ http pro linux
 	
 	7 Avril 2003, en regardant Subway sur TF1
-	ça explique qq noms de variables...
+	Ã§a explique qq noms de variables...
 	
 	une implementation du protocole http en GOTO++
-	ça ça déchire grave !
+	Ã§a Ã§a dÃ©chire grave !
 	
-	faites des blagues à vos potes !
+	faites des blagues Ã  vos potes !
 	branchez leur navigateur sur votre gotoProxy++ et changez qq mots dans les pages HTML !
 
-	putain, si je gagne pas le concours avec ça, j'arrete le goto++ et je me remet
-	à fortran !
+	putain, si je gagne pas le concours avec Ã§a, j'arrete le goto++ et je me remet
+	Ã  fortran !
 	
 !#
 
@@ -26,82 +26,82 @@ GOTOMODULE chaussettes
 		niveaugourou 0
 
 GOTO
-GOTO Ces 2 lignes sont à modifier en fonction de votre provider internet
+GOTO Ces 2 lignes sont Ã  modifier en fonction de votre provider internet
 GOTO
 
 GOTO exemple avec proxy chez free
-GOTO vraiProxy = «proxy.free.fr»
+GOTO vraiProxy = Â«proxy.free.frÂ»
 GOTO vraiPorc  = *(3128)
 
 GOTO exemple avec proxy perso
-GOTO vraiProxy = «www-cache»
+GOTO vraiProxy = Â«www-cacheÂ»
 GOTO vraiPorc  = *(3128)
 
-GOTO si pas de proxy, enlever les GOTO en début des 2 lignes suivantes
-vraiProxy = «»
+GOTO si pas de proxy, enlever les GOTO en dÃ©but des 2 lignes suivantes
+vraiProxy = Â«Â»
 vraiPorc  = *(0)
 
 debug=*(0)
 
-GOTO Paramétrage terminé, on y va !
+GOTO ParamÃ©trage terminÃ©, on y va !
 
 Chaussure Proxy
 Proxy@Cordonnier(*(8008))
 entier nbThread
 nbThread = *(0)
 
-GOTOPRINTDUTEXTE(«goto++Proxy http OK sur le port 8008;n»)
+GOTOPRINTDUTEXTE(Â«goto++Proxy http OK sur le port 8008;nÂ»)
 AUTOGOTOZ } &vraiPorc diff *(0) {
-	GOTOPRINTDUTEXTE(«;n» &vraiPorc «:» &vraiProxy «Acces internet via »)
+	GOTOPRINTDUTEXTE(Â«;nÂ» &vraiPorc Â«:Â» &vraiProxy Â«Acces internet via Â»)
 AC
 ACAC
-	GOTOPRINTDUTEXTE(«Acces internet direct;n»)
+	GOTOPRINTDUTEXTE(Â«Acces internet direct;nÂ»)
 AC
 
 %MainLoop()
 GOTOFIN
 
-§MainLoop:ASV
+Â§MainLoop:ASV
 	Chaussette sauvage Reno
 	encasderreurGOTO %%End
 
-	§Begin
+	Â§Begin
 		Reno=Proxy@Chausser()
 		%Start(&Reno)
 	GOTOPASMALIN %%Begin
 	
-	§End
+	Â§End
 APLUS
 
-§Start:ASV(Reno)
+Â§Start:ASV(Reno)
 	Chaussette zap Reno
 	GOTOUNIVERSPARALLELEouizzz %%Subway
 	REGOTO
 	
-GOTO Attention, ce bout de code est threaded, donc si on fait des GOTOPRINTDUTEXTE on est pas sûr
-GOTO de l'ordre d'affichage ==> on evite les GOTOPRINTDUTEXTE (sauf si bug grave à trouver...)
+GOTO Attention, ce bout de code est threaded, donc si on fait des GOTOPRINTDUTEXTE on est pas sÃ»r
+GOTO de l'ordre d'affichage ==> on evite les GOTOPRINTDUTEXTE (sauf si bug grave Ã  trouver...)
 GOTO
-	§Subway
+	Â§Subway
  	encasderreurGOTO %%Fini
 
 	nbThread =+ *(1)
 	pingouin nuThread = &nbThread
 	
-	GOTOPRINTDUTEXTE(« created;n» &nuThread «Thread »)
-	pingouin Adjani = «»
+	GOTOPRINTDUTEXTE(Â« created;nÂ» &nuThread Â«Thread Â»)
+	pingouin Adjani = Â«Â»
 	
-	pingouin host = «»
+	pingouin host = Â«Â»
 	pingouin port = *(80)
 	
-	§Debut
-	pingouin Galabru = «»
+	Â§Debut
+	pingouin Galabru = Â«Â»
 	Galabru=Reno@LireLigne()
 
-	AUTOGOTOZ &debug / GOTOPRINTDUTEXTE(&Galabru « : » &nuThread «From navigator »)
+	AUTOGOTOZ &debug / GOTOPRINTDUTEXTE(&Galabru Â« : Â» &nuThread Â«From navigator Â»)
 		
-	pingouin pos = OUQUILESTLETEXTE(&Galabru «Host:»)
+	pingouin pos = OUQUILESTLETEXTE(&Galabru Â«Host:Â»)
 	AUTOGOTOZ } &pos eg *(0) {
-		pos = OUQUILESTLETEXTE(&Galabru «host:»)
+		pos = OUQUILESTLETEXTE(&Galabru Â«host:Â»)
 	AC
 	
 	AUTOGOTOZ } &pos diff *(0) {
@@ -112,7 +112,7 @@ GOTO
 		entier zap lg
 		lg = &l - *(7)
 		host = PrendsUnMorceau(&Galabru *(7) *(6) + &lg)
-		pos = OUQUILESTLETEXTE(&host «:»)
+		pos = OUQUILESTLETEXTE(&host Â«:Â»)
 		AUTOGOTOZ } &pos eg *(0) {
 			port = *(80)
 		AC
@@ -121,8 +121,8 @@ GOTO
 			port = PrendsUnMorceau(&pport *(2) *(0))
 			host = PrendsUnMorceau(&host *(1) &pos)
 		AC
-		GOTO GOTOPRINTDUTEXTE(«];n» &host «Host from navigator : [»)
-		GOTO GOTOPRINTDUTEXTE(«];n» &port «Port from navigator : [»)
+		GOTO GOTOPRINTDUTEXTE(Â«];nÂ» &host Â«Host from navigator : [Â»)
+		GOTO GOTOPRINTDUTEXTE(Â«];nÂ» &port Â«Port from navigator : [Â»)
 	AC
 
 	pingouin Carac = LeCaracNumero(&Galabru *(1))
@@ -132,33 +132,33 @@ GOTO
 		
 	AUTOGOTOZ } &fin eg *(13) {
 		Chaussette internet
-		pingouin pageHTML = «» 
+		pingouin pageHTML = Â«Â» 
 		
 	 	encasderreurGOTO %%Fin
 			
-		AUTOGOTOZ *(1) / GOTOPRINTDUTEXTE(«;n];n» &Adjani « :;n[;n» &nuThread «Header from navigator »)
+		AUTOGOTOZ *(1) / GOTOPRINTDUTEXTE(Â«;n];nÂ» &Adjani Â« :;n[;nÂ» &nuThread Â«Header from navigator Â»)
 		AUTOGOTOZ } &vraiPorc diff *(0) {
-			GOTO GOTOPRINTDUTEXTE(«Try to connect to internet via proxy;n»)
+			GOTO GOTOPRINTDUTEXTE(Â«Try to connect to internet via proxy;nÂ»)
 			internet@Tricoter(&vraiProxy &vraiPorc)
-			GOTO GOTOPRINTDUTEXTE(«Connected to internet via proxy;n»)
+			GOTO GOTOPRINTDUTEXTE(Â«Connected to internet via proxy;nÂ»)
 		AC
 		ACAC
-			GOTO GOTOPRINTDUTEXTE(«Try to connect to internet;n»)
+			GOTO GOTOPRINTDUTEXTE(Â«Try to connect to internet;nÂ»)
 			internet@Tricoter(&host &port)
-			GOTO GOTOPRINTDUTEXTE(«Connected to internet;n»)
+			GOTO GOTOPRINTDUTEXTE(Â«Connected to internet;nÂ»)
 		AC
 		internet@Remplir(&Adjani)
-		AUTOGOTOZ &debug / GOTOPRINTDUTEXTE(«waiting response...;n»)
+		AUTOGOTOZ &debug / GOTOPRINTDUTEXTE(Â«waiting response...;nÂ»)
 			
 		pingouin alire = *(0)
-		§LireHeader
-		pingouin Bacri = «»
+		Â§LireHeader
+		pingouin Bacri = Â«Â»
 		Bacri=internet@LireLigne()
-		AUTOGOTOZ &debug / GOTOPRINTDUTEXTE(&Bacri «Line from internet : »)
+		AUTOGOTOZ &debug / GOTOPRINTDUTEXTE(&Bacri Â«Line from internet : Â»)
 	
-		pingouin pos = OUQUILESTLETEXTE(&Bacri «Content-Length:»)
+		pingouin pos = OUQUILESTLETEXTE(&Bacri Â«Content-Length:Â»)
 		AUTOGOTOZ } &pos eg *(0) {
-			pos = OUQUILESTLETEXTE(&Bacri «Content-length:»)
+			pos = OUQUILESTLETEXTE(&Bacri Â«Content-length:Â»)
 		AC				
 		AUTOGOTOZ } &pos diff *(0) {
 			pingouin l
@@ -181,60 +181,60 @@ GOTO
 		AC
 	
 		pingouin lus = *(0)
-		AUTOGOTOZ &debug / GOTOPRINTDUTEXTE(«;n];n» &pageHTML «Header from internet :;n[;n»)
-		AUTOGOTOZ &debug / GOTOPRINTDUTEXTE(«;n];n» &alire «Reste a lire from internet :;n[;n»)
+		AUTOGOTOZ &debug / GOTOPRINTDUTEXTE(Â«;n];nÂ» &pageHTML Â«Header from internet :;n[;nÂ»)
+		AUTOGOTOZ &debug / GOTOPRINTDUTEXTE(Â«;n];nÂ» &alire Â«Reste a lire from internet :;n[;nÂ»)
 
-		GOTOPRINTDUTEXTE(; &pageHTML « :;n»&nuThread «Réponse de »)
+		GOTOPRINTDUTEXTE(; &pageHTML Â« :;nÂ»&nuThread Â«RÃ©ponse de Â»)
 		Reno@Remplir(&pageHTML)
-		AUTOGOTOZ &debug / GOTOPRINTDUTEXTE(«;n];n» &pageHTML «;n[;n»)
-		pageHTML = «»
+		AUTOGOTOZ &debug / GOTOPRINTDUTEXTE(Â«;n];nÂ» &pageHTML Â«;n[;nÂ»)
+		pageHTML = Â«Â»
 			
 		AUTOGOTOZ } &alire eg *(0) {
 			GOTOPASMALIN %%LireHeader
 		AC
 	
-		§Suite
-		pingouin Bacri = «»
+		Â§Suite
+		pingouin Bacri = Â«Â»
 		Bacri=internet@Vider()
 		pingouin l = } Bacri tailleenlongueur {
 		pingouin lus =+ &l
 		
-		AUTOGOTOZ &debug / GOTOPRINTDUTEXTE(«;n» &lus «] total : » &l «nb lus : [»)
+		AUTOGOTOZ &debug / GOTOPRINTDUTEXTE(Â«;nÂ» &lus Â«] total : Â» &l Â«nb lus : [Â»)
 		
 		pageHTML = &Bacri _ &pageHTML
 		AUTOGOTOZ } &lus inf &alire {
 			GOTOPASMALIN %%Suite
 		AC
 
-		§Fin	
+		Â§Fin	
 		GOTO internet@Fermer()
-		AUTOGOTOZ &debug / GOTOPRINTDUTEXTE(; &TexteErreur «Erreur : »)
-		AUTOGOTOZ &debug / GOTOPRINTDUTEXTE() ; &pageHTML «From internet :;n»
+		AUTOGOTOZ &debug / GOTOPRINTDUTEXTE(; &TexteErreur Â«Erreur : Â»)
+		AUTOGOTOZ &debug / GOTOPRINTDUTEXTE() ; &pageHTML Â«From internet :;nÂ»
 		
-		§1
-		Markov() %%1 pageHTML *`0' *`1' «.microsoft.com» «.linux.org»
-		§2
-		Markov() %%2 pageHTML *`0' *`1' «microsoft» «linux»
-		§3
-		Markov() %%3 pageHTML *`0' *`1' «Microsoft» «Linux»
-		§4
-		Markov() %%4 pageHTML *`0' *`1' «MICROSOFT» «LINUX»
-		§5
-		Markov() %%5 pageHTML *`0' *`1' «windows» «kde»
-		§6
-		Markov() %%6 pageHTML *`0' *`1' «Windows» «KDE»
-		§7
-		Markov() %%7 pageHTML *`0' *`1' «Bill Gates» «Bill Gates (le merdeux)»
+		Â§1
+		Markov() %%1 pageHTML *`0' *`1' Â«.microsoft.comÂ» Â«.linux.orgÂ»
+		Â§2
+		Markov() %%2 pageHTML *`0' *`1' Â«microsoftÂ» Â«linuxÂ»
+		Â§3
+		Markov() %%3 pageHTML *`0' *`1' Â«MicrosoftÂ» Â«LinuxÂ»
+		Â§4
+		Markov() %%4 pageHTML *`0' *`1' Â«MICROSOFTÂ» Â«LINUXÂ»
+		Â§5
+		Markov() %%5 pageHTML *`0' *`1' Â«windowsÂ» Â«kdeÂ»
+		Â§6
+		Markov() %%6 pageHTML *`0' *`1' Â«WindowsÂ» Â«KDEÂ»
+		Â§7
+		Markov() %%7 pageHTML *`0' *`1' Â«Bill GatesÂ» Â«Bill Gates (le merdeux)Â»
 
-		GOTO GOTOPRINTDUTEXTE(; «]» &pageHTML «Contenu=[»)
+		GOTO GOTOPRINTDUTEXTE(; Â«]Â» &pageHTML Â«Contenu=[Â»)
 		Reno@Remplir(&pageHTML)
 	AC
 	ACAC
 		GOTOPASMALIN %%Debut
 	AC
 		
-	§Fini
-	GOTOPRINTDUTEXTE(« ended;n» &nuThread «Thread »)
+	Â§Fini
+	GOTOPRINTDUTEXTE(Â« ended;nÂ» &nuThread Â«Thread Â»)
 	Reno@Fermer()
 	GOTOFINTACHE
 APLUS

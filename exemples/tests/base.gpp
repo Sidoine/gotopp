@@ -9,8 +9,8 @@ troupeau Deux
 	machineapingouins mapa
 fintroupeau
 
-§mapa:ASV(par):Deux
-	GOTOPRINTDUTEXTE(; &propa &par «Màp du deuxième troupeau appelée / »)
+Â§mapa:ASV(par):Deux
+	GOTOPRINTDUTEXTE(; &propa &par Â«MÃ p du deuxiÃ¨me troupeau appelÃ©e / Â»)
 APLUS
 
 troupeau Un
@@ -30,112 +30,112 @@ troupeau Un
 	machineapingouins mape
 fintroupeau
 
-§mapa:ASV:Un
-	GOTOPRINTDUTEXTE(«Ok test méthode sans paramètre et sans local;n»)
+Â§mapa:ASV:Un
+	GOTOPRINTDUTEXTE(Â«Ok test mÃ©thode sans paramÃ¨tre et sans local;nÂ»)
 APLUS
 
-§mapb:ASV(x y):Un
-	GOTOPRINTDUTEXTE(; &x &y &propb «Ok test méthode givrée / »)
+Â§mapb:ASV(x y):Un
+	GOTOPRINTDUTEXTE(; &x &y &propb Â«Ok test mÃ©thode givrÃ©e / Â»)
 APLUS
 
-§mapc:ASV(x):Un
+Â§mapc:ASV(x):Un
 	pingouin l
-	propa=« propa»
-	l=« local»_&x
-	GOTOPRINTDUTEXTE(; &propa &propc &l &x«Ok test méthode / »)
+	propa=Â« propaÂ»
+	l=Â« localÂ»_&x
+	GOTOPRINTDUTEXTE(; &propa &propc &l &xÂ«Ok test mÃ©thode / Â»)
 APLUS
 
-§mapd:ASV(x):Un
-	GOTOPRINTDUTEXTE(« appel...»)
+Â§mapd:ASV(x):Un
+	GOTOPRINTDUTEXTE(Â« appel...Â»)
 	mapc(&x)	
 APLUS
 
-§Debut
+Â§Debut
 Un un
-un@propa=«Ok test propriété;n»
-GOTOPRINTDUTEXTE(«Lecture par objet :»)
+un@propa=Â«Ok test propriÃ©tÃ©;nÂ»
+GOTOPRINTDUTEXTE(Â«Lecture par objet :Â»)
 GOTOPRINTDUTEXTE(&un@propa)
 GOTOPRINTDUTEXTE(;)
 
-un@propb=«Ok test propriété givrée, écriture par objet;n»
-GOTOPRINTDUTEXTE(«Lecture par objet :»)
+un@propb=Â«Ok test propriÃ©tÃ© givrÃ©e, Ã©criture par objet;nÂ»
+GOTOPRINTDUTEXTE(Â«Lecture par objet :Â»)
 GOTOPRINTDUTEXTE(&un@propb)
-GOTOPRINTDUTEXTE(«Lecture par classe :»)
+GOTOPRINTDUTEXTE(Â«Lecture par classe :Â»)
 GOTOPRINTDUTEXTE(&Un%propb)
 GOTOPRINTDUTEXTE(;)
 
-Un%propb=«Ok test propriété givrée, écriture par classe;n»
-GOTOPRINTDUTEXTE(«Lecture par classe :»)
+Un%propb=Â«Ok test propriÃ©tÃ© givrÃ©e, Ã©criture par classe;nÂ»
+GOTOPRINTDUTEXTE(Â«Lecture par classe :Â»)
 GOTOPRINTDUTEXTE(&Un%propb)
-GOTOPRINTDUTEXTE(«Lecture par objet :»)
+GOTOPRINTDUTEXTE(Â«Lecture par objet :Â»)
 GOTOPRINTDUTEXTE(&un@propb)
 GOTOPRINTDUTEXTE(;)
 
-#!un<*(0)>=«Ok test propriété, écriture par indice;n»
-GOTOPRINTDUTEXTE(«Lecture par indice :»)
+#!un<*(0)>=Â«Ok test propriÃ©tÃ©, Ã©criture par indice;nÂ»
+GOTOPRINTDUTEXTE(Â«Lecture par indice :Â»)
 GOTOPRINTDUTEXTE(&un<*(0)>)
-GOTOPRINTDUTEXTE(«Lecture par propriété :»)
+GOTOPRINTDUTEXTE(Â«Lecture par propriÃ©tÃ© :Â»)
 GOTOPRINTDUTEXTE(&un@propa)
 GOTOPRINTDUTEXTE(;)!#
 
-GOTOPRINTDUTEXTE(«Par appel direct :»)
+GOTOPRINTDUTEXTE(Â«Par appel direct :Â»)
 Un%mapa()
-GOTOPRINTDUTEXTE(«Passant par un objet :»)
+GOTOPRINTDUTEXTE(Â«Passant par un objet :Â»)
 un@mapa()
 un@propa=Un%mapa
-GOTOPRINTDUTEXTE(«Méthode virtuelle :»)
+GOTOPRINTDUTEXTE(Â«MÃ©thode virtuelle :Â»)
 GOTO &un@propa()
-#!GOTOPRINTDUTEXTE(«Méthode virtuelle par indice :»)
+#!GOTOPRINTDUTEXTE(Â«MÃ©thode virtuelle par indice :Â»)
 un<*(0)>()
 GOTOPRINTDUTEXTE(;)!#
 
-Un%propb=«prop givrée»
-GOTOPRINTDUTEXTE(«Par classe :»)
-Un%mapb(« par 1» « par 2»)
-GOTOPRINTDUTEXTE(«Par objet :»)
-un@mapb(« par 1» « par 2»)
+Un%propb=Â«prop givrÃ©eÂ»
+GOTOPRINTDUTEXTE(Â«Par classe :Â»)
+Un%mapb(Â« par 1Â» Â« par 2Â»)
+GOTOPRINTDUTEXTE(Â«Par objet :Â»)
+un@mapb(Â« par 1Â» Â« par 2Â»)
 GOTOPRINTDUTEXTE(;)
 
-GOTOPRINTDUTEXTE(«Passant par un objet :»)
-un@propc=« propc»
-un@mapc(« par»)
+GOTOPRINTDUTEXTE(Â«Passant par un objet :Â»)
+un@propc=Â« propcÂ»
+un@mapc(Â« parÂ»)
 Un unautre
-unautre@propc=« propc2»
-GOTOPRINTDUTEXTE(«Passant par un autre objet :»)
-unautre@mapc(« par»)
-GOTOPRINTDUTEXTE(«Virtuel :»)
+unautre@propc=Â« propc2Â»
+GOTOPRINTDUTEXTE(Â«Passant par un autre objet :Â»)
+unautre@mapc(Â« parÂ»)
+GOTOPRINTDUTEXTE(Â«Virtuel :Â»)
 un@propd=Un%mapc
-GOTO &un@propd(« par»)
-#!GOTOPRINTDUTEXTE(«Virtuel par indice:»)
-un<*(3)>(« par»)
+GOTO &un@propd(Â« parÂ»)
+#!GOTOPRINTDUTEXTE(Â«Virtuel par indice:Â»)
+un<*(3)>(Â« parÂ»)
 GOTOPRINTDUTEXTE(;)!#
 
-GOTOPRINTDUTEXTE(«Appel d'une méthode appelant une autre :»)
-un@mapd(« par»)
+GOTOPRINTDUTEXTE(Â«Appel d'une mÃ©thode appelant une autre :Â»)
+un@mapd(Â« parÂ»)
 GOTOPRINTDUTEXTE(;)
 
-un@taba<*(10)>=«Ecriture dans un élément du tableau»
-GOTOPRINTDUTEXTE(«Lecture du tableau :»)
+un@taba<*(10)>=Â«Ecriture dans un Ã©lÃ©ment du tableauÂ»
+GOTOPRINTDUTEXTE(Â«Lecture du tableau :Â»)
 GOTOPRINTDUTEXTE(;&un@taba<*(10)>)
 GOTOPRINTDUTEXTE(;)
 
-un@prope@propa=«Ecriture dans Deux»
-GOTOPRINTDUTEXTE(«Lecture de Deux :»)
+un@prope@propa=Â«Ecriture dans DeuxÂ»
+GOTOPRINTDUTEXTE(Â«Lecture de Deux :Â»)
 GOTOPRINTDUTEXTE(;&un@prope@propa)
-#!GOTOPRINTDUTEXTE(«Par indice :»)
+#!GOTOPRINTDUTEXTE(Â«Par indice :Â»)
 GOTOPRINTDUTEXTE(;&un@prope<*(0)>)
-GOTOPRINTDUTEXTE(«Par indice et indice :»)
+GOTOPRINTDUTEXTE(Â«Par indice et indice :Â»)
 GOTOPRINTDUTEXTE(;&un<*(4)><*(0)>)!#
 GOTOPRINTDUTEXTE(;)
 
-un@prope@propa=«propa »
-un@prope@mapa(«par »)
+un@prope@propa=Â«propa Â»
+un@prope@mapa(Â«par Â»)
 GOTOPRINTDUTEXTE(;)
 
-un@tabb<*(1)>@propa=«proPa »
-un@tabb<*(1)>@mapa(«paR »)
-un@tabb<*(2)>@propa=«proPa2 »
-un@tabb<*(2)>@mapa(«paR2 »)
+un@tabb<*(1)>@propa=Â«proPa Â»
+un@tabb<*(1)>@mapa(Â«paR Â»)
+un@tabb<*(2)>@propa=Â«proPa2 Â»
+un@tabb<*(2)>@mapa(Â«paR2 Â»)
 GOTOPRINTDUTEXTE(;)
 
 *(2) *(3) + *(5) *(8)

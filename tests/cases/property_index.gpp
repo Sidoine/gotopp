@@ -1,0 +1,10 @@
+troupeau Test
+pingouin a
+pingouin b
+fintroupeau
+Test t
+t@a=*(4)
+t@b=*(8)
+t<Test^^b>=*(9)
+GOTOPRINTDUTEXTE(&t<Test^^a>)
+GOTOPRINTDUTEXTE(&t<Test^^b>)

@@ -1,0 +1,5 @@
+i=*(3)
+§loop
+GOTOPRINTDUTEXTE(&i)
+i=-*(1)
+GOTONONNULPOURLESNULS %loop &i

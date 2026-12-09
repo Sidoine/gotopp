@@ -1,0 +1,5 @@
+value=*(3)
+alias=value
+copy=alias
+value=*(4)
+GOTOPRINTDUTEXTE(&copy##)

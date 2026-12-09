@@ -1,23 +1,23 @@
 GOTO Premier jeu en Goto++
 nombre = &nombre enentier
 score = *(0)
-§1
+Â§1
 score = &score + *(1)
-GOTOPRINTDUTEXTE() ; «Entre un nombre:»
+GOTOPRINTDUTEXTE() ; Â«Entre un nombre:Â»
 essai = ENTREUNNOMBRE()
 dif = &essai - &nombre
 dif = tOUTeNpLUS(&dif)
 GOTOGOTO() *(2) &dif nimportequoitochances
 test = &dif MULTIPLICATION *(100)
 GOTOGOTO() *(100) ?100 *(3) &test nimportequoitochances
-§3
-GOTOPRINTDUTEXTE() ; «Tu te rapproches.»
+Â§3
+GOTOPRINTDUTEXTE() ; Â«Tu te rapproches.Â»
 GOTOGOTO() *(1) ?100
-§2
-GOTOPRINTDUTEXTE() ; «Tu t'eloignes.»
+Â§2
+GOTOPRINTDUTEXTE() ; Â«Tu t'eloignes.Â»
 GOTOGOTO() *(1) ?100
-§100
-GOTOPRINTDUTEXTE() ; «Tu as gagne.»
-GOTOPRINTDUTEXTE() ; &score «Ton score: »
+Â§100
+GOTOPRINTDUTEXTE() ; Â«Tu as gagne.Â»
+GOTOPRINTDUTEXTE() ; &score Â«Ton score: Â»
 GOTOFIN
 

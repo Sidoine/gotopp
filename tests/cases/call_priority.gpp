@@ -1,0 +1,4 @@
+GOTOPRINTDUTEXTE() + *(2) *(3) *(5)
+GOTOPRINTDUTEXTE() *(2) + *(3) *(5)
+GOTOPRINTDUTEXTE() *(2) *(3) + *(5)
+GOTOPRINTDUTEXTE() *(2) *(3) *(5) +

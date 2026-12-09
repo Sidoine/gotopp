@@ -1,0 +1,11 @@
+troupeau Pomme
+entier x
+entier y
+fintroupeau
+Pomme Pommes<>
+Pommes=*(0)
+Pousse(Pommes $ tab(*(2) $ *(3)))
+GOTOPRINTDUTEXTE(&Pommes<*(0)>@x &Pommes<*(0)>@y)
+Pomme Serpent<>
+Serpent=tab(tab(*(4) $ *(5)))
+GOTOPRINTDUTEXTE(&Serpent<*(0)>@x &Serpent<*(0)>@y)

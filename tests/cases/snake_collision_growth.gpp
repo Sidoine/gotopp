@@ -1,0 +1,43 @@
+niveaugourou 0
+troupeau Pomme
+entier x
+entier y
+fintroupeau
+Pomme Pommes<>
+Pommes=*(0)
+Pousse(Pommes $ tab(*(16) $ *(10)))
+Pomme Serpent<>
+Serpent=tab(tab(*(14) $ *(10)) $ tab(*(15) $ *(10)) $ tab(*(16) $ *(10)))
+entier x
+entier y
+x=*(16)
+y=*(10)
+entier coll
+coll=%Collision(&x &y)
+Pousse(Serpent $ tab(&x $ &y))
+GOTOMULTIPLE &coll
+?*(0)?
+EnleveDessous(Serpent)
+arret
+?*(-1)?
+GOTOFIN
+?défaut?
+EnleveMilieu(Pommes $ &coll-*(1))
+FINGOTOMULTIPLE
+GOTOPRINTDUTEXTE(&coll)
+GOTOPRINTDUTEXTE(tailleenlongueur Serpent)
+GOTOPRINTDUTEXTE(tailleenlongueur Pommes)
+GOTOFIN
+§Collision:ASV(x y)
+entier zap x
+entier zap y
+entier i
+i=*(0)
+TantQue } &i inf } Pommes tailleenlongueur {{
+AUTOGOTOZ } &Pommes<&i>@x eg &x et &Pommes<&i>@y eg &y {
+REGOTO &i+*(1)
+AC
+i=+*(1)
+FinTantQue
+REGOTO *(0)
+APLUS

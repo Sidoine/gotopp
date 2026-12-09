@@ -1,0 +1,223 @@
+@page "/playground"
+@using System.Globalization
+@using GotoPP
+@using Microsoft.AspNetCore.Components.Web
+@using Microsoft.JSInterop
+@inject IJSRuntime JS
+
+<PageTitle>Playground — GOTO++</PageTitle>
+
+<main class="playground-shell">
+    <SiteHeader />
+
+    <section class="intro-row">
+        <div>
+            <p class="eyebrow">COMPILATEUR DANS LE NAVIGATEUR</p>
+            <h1>Essayez le GOTO++.</h1>
+            <p class="intro-copy">Écrivez un programme, lancez-le et observez le résultat. La compilation et l’exécution se font localement dans votre navigateur.</p>
+        </div>
+        <label class="level-control">
+            <span>Niveau gourou</span>
+            <select @bind="GuruLevel" aria-label="Niveau gourou">
+                <option value="0">0 · sans limite</option>
+                <option value="1">1 · débutant</option>
+                <option value="2">2 · intermédiaire</option>
+                <option value="3">3 · gourou</option>
+            </select>
+        </label>
+    </section>
+
+    <section class="toolbar" aria-label="Commandes du playground">
+        <label class="example-picker">
+            <span class="picker-icon">⌘</span>
+            <select value="@selectedExample" @onchange="LoadExample" aria-label="Charger un exemple">
+                <option value="">Exemples GOTO++</option>
+                @foreach (var example in Examples)
+                {
+                    <option value="@example.Name">@example.Name</option>
+                }
+            </select>
+            <span class="chevron">⌄</span>
+        </label>
+        <div class="toolbar-spacer"></div>
+        <button class="button-secondary" @onclick="ResetEditor" title="Réinitialiser l’éditeur">Réinitialiser</button>
+        <button class="run-button" @onclick="RunProgram" disabled="@isRunning">
+            @if (isRunning)
+            {
+                <span class="spinner"></span><span>Exécution…</span>
+            }
+            else
+            {
+                <span class="play-icon">▶</span><span>Exécuter</span><kbd>Ctrl ↵</kbd>
+            }
+        </button>
+    </section>
+
+    <section class="workbench">
+        <div class="editor-panel panel">
+            <div class="panel-heading">
+                <div class="panel-title"><span class="file-icon">G</span><span>programme.gpp</span><span class="unsaved-dot" title="Modifications locales"></span></div>
+                <span class="panel-meta">GOTO++ <span>·</span> UTF-8</span>
+            </div>
+            <div class="editor-wrap">
+                <div class="line-numbers" aria-hidden="true">@((MarkupString)LineNumbers)</div>
+                <div class="editor-stack">
+                    <pre class="editor-highlight" aria-hidden="true">@((MarkupString)HighlightedSource)</pre>
+                    <textarea @ref="editor" class="code-editor" @bind="Source" @bind:event="oninput" @onkeydown="EditorKeyDown" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Code source GOTO++"></textarea>
+                    @if (Completions.Count > 0)
+                    {
+                        <div class="completion-popup" aria-label="Suggestions GOTO++">
+                            @foreach (var completion in Completions.Take(7))
+                            {
+                                <button type="button" @onclick="() => InsertCompletion(completion.Label)"><code>@completion.Label</code><span>@completion.Detail</span></button>
+                            }
+                        </div>
+                    }
+                </div>
+            </div>
+            <div class="editor-footer"><span>@if (Diagnostic is null) { <span class="tiny-green-dot"></span><span>Syntaxe correcte</span> } else { <span class="diagnostic-dot"></span><span title="@Diagnostic.Message">Ligne @Diagnostic.Line : @Diagnostic.Message</span> }</span><span>@LineCount ligne@(LineCount == 1 ? "" : "s") <span>·</span> @Source.Length caractères</span></div>
+        </div>
+
+        <div class="output-panel panel">
+            <div class="panel-heading output-heading">
+                <div class="output-tabs"><span class="output-tab active">Sortie</span><span class="output-tab-muted">Erreurs</span></div>
+                <button class="icon-button" @onclick="ClearOutput" title="Effacer la sortie" aria-label="Effacer la sortie">⌫</button>
+            </div>
+            <div class="output-body" aria-live="polite">
+                @if (hasRun && Output.Length == 0 && Error.Length == 0)
+                {
+                    <div class="empty-output"><span class="success-icon">✓</span><span>Programme terminé sans sortie.</span></div>
+                }
+                else if (Output.Length == 0 && Error.Length == 0)
+                {
+                    <div class="empty-output initial-output"><span class="terminal-icon">›_</span><span>La sortie de votre programme apparaîtra ici.</span><small>Cliquez sur Exécuter pour commencer.</small></div>
+                }
+                @if (Output.Length > 0)
+                {
+                    <pre class="program-output">@Output</pre>
+                }
+                @if (Error.Length > 0)
+                {
+                    <div class="error-card"><div class="error-title"><span>!</span> @(Error.StartsWith("GOTO++:", StringComparison.Ordinal) ? "Erreur GOTO++" : "Erreur d’exécution")</div><pre>@Error</pre></div>
+                }
+            </div>
+            <div class="output-footer"><span>@(hasRun ? (Error.Length == 0 ? "Terminé" : "Arrêt sur erreur") : "En attente")</span><span>@(hasRun ? elapsedText : "—")</span></div>
+        </div>
+    </section>
+
+    <section class="input-row">
+        <label for="program-input"><span class="input-label-icon">↳</span> Entrée du programme <span class="optional">(facultatif)</span></label>
+        <input id="program-input" @bind="ProgramInput" placeholder="Une ligne par lecture d’entrée" />
+        <span class="input-hint">Utilisée par ENTRETONTEXTE et ENTREUNNOMBRE</span>
+    </section>
+
+    <footer class="page-footer">
+        <span>GOTO++ est un langage de programmation à sauts, troupeaux et pingouins.</span>
+        <span>Exécution locale <span class="footer-lock">◆</span></span>
+    </footer>
+</main>
+
+@code {
+    private const string Version = "π";
+    private const string DefaultSource = "GOTOPRINTDUTEXTE(«Bonjour depuis GOTO++ !» )";
+    private string source = DefaultSource;
+    private string Source { get => source; set { source = value; analysis = null; completions = null; } }
+    private string ProgramInput { get; set; } = string.Empty;
+    private string Output { get; set; } = string.Empty;
+    private string Error { get; set; } = string.Empty;
+    private int guruLevel = 3;
+    private int GuruLevel { get => guruLevel; set { guruLevel = value; analysis = null; } }
+    private string selectedExample = string.Empty;
+    private bool isRunning;
+    private bool hasRun;
+    private string elapsedText = "—";
+    private ElementReference editor;
+    private GotoLanguageAnalysis? analysis;
+    private IReadOnlyList<GotoCompletion>? completions;
+    private int LineCount => Math.Max(1, Source.Count(character => character == '\n') + 1);
+    private string LineNumbers => string.Join("<br>", Enumerable.Range(1, LineCount));
+    private string HighlightedSource => GotoLanguageService.RenderHtml(Source) + "\n";
+    private GotoDiagnostic? Diagnostic => (analysis ??= GotoLanguageService.Analyze(Source, GuruLevel)).Diagnostics.FirstOrDefault();
+    private IReadOnlyList<GotoCompletion> Completions => completions ??= Source.Length > 0 && (char.IsLetterOrDigit(Source[^1]) || Source[^1] == '_')
+        ? GotoLanguageService.Complete(Source, Source.Length)
+        : [];
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender) await JS.InvokeVoidAsync("gotoSharpEditor.attach", editor);
+    }
+
+    private async Task InsertCompletion(string value) => await JS.InvokeVoidAsync("gotoSharpEditor.insertAtCaret", editor, value);
+
+    private static readonly (string Name, string Source)[] Examples =
+    [
+        ("Bonjour", "GOTOPRINTDUTEXTE(«Bonjour, gourou !» )"),
+        ("Boucle TantQue", "i=*(1)\nTantQue &i inf *(4)\n    GOTOPRINTDUTEXTE(&i)\n    i=+*(1)\nFinTantQue"),
+        ("Tableau", "noms=tab(«Ada» «Alan» «Grace»)\ni=*(0)\nTantQue &i inf tailleenlongueur noms\n    GOTOPRINTDUTEXTE(noms<&i>)\n    i=+*(1)\nFinTantQue"),
+        ("Troupeau", "troupeau Pingouin\n    pingouin nom\n    pingouin age\nfintroupeau\n\nPingouin p\np@nom=«Gaston»\np@age=*(7)\nGOTOPRINTDUTEXTE() ; &p@nom « a » &p@age « ans»"),
+        ("Fonction", "GOTOPRINTDUTEXTE(%bonjour(«GOTO++»))\nGOTOFIN\n\n§bonjour:ASV(nom)\n    REGOTO «Bonjour » &nom « !»\nAPLUS")
+    ];
+
+    private async Task RunProgram()
+    {
+        if (isRunning) return;
+        isRunning = true;
+        hasRun = false;
+        Output = string.Empty;
+        Error = string.Empty;
+        StateHasChanged();
+        await Task.Yield();
+        var timer = System.Diagnostics.Stopwatch.StartNew();
+        using var output = new StringWriter(CultureInfo.InvariantCulture);
+        using var error = new StringWriter(CultureInfo.InvariantCulture);
+        using var input = new StringReader(ProgramInput.Replace("\r\n", "\n"));
+        try
+        {
+            var modules = new GotoModuleRegistry();
+            var program = Compiler.Compile($"niveaugourou {GuruLevel}\n{Source}", modules);
+            new VirtualMachine(program, output: output, input: input, error: error, modules: modules).Run();
+        }
+        catch (Exception exception)
+        {
+            Error = exception.Message.StartsWith("line ", StringComparison.Ordinal) || exception.Message.StartsWith("GOTO++:", StringComparison.Ordinal)
+                ? exception.Message
+                : $"GOTO++: {exception.Message}";
+        }
+        Output = output.ToString();
+        if (error.GetStringBuilder().Length > 0) Error = string.Join(Environment.NewLine, new[] { Error, error.ToString() }.Where(value => value.Length > 0));
+        timer.Stop();
+        elapsedText = $"{timer.Elapsed.TotalMilliseconds:0.0} ms";
+        hasRun = true;
+        isRunning = false;
+    }
+
+    private void LoadExample(ChangeEventArgs args)
+    {
+        selectedExample = args.Value?.ToString() ?? string.Empty;
+        var example = Examples.FirstOrDefault(candidate => candidate.Name == selectedExample);
+        if (example.Name is null) return;
+        Source = example.Source;
+        ClearOutput();
+    }
+
+    private void ResetEditor()
+    {
+        Source = DefaultSource;
+        ProgramInput = string.Empty;
+        selectedExample = string.Empty;
+        ClearOutput();
+    }
+
+    private void ClearOutput()
+    {
+        Output = string.Empty;
+        Error = string.Empty;
+        hasRun = false;
+        elapsedText = "—";
+    }
+
+    private async Task EditorKeyDown(KeyboardEventArgs args)
+    {
+        if ((args.CtrlKey || args.MetaKey) && args.Key == "Enter") await RunProgram();
+    }
+}

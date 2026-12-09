@@ -1,0 +1,14 @@
+troupeau Glop
+pingouin GIVRE Albert
+machineapingouins Multiplicatrice GIVRE
+fintroupeau
+Glop Blub
+Glop Blob
+Blub@Albert=*(4)
+Blob@Multiplicatrice()
+GOTOPRINTDUTEXTE(&Blub@Albert)
+GOTOFIN
+§Multiplicatrice:ASV:Glop
+GOTOPRINTDUTEXTE(&Albert)
+Albert=+*(3)
+APLUS

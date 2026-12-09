@@ -1,0 +1,3 @@
+value=*(7)
+GOTOPRINT(*(99))
+GOTOPRINTDUTEXTE(«end»)

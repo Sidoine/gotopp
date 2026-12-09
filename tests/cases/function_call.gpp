@@ -1,0 +1,11 @@
+result=%twice(*(4))
+GOTOPRINTDUTEXTE(&result)
+result=%add(*(2) *(7))
+GOTOPRINTDUTEXTE(&result)
+GOTOFIN
+§twice:ASV(x)
+REGOTO &x + &x
+APLUS
+§add:ASV(left right)
+REGOTO &left + &right
+APLUS

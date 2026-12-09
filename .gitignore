@@ -28,6 +28,7 @@
 *.app
 Thumbs.db
 bin
+build-legacy*/
 *.suo
 Debug
 *.vcxproj.user
@@ -36,3 +37,4 @@ Debug
 *.ncrunchsolution.user
 *.crunchsolution.cache
 *.ipch
+obj/

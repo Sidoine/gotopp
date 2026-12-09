@@ -14,20 +14,20 @@ GOTOUNIVERSPARALLELEouizzz %Dessin
 GererFenetres()
 GOTOFIN
 
-§Dessin
+Â§Dessin
 DODO(*(10))
 GOTOGOTO(%Effacer ?0,1 %Tourner ?50 %Avancer ?49,9)
 
-§Effacer
+Â§Effacer
 GOTO t@Nettoyer()
 GOTOPASMALIN %Dessin
 
-§Tourner
+Â§Tourner
 INITIALISATION(J)
 t@Tourner(}&J-*(30){:?5)
 GOTOPASMALIN %Dessin
 
-§Avancer
+Â§Avancer
 INITIALISATION(J)
 t@Avancer(&J:?30)
 GOTOPASMALIN %Dessin

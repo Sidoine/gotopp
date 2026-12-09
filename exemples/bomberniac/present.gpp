@@ -1,15 +1,15 @@
 niveaugourou 0
 
 entier Clignote
-§Presentation:ASV
+Â§Presentation:ASV
 	Clignote=*(1)
 	fichier F()
-	F@OUVRIR(«intro.baf»)
+	F@OUVRIR(Â«intro.bafÂ»)
 	AUTOGOTOZ }F@Fin(){
-		GOTOPRINTDUTEXTE(; «Le fichier de présentation n'existe pas !»)
+		GOTOPRINTDUTEXTE(; Â«Le fichier de prÃ©sentation n'existe pas !Â»)
 		GOTOFIN
 	AC
-	chaine img=«»
+	chaine img=Â«Â»
 	entier tailleligne=F@LIREDUTEXTE() enentier
 	TantQue }F@Fin() eg *(0){
 		chaine ligne=F@LIREDUTEXTE()
@@ -19,13 +19,13 @@ GOTO		AUTOGOTOZ }F@Fin() eg *(1){ / GOTOPASMALIN %%SuiteAnim
 			ligne=}BEGUEBEGUE(*` ' $ &tailleligne-}NombreDeLettres(&ligne){){_&ligne
 		AC
 		AUTOGOTOZ }}NombreDeLettres(&img){ diff *(0){
-			img = &ligne_«;n»_&img
+			img = &ligne_Â«;nÂ»_&img
 		AC
 		ACAC
 			img = &ligne
 		AC
 	FinTantQue
-	§SuiteAnim
+	Â§SuiteAnim
 	tailleligne =+ *(1)
 
 	NettoyerEcran()
@@ -35,7 +35,7 @@ GOTO		AUTOGOTOZ }F@Fin() eg *(1){ / GOTOPASMALIN %%SuiteAnim
 
 	entier tache=GOTOUNIVERSPARALLELEouizzz %%Anim
 
-	§ClavierAnim
+	Â§ClavierAnim
 		entier c=TapeUneTouche()
 		GOTOMULTIPLE &c
 		?*(13)?
@@ -43,7 +43,7 @@ GOTO		AUTOGOTOZ }F@Fin() eg *(1){ / GOTOPASMALIN %%SuiteAnim
 		FINGOTOMULTIPLE
 	GOTOPASMALIN %%ClavierAnim
 
-	§Anim
+	Â§Anim
 	BLOC
 		entier i = *(0)
 		TantQue } &i inf *(1000) et &Clignote{
@@ -63,18 +63,18 @@ GOTO		AUTOGOTOZ }F@Fin() eg *(1){ / GOTOPASMALIN %%SuiteAnim
 		GOTOPRINTDUTEXTE(&img)
 		TantQue } &Clignote {
 			gotoXY(*(17) *(13))
-			GOTOPRINTDUTEXTE(«PRESS ENTER»)
+			GOTOPRINTDUTEXTE(Â«PRESS ENTERÂ»)
 			DODO(*(600))
 			gotoXY(*(17) *(13))
-			GOTOPRINTDUTEXTE(«           »)
+			GOTOPRINTDUTEXTE(Â«           Â»)
 			DODO(*(600))
 		FinTantQue
-		GOTO GOTOPRINTDUTEXTE(«On a terminé !»)
+		GOTO GOTOPRINTDUTEXTE(Â«On a terminÃ© !Â»)
 		GOTOFINTACHE
 	FINBLOC
 
-	§FinAnim
+	Â§FinAnim
 	Clignote=*(0)
 	BigCrunch(&tache)
-	GOTOPRINTDUTEXTE(«Tâche terminée !»)
+	GOTOPRINTDUTEXTE(Â«TÃ¢che terminÃ©e !Â»)
 APLUS
