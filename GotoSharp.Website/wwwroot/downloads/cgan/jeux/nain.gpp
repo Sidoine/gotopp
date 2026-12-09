@@ -1,0 +1,113 @@
+GOTO 		*** Le Fain Farceur
+GOTO  		*** Derunes Quentin 2005
+
+niveaugourou 0
+NettoyerEcran()
+
+stop=*(0)
+GOTOPRINTDUTEXTE() «BIENVENUE DANS CE SUPERBE JEU QU'EST ...;n»
+GOTOPRINTDUTEXTE() «     _____________;n»
+GOTOPRINTDUTEXTE() «     |             |;n»
+GOTOPRINTDUTEXTE() «     |_____________|;n»
+GOTOPRINTDUTEXTE() «     |             |;n»
+GOTOPRINTDUTEXTE() « _______________________;n»
+GOTOPRINTDUTEXTE() « \\                   //           ~ ~;n»
+GOTOPRINTDUTEXTE() «  \\__~~~_______~~~__//         (   ~) ~;n»
+GOTOPRINTDUTEXTE() «|\   |(0)       (0)|   /|      (  );n»
+GOTOPRINTDUTEXTE() «|\ \|     ({ })     |/ /|     (___) ~;n»
+GOTOPRINTDUTEXTE() « \ |||             ||| /      |   |;n»
+GOTOPRINTDUTEXTE() «  |||| {\_______/=============|   |;n»
+GOTOPRINTDUTEXTE() « |||||     ---     |||||       \_/;n»
+GOTOPRINTDUTEXTE() «  |||||   |||||   |||||;n»
+GOTOPRINTDUTEXTE() «    |||||||||||||||||;n»
+GOTOPRINTDUTEXTE() «      |||||||||||||;n»
+GOTOPRINTDUTEXTE() «        |||||||||;n»
+GOTOPRINTDUTEXTE() «          |||||;n»
+
+
+
+
+
+GOTOPRINTDUTEXTE() «************************************;n»
+GOTOPRINTDUTEXTE() «****       LE NAIN FARCEUR      ****;n»
+GOTOPRINTDUTEXTE() «************************************;n;n»
+TantQue } *(1) diff &stop {
+	GOTOPRINTDUTEXTE() «Choisis ton niveau de difficulté :;n;n»
+	GOTOPRINTDUTEXTE() «1 - Facile;n»
+	GOTOPRINTDUTEXTE() «2 - Moins Facile;n»
+	GOTOPRINTDUTEXTE() «3 - Assez dur;n»
+	GOTOPRINTDUTEXTE() «4 - Pinocchio;n»
+	GOTOPRINTDUTEXTE() «Alors tu choisis quoi ? »
+	c = *(0)
+	c = ENTREUNNOMBRE()
+	GOTOMULTIPLE } &c {
+		?*(1)?
+			mensonge = ?5
+			arret
+		?*(2)?
+			mensonge = ?20
+			arret
+		?*(3)? 
+			mensonge = ?35
+			arret
+		?*(4)?
+			mensonge = ?50
+			arret
+		?défaut?
+			GOTOPRINTDUTEXTE() «;nPuisque t'as pas l'air doué avec les touche, je te mets en mode Méga Facile;n;n»
+			mensonge = ?1
+			arret
+	FINGOTOMULTIPLE
+	
+	GOTO **Création aléatoire du nombre**
+	INITIALISATION() nombre
+	nombre=&nombre enentier
+	proposition=*(-1)
+	relation=*(1)
+	
+	GOTOPRINTDUTEXTE() «**************************************************************;n»
+	GOTOPRINTDUTEXTE() «Bon le Nain farceur a choisi un nombre, mais il te le dira pas,;nalors essaie de le trouver...;n»
+	GOTOPRINTDUTEXTE() «**************************************************************;n;n»
+	
+	TantQue } &relation diff *(0) {
+	GOTOPRINTDUTEXTE() «Vas-y, fais une proposition : »
+		proposition=ENTREUNNOMBRE()
+		AUTOGOTOZ } &proposition inf &nombre {
+			relation=*(1)
+		AC
+		AUTOGOTOZ } &proposition sup &nombre {
+			relation=*(-1)
+		AC
+		AUTOGOTOZ } &proposition eg &nombre {
+			relation=*(0) 
+		AC
+	GOTOGOTO() %%2 %%1 &mensonge 
+	§1 relation=~&relation enentier
+	GOTOPASMALIN %%2
+	§2
+	
+	AUTOGOTOZ } &relation eg *(-1) {
+		GOTOPRINTDUTEXTE() «Plus petit ...;n»
+	AC	
+	AUTOGOTOZ } &relation eg *(1) {
+		GOTOPRINTDUTEXTE() «Plus grand ... ;n»
+	AC	
+	AUTOGOTOZ } &relation eg *(0) {
+		GOTOPRINTDUTEXTE() «;n;n» &nombre «;nBravo, tu as trouvé le nombre : »
+	AC	
+	FinTantQue
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	GOTOPRINTDUTEXTE() «Tu veux rejouer ? oui/non : »
+	s=ENTRETONTEXTE()
+	AUTOGOTOZ } }ORDRALPHABETIX() &s «non»{ eg *(0) {
+		stop=*(1)
+	AC	
+FinTantQue

@@ -1,0 +1,72 @@
+@page "/cgan"
+
+<PageTitle>Applications du CGAN — GOTO++</PageTitle>
+
+<main class="cgan-site">
+    <SiteHeader />
+    <section class="cgan-hero">
+        <div>
+            <p class="eyebrow"><span class="tiny-green-dot"></span> ARCHIVES DU LANGAGE</p>
+            <h1>Le CGAN.<br /><em>La grande collection GOTO++.</em></h1>
+            <p>Le Comprehensive Goto++ Archive Network rassemble les jeux, outils et algorithmes écrits par la communauté. Voici les programmes de l’ancien site, à télécharger et à explorer.</p>
+        </div>
+        <div class="cgan-seal" aria-hidden="true"><span>C</span><i>G</i><b>A</b><strong>N</strong><small>GOTO++ ARCHIVE</small></div>
+    </section>
+
+    <div class="cgan-callout"><span class="cgan-callout-mark" aria-hidden="true">!</span><p>Ce sont principalement des fichiers source GOTO++. Les programmes les plus anciens peuvent dépendre de modules natifs ou de fonctions qui ne sont plus disponibles dans l’interpréteur actuel.</p></div>
+
+    @foreach (var group in Groups)
+    {
+        <section class="cgan-group" aria-labelledby="@group.Id">
+            <header class="cgan-group-heading"><div><p>@group.Kicker</p><h2 id="@group.Id">@group.Title</h2></div><span>@group.Items.Length fichiers</span></header>
+            <div class="cgan-app-grid">
+                @foreach (var item in group.Items)
+                {
+                    <article class="cgan-app-card">
+                        <div class="cgan-file-icon" aria-hidden="true">@item.Extension</div>
+                        <div class="cgan-app-copy"><h3>@item.Name</h3><p>@item.Description</p><span class="cgan-file-type">@item.Kind</span></div>
+                        <a class="cgan-download" href="@item.Path" download aria-label="Télécharger @item.Name">↓</a>
+                    </article>
+                }
+            </div>
+        </section>
+    }
+
+    <div class="cgan-bottom-links"><a href="/telechargements">Télécharger l’interpréteur GOTO++ →</a><a href="/playground">Essayer dans le navigateur →</a></div>
+    <footer class="site-footer"><a href="/" class="footer-brand">GOTO++ <span>·</span> CGAN</a><a href="/telechargements">Tous les téléchargements →</a></footer>
+</main>
+
+@code {
+    private sealed record ArchiveItem(string Name, string Description, string Path, string Extension, string Kind);
+    private sealed record ArchiveGroup(string Id, string Kicker, string Title, ArchiveItem[] Items);
+
+    private static readonly ArchiveGroup[] Groups =
+    [
+        new("cgan-jeux", "01 / APPLICATIONS", "Jeux et programmes complets", [
+            new("BomberNIAC", "Archive du jeu en réseau avec le client, le serveur et les ressources graphiques.", "/downloads/cgan/jeux/bomberniac.zip", "ZIP", "Archive · sources et ressources"),
+            new("Aventure", "Jeu d’aventure interactif en GOTO++.", "/downloads/cgan/jeux/aventure.gpp", ".GPP", "Source GOTO++"),
+            new("Snake", "Le classique du serpent, version GOTO++.", "/downloads/cgan/jeux/snake.gpp", ".GPP", "Source GOTO++"),
+            new("Devine un nombre", "Un jeu pour retrouver le nombre choisi par l’ordinateur.", "/downloads/cgan/jeux/devineunnombre.gpp", ".GPP", "Source GOTO++"),
+            new("Le nain farceur", "Une variation subtile du jeu du nombre mystère.", "/downloads/cgan/jeux/nain.gpp", ".GPP", "Source GOTO++ · archive historique"),
+            new("Nombre", "Un autre jeu de devinette, directement depuis les archives.", "/downloads/cgan/jeux/nombre.gpp", ".GPP", "Source GOTO++"),
+            new("Loutre ou castor", "Le jeu fabuleux de Quentin, conservé dans les archives.", "/downloads/cgan/jeux/loutre.gpp", ".GPP", "Source GOTO++ · archive historique"),
+            new("Carnet d’adresses", "Un carnet d’adresses en ASCII avec entrées et sorties.", "/downloads/cgan/outils/adresse.gpp", ".GPP", "Source GOTO++")
+        ]),
+        new("cgan-programmes", "02 / PETITS PROGRAMMES", "Petits programmes, grandes ambitions", [
+            new("Hello world", "Le premier programme incontournable.", "/downloads/cgan/programmes/hello.gpp", ".GPP", "Source GOTO++"),
+            new("Marche au hasard", "Une promenade aléatoire à une dimension.", "/downloads/cgan/programmes/marche.gpp", ".GPP", "Source GOTO++"),
+            new("Calendrier NIAC", "Un calendrier perpétuel. Ça doit servir, parfois.", "/downloads/cgan/programmes/cal.gpp", ".GPP", "Source GOTO++"),
+            new("Calcul de π · premier", "Un algorithme de calcul de π avec plein de décimales.", "/downloads/cgan/programmes/pi.gpp", ".GPP", "Source GOTO++"),
+            new("Calcul de π · deuxième", "Une seconde méthode, réputée efficace pour obtenir… une décimale.", "/downloads/cgan/programmes/pi2.gpp", ".GPP", "Source GOTO++ · archive historique"),
+            new("Calcul de π · troisième", "La version qui promet d’être plus efficace.", "/downloads/cgan/programmes/pi3.gpp", ".GPP", "Source GOTO++"),
+            new("Calcul de π · quatrième", "Un algorithme dont l’efficacité est trop grande pour être honnête.", "/downloads/cgan/programmes/pi4.gpp", ".GPP", "Source GOTO++ · archive historique"),
+            new("Calcul de π · cinquième", "Encore un algorithme de π. Non, vous ne radotez pas.", "/downloads/cgan/programmes/pi5.gpp", ".GPP", "Source GOTO++ · archive historique")
+        ]),
+        new("cgan-bibliotheques", "03 / BIBLIOTHÈQUES", "À réutiliser dans vos programmes", [
+            new("Mathlib++", "La bibliothèque mathématique de très haut niveau.", "/downloads/cgan/bibliotheques/mathlib++.gpp", ".GPP", "Bibliothèque · archive historique"),
+            new("Envoyer un courrier", "Exemple d’utilisation du module historique chaussettes.", "/downloads/cgan/bibliotheques/envcour.gpt", ".GPT", "Bibliothèque · module natif historique"),
+            new("Traitement de chaînes", "Fonctions utilitaires pour manipuler du texte.", "/downloads/cgan/bibliotheques/chainelib.gpp", ".GPP", "Bibliothèque GOTO++"),
+            new("Tri rapide", "Un algorithme de tri de tableau.", "/downloads/cgan/bibliotheques/tresrapide.gpp", ".GPP", "Bibliothèque GOTO++")
+        ])
+    ];
+}
