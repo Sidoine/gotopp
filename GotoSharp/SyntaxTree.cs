@@ -19,6 +19,7 @@ internal sealed record RandomJumpTarget(string? Label,Expression? DynamicTarget,
 internal sealed record RandomJumpExpression(IReadOnlyList<RandomJumpTarget> Targets,bool Returnable,int SourceLine) : Expression(SourceLine);
 internal sealed record FinishTaskStatement(int SourceLine) : Statement(SourceLine);
 internal sealed record VariableDeclarationStatement(string Name,string Type,Expression? Initializer,int SourceLine,bool IsZap=false,int ArrayDepth=0) : Statement(SourceLine);
+internal sealed record AnonymousTroupeauStatement(string Name,IReadOnlyList<string> Properties,int SourceLine) : Statement(SourceLine);
 internal sealed record WhileStatement(Expression Condition, IReadOnlyList<Statement> Body, int SourceLine) : Statement(SourceLine);
 internal sealed record ForEachStatement(string Variable,Expression Collection,IReadOnlyList<Statement> Body,int SourceLine) : Statement(SourceLine);
 internal sealed record ForStatement(Statement Initializer,Expression Condition,Statement Step,IReadOnlyList<Statement> Body,int SourceLine) : Statement(SourceLine);
@@ -33,7 +34,7 @@ internal sealed record BlockStatement(IReadOnlyList<Statement> Body,int SourceLi
 internal sealed record EmptyStatement(int SourceLine) : Statement(SourceLine);
 
 internal abstract record Expression(int Line);
-internal sealed record LiteralExpression(object Value, int SourceLine) : Expression(SourceLine);
+internal sealed record LiteralExpression(object Value, int SourceLine,bool IsIntegerLiteral=false) : Expression(SourceLine);
 internal sealed record LabelValueExpression(string Name,int SourceLine) : Expression(SourceLine);
 internal sealed class RegexValue(string pattern,bool global=false)
 {
@@ -57,13 +58,23 @@ internal sealed record ThisExpression(int SourceLine) : Expression(SourceLine);
 internal sealed record DuplicateExpression(int SourceLine) : Expression(SourceLine);
 internal sealed record BabyExpression(int SourceLine) : Expression(SourceLine);
 internal sealed record StackProgramExpression(IReadOnlyList<Expression?> Operations,int SourceLine) : Expression(SourceLine);
+internal sealed record StackOperatorExpression(string Operator,int SourceLine) : Expression(SourceLine);
 internal sealed record SecondaryStackTransferExpression(string Operation,Expression Value,int SourceLine) : Expression(SourceLine);
 internal sealed record SecondaryStackReadExpression(string Operation,int SourceLine) : Expression(SourceLine);
 internal sealed record SpawnTaskExpression(string Label,int SourceLine) : Expression(SourceLine);
 internal sealed record TypeExpression(string Name,int SourceLine) : Expression(SourceLine);
-internal sealed record TypeDeclarationStatement(string Name,IReadOnlyList<RecordFieldInfo> Fields,IReadOnlyList<RecordMethodInfo> Methods,bool IsGivre,bool HasBerger,int SourceLine) : Statement(SourceLine);
+internal sealed record TypeDeclarationStatement(string Name,IReadOnlyList<RecordFieldInfo> Fields,IReadOnlyList<RecordMethodInfo> Methods,bool IsGivre,bool HasBerger,int SourceLine,string? BaseTypeName=null,string? NamespaceName=null) : Statement(SourceLine)
+{
+    public string QualifiedName=>string.IsNullOrEmpty(NamespaceName)?Name:$"{NamespaceName}.{Name}";
+}
+internal sealed record TypeUnionDeclarationStatement(string Name,string LeftType,string RightType,int SourceLine,string? NamespaceName=null) : Statement(SourceLine)
+{
+    public string QualifiedName=>string.IsNullOrEmpty(NamespaceName)?Name:$"{NamespaceName}.{Name}";
+}
 internal sealed record NewInstanceStatement(string TypeName,string VariableName,int ArrayDepth,int SourceLine,bool IsZap=false,IReadOnlyList<Expression>? ConstructorArguments=null) : Statement(SourceLine);
-internal sealed record RecordFieldInfo(string Name,string? TypeName,int ArrayDepth=0,bool IsGivre=false);
+internal sealed record ClrObjectDeclarationStatement(string TypeName,string VariableName,IReadOnlyList<Expression> ConstructorArguments,int SourceLine) : Statement(SourceLine);
+internal enum PropertyVisibility { Public, Private, Protected }
+internal sealed record RecordFieldInfo(string Name,string? TypeName,int ArrayDepth=0,bool IsGivre=false,bool IsClrType=false,PropertyVisibility Visibility=PropertyVisibility.Public,string? DeclaringTypeName=null);
 internal sealed record RecordMethodInfo(string Name,bool IsGivre=false,string? LabelName=null);
 internal sealed record TypedArrayInfo(string TypeName,int ArrayDepth);
 internal sealed record RecordTypeInfo(string Name,IReadOnlyList<RecordFieldInfo> Fields,IReadOnlyList<RecordMethodInfo> Methods,bool IsGivre,string? ConstructorName);
@@ -73,6 +84,7 @@ internal sealed class RecordValue(string typeName,bool isTypeProxy=false)
     public bool IsTypeProxy { get; }=isTypeProxy;
     public System.Collections.Concurrent.ConcurrentDictionary<string,object?> Fields { get; }=new(StringComparer.Ordinal);
     public Dictionary<string,int> Methods { get; }=new(StringComparer.Ordinal);
+    public IReadOnlyList<string> AnonymousFieldNames { get; init; }=[];
 }
 internal sealed class TypedArrayValue(string? typeName,int arrayDepth) : List<object?>
 {

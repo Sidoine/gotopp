@@ -6,17 +6,21 @@ namespace GotoPP;
 internal sealed class Parser
 {
     private readonly IReadOnlyList<Token> tokens;
-    private readonly HashSet<string> recordTypes;
-    public Parser(IReadOnlyList<Token> tokens,IEnumerable<string>? moduleTypes=null)
+    private readonly HashSet<string> externalTypeNames;
+    private readonly Func<int,string> namespaceForLine;
+    private readonly Dictionary<string,List<string>> recordTypesByShortName=new(StringComparer.Ordinal);
+    public Parser(IReadOnlyList<Token> tokens,IEnumerable<string>? moduleTypes=null,Func<int,string>? namespaceForLine=null,int initialGuruLevel=1)
     {
-        this.tokens=tokens;recordTypes=new(moduleTypes??[],StringComparer.Ordinal);
-        recordTypes.Add("TuerOgre");
+        this.tokens=tokens;externalTypeNames=new(moduleTypes??[],StringComparer.Ordinal);this.namespaceForLine=namespaceForLine??(_=>"");guruLevel=initialGuruLevel;
+        externalTypeNames.Add("TuerOgre");
         declaredVariables.UnionWith(["TexteErreur","parametre","entreestd","sortiestd","erreurstd","TOUCHEBAS","TOUCHEHAUT","TOUCHEGAUCHE","TOUCHEDROITE","TOUCHEECHAP"]);
     }
     private int position;
     private readonly Dictionary<string,TypeDeclarationStatement> recordDefinitions=new(StringComparer.Ordinal);
+    private readonly Dictionary<string,TypeUnionDeclarationStatement> interfaceDefinitions=new(StringComparer.Ordinal);
     private readonly HashSet<string> declaredVariables=new(StringComparer.Ordinal);
     private readonly Dictionary<string,string> numericConstants=new(StringComparer.Ordinal);
+    private readonly Dictionary<string,double> constants=new(StringComparer.Ordinal);
     private bool strictVariables;
     private string? currentFunctionName;
     private string? currentFunctionThisType;
@@ -75,6 +79,18 @@ internal sealed class Parser
             return new ErrorHandlerStatement(local?LocalLabel(currentFunctionName!,label.Text):label.Text,token.Line);
         }
         if (IsName("niveaugourou")) { var keyword=Next();RequireGuru(3,keyword);var level=Need(TokenKind.GuruLevel,"compiler level 0 through 3");if(!int.TryParse(level.Text,out int value)||value>3)throw Error("compiler level must be between 0 and 3",level);guruLevel=value;return new CompilerLevelStatement(value,keyword.Line); }
+        if(IsName("bush")||IsName("deubeulyou"))return ParseConstantDeclaration();
+        if(Current.Kind==TokenKind.Name&&Peek(1).Text=="="&&Peek(2).Kind==TokenKind.Name&&Peek(3).Text=="ou"&&Peek(4).Kind==TokenKind.Name)
+            return ParseTypeUnionDeclaration();
+        if(Current.Kind==TokenKind.Name&&TryReadClrTypeDeclaration(out int clrTypeTokenCount))
+        {
+            var type=Next();var typeName=type.Text;
+            for(int i=1;i<clrTypeTokenCount;i+=2){Next();typeName+="."+Next().Text;}
+            typeName=ResolveTypeName(typeName,type.Line)??typeName;
+            Next();var variable=Next();declaredVariables.Add(variable.Text);
+            IReadOnlyList<Expression> arguments=Take("(")?ParseCallArgumentsAfterOpen():[];
+            return new ClrObjectDeclarationStatement(typeName,variable.Text,arguments,type.Line);
+        }
         if(Current.Kind==TokenKind.Name&&IsScalarType(Current.Text)&&Peek(1).Kind==TokenKind.Name)
         {
             var type=Next();bool zap=IsName("zap");if(zap)Next();var variable=Need(TokenKind.Name,"variable name after scalar type");declaredVariables.Add(variable.Text);Expression? initializer=null;int arrayDepth=0;
@@ -114,21 +130,28 @@ internal sealed class Parser
         if (IsName("REGOTO")) { var t=Next();RequireGuru(2,t);return new ReturnStatement(Current.Kind is TokenKind.NewLine or TokenKind.End?null:ParseExpression(),t.Line); }
         if(Current.Text=="&"&&Peek(1).Kind==TokenKind.Name&&!(Peek(2).Text=="@"&&IsSecondaryStackOperator(Peek(3).Text)))
         {
-            int line=Current.Line;CheckVariable(Peek(1));var target=ParseExpression();
+            int line=Current.Line;if(constants.ContainsKey(Peek(1).Text))throw Error($"cannot assign to constant {Peek(1).Text}",Peek(1));CheckVariable(Peek(1));var target=ParseExpression();
             if(Current.Kind is TokenKind.NewLine or TokenKind.End)return new ExpressionStatement(target,line);
-            if(Current.Text!="=")throw Error("a reference assignment requires =",Current);
-            Next();return new AssignmentStatement(target,"=",ParseExpression(),line);
+            if(Current.Text=="="){Next();return new AssignmentStatement(target,"=",ParseExpression(),line);}
+            if(Current.Kind==TokenKind.Name&&Peek(1).Text=="(")
+            {
+                var function=Next();var arguments=ParseCallArguments().ToList();
+                arguments.Insert(0,target);
+                arguments.AddRange(ParseImplicitCallArguments());
+                return new CallStatement(function.Text,arguments,function.Line);
+            }
+            throw Error("a reference assignment requires =",Current);
         }
-        if(Current.Kind==TokenKind.Name&&recordTypes.Contains(Current.Text)&&Peek(1).Kind==TokenKind.Name)
+        if(Current.Kind==TokenKind.Name&&ResolveTypeName(Current.Text,Current.Line) is string declaredType&&Peek(1).Kind==TokenKind.Name)
         {
             var type=Next();bool isZap=IsName("zap")||IsName("sauvage");if(isZap)Next();var variable=Need(TokenKind.Name,"variable name after troupeau type");int arrayDepth=0;
             declaredVariables.Add(variable.Text);
             while(Take("<")){Need(">");arrayDepth++;}while(Take("[")){Need("]");arrayDepth++;}
             IReadOnlyList<Expression> constructorArguments=[];
             if(Take("("))constructorArguments=ParseCallArgumentsAfterOpen();
-            return new NewInstanceStatement(type.Text,variable.Text,arrayDepth,type.Line,isZap,constructorArguments);
+            return new NewInstanceStatement(declaredType,variable.Text,arrayDepth,type.Line,isZap,constructorArguments);
         }
-        if(Current.Kind==TokenKind.Name&&Peek(1).Kind==TokenKind.Name&&Peek(2).Text=="("&&!recordTypes.Contains(Current.Text))
+        if(Current.Kind==TokenKind.Name&&Peek(1).Kind==TokenKind.Name&&Peek(2).Text=="("&&ResolveTypeName(Current.Text,Current.Line) is null)
         {
             // Legacy inferred object/array declarations have the shape
             // `Mois BOITEAPINGOUINS(...)`.
@@ -139,13 +162,13 @@ internal sealed class Parser
         if(IsName("GOTOMODULE"))
         {
             var keyword=Next();RequireGuru(2,keyword);var module=Need(TokenKind.Name,"module name");
-            if(module.Text=="tortue")recordTypes.UnionWith(["Fenetre","Tortue"]);
+            if(module.Text=="tortue")externalTypeNames.UnionWith(["Fenetre","Tortue"]);
             if(Current.Kind is not (TokenKind.NewLine or TokenKind.End))throw Error("unexpected tokens after GOTOMODULE",Current);
             return new LoadModuleStatement(module.Text,keyword.Line);
         }
         if (Current.Kind == TokenKind.Name && !(Peek(1).Text=="@"&&IsSecondaryStackOperator(Peek(2).Text)) && (Peek(1).Kind == TokenKind.Operator && Peek(1).Text is "=" or "==" or "=+" or "=-" or "*=" or ":=" or "<" or "@" or "%" or "["))
         {
-            var start=Next();if(!recordTypes.Contains(start.Text))CheckVariable(start);Expression target=recordTypes.Contains(start.Text)?new TypeExpression(start.Text,start.Line):new VariableExpression(start.Text,start.Line);
+            var start=Next();var knownType=ResolveTypeName(start.Text,start.Line);bool declaresAnonymous=Current.Text=="="&&(Peek(1).Text=="troupeau"||Peek(1).Text=="pingouin");if(constants.ContainsKey(start.Text)&&Current.Text is "=" or "=+" or "=-" or "*=" or ":=")throw Error($"cannot assign to constant {start.Text}",start);if(knownType is null&&!declaresAnonymous)CheckVariable(start);Expression target=knownType is not null?new TypeExpression(knownType,start.Line):new VariableExpression(start.Text,start.Line);
             while(true)
             {
                 if(Take("<")){var index=ParseExpression();Need(">");target=new ArrayIndexExpression(target,index,start.Line);}
@@ -160,9 +183,23 @@ internal sealed class Parser
                 return new ExpressionStatement(call,start.Line);
             }
             if(Current.Kind!=TokenKind.Operator||Current.Text is not ("=" or "==" or "=+" or "=-" or "*=" or ":=")) throw Error("expected assignment operator");
-            string op=Next().Text;Expression value=ParseExpression();
+            string op=Next().Text;
+            if(op=="="&&target is VariableExpression anonymousTarget&&(IsName("troupeau")||IsName("pingouin")))
+            { declaredVariables.Add(anonymousTarget.Name);return ParseAnonymousTroupeau(anonymousTarget); }
+            Expression value=ParseExpression();
             if(value is CallExpression valueCall&&CanStartExpression(Current))value=valueCall with{Arguments=valueCall.Arguments.Concat(ParseImplicitCallArguments()).ToArray()};
             else if(value is UserCallExpression userCall&&CanStartExpression(Current))value=userCall with{Arguments=userCall.Arguments.Concat(ParseImplicitCallArguments()).ToArray()};
+            else if(CanStartExpression(Current)||IsBinaryOperator(Current))
+            {
+                var operations=new List<Expression?>{value};
+                while(Current.Kind is not (TokenKind.NewLine or TokenKind.End)&&Current.Text!="/")
+                {
+                    if(IsBinaryOperator(Current)){var postfix=Next();operations.Add(new StackOperatorExpression(postfix.Text,postfix.Line));}
+                    else if(CanStartExpression(Current))operations.Add(ParseExpression(100));
+                    else throw Error($"unexpected token {Current.Text}");
+                }
+                value=new StackProgramExpression(operations,start.Line);
+            }
             return new AssignmentStatement(target,op,value,start.Line);
         }
         if (Current.Kind == TokenKind.Name && Peek(1).Text=="("&&Current.Text is not ("GOTOGOTO" or "GOTOCHEPA"))
@@ -200,16 +237,100 @@ internal sealed class Parser
         throw Error("expected assignment, function call, label or control instruction");
     }
 
+    private Statement ParseAnonymousTroupeau(VariableExpression target)
+    {
+        var properties=new List<string>();
+        if(IsName("troupeau"))
+        {
+            Next();
+            if(!Take(TokenKind.NewLine)&&Current.Kind!=TokenKind.End)throw Error("expected end of line after troupeau");
+            while(Current.Kind!=TokenKind.End&&!IsName("fintroupeau"))
+            {
+                if(Take(TokenKind.NewLine))continue;
+                if(IsName("fintroupeau"))break;
+                if(!IsName("pingouin"))throw Error("expected pingouin property or fintroupeau");
+                Next();var property=Need(TokenKind.Name,"property name after pingouin");properties.Add(property.Text);
+                if(!Take(TokenKind.NewLine)&&Current.Kind!=TokenKind.End&&!IsName("fintroupeau"))throw Error("expected end of line after property declaration");
+            }
+            if(!IsName("fintroupeau"))throw Error("troupeau has no matching fintroupeau");
+            Next();
+        }
+        else
+        {
+            while(true)
+            {
+                if(!IsName("pingouin"))throw Error("expected pingouin property");Next();properties.Add(Need(TokenKind.Name,"property name after pingouin").Text);
+                if(!IsName("avec"))break;
+                Next();
+            }
+        }
+        if(properties.Count==0)throw Error("anonymous troupeau must declare at least one pingouin");
+        if(properties.Distinct(StringComparer.Ordinal).Count()!=properties.Count)throw Error("duplicate pingouin name in anonymous troupeau");
+        return new AnonymousTroupeauStatement(target.Name,properties,target.Line);
+    }
+
+    private Statement ParseConstantDeclaration()
+    {
+        var keyword=Next();var name=Need(TokenKind.Name,$"constant name after {keyword.Text}");
+        if(constants.ContainsKey(name.Text)||declaredVariables.Contains(name.Text))throw Error($"constant {name.Text} is already declared",name);
+        Need("=");var expression=ParseExpression();
+        if(Current.Kind is not (TokenKind.NewLine or TokenKind.End))throw Error("unexpected tokens after bush constant expression",Current);
+        if(!TryEvaluateIntegerConstant(expression,out int integerValue))throw Error("bush constants require a compile-time integer expression",name);
+        double numericValue=integerValue;
+        constants.Add(name.Text,numericValue);numericConstants[name.Text]=integerValue.ToString(CultureInfo.InvariantCulture);declaredVariables.Add(name.Text);
+        return new EmptyStatement(keyword.Line);
+    }
+
+    private Statement ParseTypeUnionDeclaration()
+    {
+        var name=Next();Need("=");var leftToken=Need(TokenKind.Name,"first type in interface union");
+        if(!IsName("ou"))throw Error("expected `ou` between interface types");Next();var rightToken=Need(TokenKind.Name,"second type in interface union");
+        string? leftType=ResolveTypeName(leftToken.Text,leftToken.Line),rightType=ResolveTypeName(rightToken.Text,rightToken.Line);
+        if(leftType is null)throw Error($"unknown type {leftToken.Text} in interface union",leftToken);
+        if(rightType is null)throw Error($"unknown type {rightToken.Text} in interface union",rightToken);
+        string namespaceName=namespaceForLine(name.Line);string qualifiedName=string.IsNullOrEmpty(namespaceName)?name.Text:$"{namespaceName}.{name.Text}";
+        if(interfaceDefinitions.ContainsKey(qualifiedName)||recordDefinitions.ContainsKey(qualifiedName)||externalTypeNames.Contains(qualifiedName))throw Error($"duplicate type {qualifiedName}",name);
+        if(Current.Kind is not (TokenKind.NewLine or TokenKind.End))throw Error("unexpected tokens after interface union",Current);
+        var declaration=new TypeUnionDeclarationStatement(name.Text,leftType,rightType,name.Line,namespaceName);interfaceDefinitions.Add(qualifiedName,declaration);
+        if(!recordTypesByShortName.TryGetValue(name.Text,out var matches))recordTypesByShortName.Add(name.Text,matches=[]);matches.Add(qualifiedName);
+        return declaration;
+    }
+
+    private static bool TryEvaluateIntegerConstant(Expression expression,out int value)
+    {
+        if(expression is LiteralExpression{Value:double literal,IsIntegerLiteral:true}&&literal>=int.MinValue&&literal<=int.MaxValue)
+        { value=(int)literal;return true; }
+        if(expression is BinaryExpression binary&&TryEvaluateIntegerConstant(binary.Left,out int left)&&TryEvaluateIntegerConstant(binary.Right,out int right))
+        {
+            if(binary.Operator is not ("+" or "-" or "*" or "MULTIPLICATION" or ":")||binary.Operator==":"&&right==0)
+            { value=0;return false; }
+            try
+            {
+                value=binary.Operator switch
+                {
+                    "+"=>checked(left+right),
+                    "-"=>checked(left-right),
+                    "*" or "MULTIPLICATION"=>checked(left*right),
+                    ":"=>left/right,
+                    _=>0
+                };
+                return true;
+            }
+            catch(OverflowException){ }
+        }
+        value=0;return false;
+    }
+
     private Statement ParseRecordType()
     {
-        var start=Next();bool typeIsGivre=IsName("GIVRE");if(typeIsGivre){RequireGuru(1,Current);Next();}var name=Need(TokenKind.Name,"troupeau name");
-        var fields=new List<RecordFieldInfo>();var methods=new List<RecordMethodInfo>();bool hasBerger=false;
+        var start=Next();bool typeIsGivre=IsName("GIVRE");if(typeIsGivre){RequireGuru(1,Current);Next();}var name=Need(TokenKind.Name,"troupeau name");string namespaceName=namespaceForLine(start.Line);string qualifiedName=string.IsNullOrEmpty(namespaceName)?name.Text:$"{namespaceName}.{name.Text}";
+        var fields=new List<RecordFieldInfo>();var methods=new List<RecordMethodInfo>();bool hasBerger=false;string? baseTypeName=null;
         if(Take(":"))
         {
-            var parent=Need(TokenKind.Name,"base troupeau name");
-            if(!recordTypes.Contains(parent.Text))throw Error($"base troupeau {parent.Text} must be declared first",parent);
+            var parent=Need(TokenKind.Name,"base troupeau name");baseTypeName=ResolveTypeName(parent.Text,parent.Line);
+            if(baseTypeName is null)throw Error($"base troupeau {parent.Text} must be declared first",parent);
             // Copy inherited fields into the flattened runtime layout.
-            var parentStatement=recordDefinitions[parent.Text];fields.AddRange(parentStatement.Fields);methods.AddRange(parentStatement.Methods);
+            var parentStatement=recordDefinitions[baseTypeName];fields.AddRange(parentStatement.Fields);methods.AddRange(parentStatement.Methods);
         }
         if(!Take(TokenKind.NewLine)&&Current.Kind!=TokenKind.End)throw Error("expected end of line after troupeau declaration");
         while(Current.Kind!=TokenKind.End&&!IsName("fintroupeau"))
@@ -217,20 +338,34 @@ internal sealed class Parser
             if(Take(TokenKind.NewLine))continue;
             if(IsName("berger")){Next();hasBerger=true;Take(TokenKind.NewLine);continue;}
             if(IsName("machineapingouins")){RequireGuru(2,Current);Next();bool isGivre=IsName("GIVRE");if(isGivre){RequireGuru(1,Current);Next();}var method=Need(TokenKind.Name,"machine method name");if(IsName("GIVRE")){RequireGuru(1,Current);Next();isGivre=true;}methods.Add(new RecordMethodInfo(method.Text,isGivre));if(!Take(TokenKind.NewLine)&&Current.Kind!=TokenKind.End)throw Error("unexpected tokens after machineapingouins");continue;}
-            string? typeName=null;
-            if(IsName("pingouin")||(Current.Kind==TokenKind.Name&&IsScalarType(Current.Text)&&Peek(1).Kind==TokenKind.Name))Next();
-            else if(Current.Kind==TokenKind.Name&&recordTypes.Contains(Current.Text))typeName=Next().Text;
+            var visibility=PropertyVisibility.Public;
+            if(Take(":"))
+            {
+                if(Take("#"))visibility=PropertyVisibility.Private;
+                else if(Take("|"))visibility=PropertyVisibility.Protected;
+                else throw Error("expected # for private or | for protected property");
+            }
+            string? typeName=null;bool isClrType=false;
+            if(Current.Kind==TokenKind.Name&&TryReadClrTypeDeclaration(out int clrTypeTokenCount))
+            {
+                var type=Next();typeName=type.Text;
+                for(int i=1;i<clrTypeTokenCount;i+=2){Next();typeName+="."+Next().Text;}
+                typeName=ResolveTypeName(typeName,type.Line)??typeName;Need("!");isClrType=true;
+            }
+            else if(IsName("pingouin")||(Current.Kind==TokenKind.Name&&IsScalarType(Current.Text)&&Peek(1).Kind==TokenKind.Name))Next();
+            else if(Current.Kind==TokenKind.Name&&(typeName=ResolveTypeName(Current.Text,Current.Line)) is not null)Next();
             else throw Error("expected pingouin field or previously declared troupeau field");
             bool fieldIsGivre=IsName("GIVRE");if(fieldIsGivre){RequireGuru(1,Current);Next();}
             var field=Need(TokenKind.Name,"pingouin name");if(IsName("GIVRE")){RequireGuru(1,Current);Next();fieldIsGivre=true;}int arrayDepth=0;
             while(Take("<")){Need(">");arrayDepth++;}while(Take("[")){Need("]");arrayDepth++;}
-            fields.Add(new RecordFieldInfo(field.Text,typeName,arrayDepth,fieldIsGivre));
+            fields.Add(new RecordFieldInfo(field.Text,typeName,arrayDepth,fieldIsGivre,isClrType,visibility,qualifiedName));
             if(!Take(TokenKind.NewLine)&&Current.Kind!=TokenKind.End)throw Error("unexpected tokens after field declaration");
         }
         if(!IsName("fintroupeau"))throw Error("troupeau has no matching fintroupeau",start);Next();
-        if(recordTypes.Contains(name.Text))throw Error($"duplicate troupeau type {name.Text}",name);
+        if(recordDefinitions.ContainsKey(qualifiedName)||interfaceDefinitions.ContainsKey(qualifiedName)||externalTypeNames.Contains(qualifiedName))throw Error($"duplicate troupeau type {qualifiedName}",name);
         if(fields.Select(f=>f.Name).Distinct(StringComparer.Ordinal).Count()!=fields.Count)throw Error("duplicate pingouin name in troupeau",name);
-        recordTypes.Add(name.Text);var declaration=new TypeDeclarationStatement(name.Text,fields,methods,typeIsGivre,hasBerger,start.Line);recordDefinitions.Add(name.Text,declaration);return declaration;
+        var declaration=new TypeDeclarationStatement(name.Text,fields,methods,typeIsGivre,hasBerger,start.Line,baseTypeName,namespaceName);recordDefinitions.Add(qualifiedName,declaration);
+        if(!recordTypesByShortName.TryGetValue(name.Text,out var matches))recordTypesByShortName.Add(name.Text,matches=[]);matches.Add(qualifiedName);return declaration;
     }
 
     private Statement ParseConditionalJump(bool whenZero)
@@ -264,7 +399,7 @@ internal sealed class Parser
         if(hasParameterList)Need(")");
         foreach(var parameter in parameters)declaredVariables.Add(parameter);
         string? thisType=null;
-        if(Take(":")){var type=Need(TokenKind.Name,"troupeau type after ASV parameter list");if(!recordTypes.Contains(type.Text))throw Error($"unknown this troupeau type {type.Text}",type);thisType=type.Text;}
+        if(Take(":")){var type=Need(TokenKind.Name,"troupeau type after ASV parameter list");thisType=ResolveTypeName(type.Text,type.Line);if(thisType is null)throw Error($"unknown this troupeau type {type.Text}",type);}
         while(Current.Kind is not (TokenKind.NewLine or TokenKind.End))Next();Take(TokenKind.NewLine);
         string? enclosingFunction=currentFunctionName;string? enclosingThisType=currentFunctionThisType;
         string methodName=thisType is not null&&label.Text=="0"?"0"+thisType:label.Text;
@@ -519,7 +654,7 @@ internal sealed class Parser
     {
         var token=Next(); Expression left=token.Kind switch
         {
-            TokenKind.Integer => new LiteralExpression(double.Parse(token.Text[2..^1],CultureInfo.InvariantCulture),token.Line),
+            TokenKind.Integer => new LiteralExpression(double.Parse(token.Text[2..^1],CultureInfo.InvariantCulture),token.Line,true),
             TokenKind.Decimal => new LiteralExpression(ParseDecimal(token.Text),token.Line),
             TokenKind.Character => new LiteralExpression(new CharacterValue(token.Text[0]),token.Line),
             TokenKind.String => new LiteralExpression(token.Text,token.Line),
@@ -537,7 +672,7 @@ internal sealed class Parser
             TokenKind.Name when token.Text=="tailleenlongueur" => GuruExpression(new LengthExpression(ParseExpression(90),token.Line),token,2),
             TokenKind.Name when token.Text=="enentier" => GuruUnary("enentier",ParseExpression(90),token,3),
             TokenKind.Name when token.Text=="nimportequoitochances" => GuruUnary("nimportequoitochances",ParseExpression(90),token,3),
-            TokenKind.Name when recordTypes.Contains(token.Text) => new TypeExpression(token.Text,token.Line),
+            TokenKind.Name when ResolveTypeName(token.Text,token.Line) is string typeName => new TypeExpression(typeName,token.Line),
             TokenKind.Name => Variable(token),
             TokenKind.Operator when token.Text=="&" => ParseReferenceExpression(token),
             TokenKind.Operator when token.Text=="@"&&Peek(0).Text is "-" or ":" => ParseSecondaryStackRead(token),
@@ -592,7 +727,7 @@ internal sealed class Parser
         RequireGuru(2,marker);
         bool local=Take("%");var target=Need(TokenKind.Name,"function label after %");
         if(local&&currentFunctionName is null)throw Error("local label reference is only valid inside an ASV function",target);
-        string resolvedName=local?LocalLabel(currentFunctionName!,target.Text):ResolveLabelReference(target.Text);
+        string resolvedName=local?LocalLabel(currentFunctionName!,target.Text):ResolveLabelReference(target.Text,marker.Line);
         if(Current.Text=="(")return new UserCallExpression(resolvedName,ParseCallArguments(),marker.Line);
         if(local&&currentFunctionName is null)throw Error("local label reference is only valid inside an ASV function",target);
         return new LabelValueExpression(resolvedName,marker.Line);
@@ -645,21 +780,30 @@ internal sealed class Parser
     private Expression ParseReferenceExpression(Token marker)
     {
         var name=Need(TokenKind.Name,"variable after &");Expression target;
-        if(recordTypes.Contains(name.Text))target=new TypeExpression(name.Text,marker.Line);
+        if(ResolveTypeName(name.Text,marker.Line) is string typeName)target=new TypeExpression(typeName,marker.Line);
         else {CheckVariable(name);target=new VariableExpression(name.Text,marker.Line);}
         return new ReferenceExpression(ParsePostfix(target,false),marker.Line);
     }
     private static Expression RegexLiteral(Token token){int separator=token.Text.IndexOf('\0');return new LiteralExpression(new RegexValue(separator<0?token.Text:token.Text[..separator],separator>=0&&token.Text[(separator+1)..].Contains('g')),token.Line);}
     private static double ParseDecimal(string text)=>double.Parse(text[1..].Replace(',','.').Replace('ê','e').Replace('Ê','E'),NumberStyles.Float,CultureInfo.InvariantCulture);
-    private string ResolveLabelReference(string name)
+    private string ResolveLabelReference(string name,int line)
     {
-        foreach(string type in recordDefinitions.Keys.OrderByDescending(type=>type.Length))
+        foreach(var declaration in recordDefinitions.Values.Where(type=>type.NamespaceName==namespaceForLine(line)).OrderByDescending(type=>type.Name.Length))
         {
-            if(!name.EndsWith(type,StringComparison.Ordinal))continue;
-            string method=name[..^type.Length];
-            if(method.Length>0&&method.All(char.IsDigit))return MethodLabel(type,method=="0"?"0"+type:method);
+            if(!name.EndsWith(declaration.Name,StringComparison.Ordinal))continue;
+            string method=name[..^declaration.Name.Length];
+            if(method.Length>0&&method.All(char.IsDigit)){string type=declaration.QualifiedName;return MethodLabel(type,method=="0"?"0"+type:method);}
         }
         return name;
+    }
+    private string? ResolveTypeName(string name,int line)
+    {
+        if(externalTypeNames.Contains(name)||recordDefinitions.ContainsKey(name)||interfaceDefinitions.ContainsKey(name))return name;
+        string ns=namespaceForLine(line);
+        if(!string.IsNullOrEmpty(ns)&&(recordDefinitions.ContainsKey($"{ns}.{name}")||interfaceDefinitions.ContainsKey($"{ns}.{name}")))return $"{ns}.{name}";
+        if(!recordTypesByShortName.TryGetValue(name,out var matches)||matches.Count==0)return null;
+        if(matches.Count==1)return matches[0];
+        throw new Exception($"line {line}: ambiguous troupeau type {name}; use its namespace");
     }
     private Expression ParsePostfix(Expression expression,bool allowDereference=true)
     {
@@ -692,14 +836,14 @@ internal sealed class Parser
         return expression;
     }
     private Expression ParseParenthesized(string closing) { var expression=ParseExpression(); Need(closing); return expression; }
-    private Expression Variable(Token token){CheckVariable(token);return new VariableExpression(token.Text,token.Line);}
+    private Expression Variable(Token token){if(constants.TryGetValue(token.Text,out double value))return new LiteralExpression(value,token.Line);CheckVariable(token);return new VariableExpression(token.Text,token.Line);}
     private void CheckVariable(Token token)
     {
         if(currentFunctionThisType is not null&&recordDefinitions.TryGetValue(currentFunctionThisType,out var type)&&type.Fields.Any(field=>field.Name==token.Text))return;
         if(strictVariables&&!declaredVariables.Contains(token.Text))throw Error($"variable {token.Text} must be declared before use",token);
         if(!strictVariables)declaredVariables.Add(token.Text);
     }
-    private static bool IsScalarType(string name)=>name is "entier" or "chaine" or "chances" or "caractere" or "pingouin" or "bush";
+    private static bool IsScalarType(string name)=>name is "entier" or "chaine" or "chances" or "caractere" or "pingouin";
     private static string MethodLabel(string type,string method)=>$"__method_{type}_{method}";
     private void RegisterNumericConstant(string name,Expression? expression)
     {
@@ -713,6 +857,12 @@ internal sealed class Parser
     private static bool IsBinaryOperator(Token token)=>(token.Kind==TokenKind.Operator&&token.Text is "+" or "-" or "++" or "MULTIPLICATION" or "*" or ":" or "RESTEDELADIVISIONPAR" or "|*" or "|+" or "|<" or "|>" or "_") || (token.Kind==TokenKind.Name&&token.Text is "inf" or "sup" or "diff" or "eg" or "infeg" or "supeg" or "et" or "ou");
     private static int BindingPower(string op)=>op is "+" or "-" or "++"?80:op is "|<" or "|>" or "_"?70:op is "MULTIPLICATION" or "*" or ":" or "RESTEDELADIVISIONPAR"?50:op is "|+"?40:op is "|*"?35:op is "inf" or "sup" or "diff" or "eg" or "infeg" or "supeg"?30:op=="ou"?15:op=="et"?10:-1;
     private bool IsName(string name)=>Current.Kind==TokenKind.Name&&Current.Text==name;
+    private bool TryReadClrTypeDeclaration(out int typeTokenCount)
+    {
+        typeTokenCount=1;int offset=1;
+        while(Peek(offset).Text=="."&&Peek(offset+1).Kind==TokenKind.Name){typeTokenCount+=2;offset+=2;}
+        return Peek(offset).Text=="!"&&Peek(offset+1).Kind==TokenKind.Name;
+    }
     private bool Take(TokenKind kind){if(Current.Kind!=kind)return false;position++;return true;}
     private bool Take(string text){if(Current.Kind!=TokenKind.Operator||Current.Text!=text)return false;position++;return true;}
     private Token Need(string text){if(!Take(text))throw Error($"expected {text}, found {Current.Kind} '{Current.Text}'");return tokens[position-1];}

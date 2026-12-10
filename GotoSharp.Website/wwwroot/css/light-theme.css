@@ -1,4 +1,9 @@
 :root{color-scheme:light;--bg:#f4f6ef;--panel:#fff;--border:#dfe3d8;--muted:#61695b;--green:#638b30;background:var(--bg);color:#20251d}
+.loading-progress{position:fixed;z-index:200;top:50%;left:50%;display:block;width:4rem;height:4rem;transform:translate(-50%,-50%) rotate(-90deg)}
+.loading-progress circle{fill:none;stroke:#dfe3d8;stroke-width:8%}
+.loading-progress circle:last-child{stroke:#638b30;stroke-linecap:round;stroke-dasharray:calc(3.1416 * var(--blazor-load-percentage,0%)),500%;transition:stroke-dasharray .08s ease}
+.loading-progress-text{position:fixed;top:calc(50% + 42px);left:0;width:100%;text-align:center;color:#68715f;font:12px system-ui,sans-serif}
+.loading-progress-text:after{content:var(--blazor-load-percentage-text,"Chargement de GOTO++…")}
 body{overflow-x:clip;background:radial-gradient(ellipse at 75% -15%,#e6eedb 0,transparent 42%),#f4f6ef;color:#20251d}
 .site-home,.docs-site,.news-site{color:#20251d}
 .site-header{position:sticky;top:0;left:auto;z-index:100;width:100vw;margin-left:calc(50% - 50vw);height:102px;padding-inline:max(52px,calc((100vw - 1336px)/2));box-sizing:border-box;border-color:#dfe3d8;gap:40px;background:#fff}

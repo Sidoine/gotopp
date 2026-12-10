@@ -26,7 +26,7 @@ internal sealed class Lexer(string source, bool includeComments = false)
             if (Starts("#!")) { BlockComment(); continue; }
             if (Starts("GOTO") && (pos + 4 == source.Length || !char.IsLetter(source[pos + 4]))) { int start=pos,tokenLine=line;while (pos < source.Length && source[pos] is not '\r' and not '\n') pos++;if(includeComments)Add(TokenKind.Comment,source[start..pos],start,pos,tokenLine);continue; }
             if (c is '¤' or '§') { Label(); continue; }
-            if(c=='!'){Probability();continue;}
+            if(c=='!'){if(char.IsDigit(Peek(1)))Probability();else Operator();continue;}
             if (c == '«') { String(); continue; }
             if (c == ';') { ControlCharacter(); continue; }
             if (c == '*' && Peek(1) == '(') { Integer(); continue; }
@@ -35,7 +35,7 @@ internal sealed class Lexer(string source, bool includeComments = false)
             if (char.IsLetter(c)) { Name(tokens.Count>0&&tokens[^1] is {Kind:TokenKind.Operator,Text:"%"}); continue; }
             if(char.IsDigit(c)&&tokens.Count>0&&tokens[^1] is {Kind:TokenKind.Operator,Text:"%"}){int start=pos++;while(char.IsLetterOrDigit(Peek(0)))pos++;Add(TokenKind.Name,source[start..pos],start,pos,line);continue;}
             if (char.IsDigit(c) && tokens.Count>0 && tokens[^1] is {Kind:TokenKind.Name,Text:"niveaugourou"}) { var start=pos++;while(char.IsDigit(Peek(0)))pos++;Add(TokenKind.GuruLevel,source[start..pos],start,pos,line);continue; }
-            if (c is '}' or '{' or '(' or ')' or '<' or '>' or '[' or ']' or '+' or '-' or '~' or ':' or '=' or '*' or '&' or '%' or '|' or '_' or '/' or '@' or '#' or '^' or '"' or '`' or ',' or '$') { Operator(); continue; }
+            if (c is '}' or '{' or '(' or ')' or '<' or '>' or '[' or ']' or '+' or '-' or '~' or ':' or '=' or '*' or '&' or '%' or '|' or '_' or '/' or '@' or '#' or '^' or '"' or '`' or ',' or '$' or '.') { Operator(); continue; }
             throw Error($"unexpected character '{c}'");
         }
         Add(TokenKind.End, "", pos, pos, line);
@@ -46,7 +46,7 @@ internal sealed class Lexer(string source, bool includeComments = false)
     private bool Starts(string s) => source.AsSpan(pos).StartsWith(s, StringComparison.Ordinal);
     private void Newline() { int start=pos,tokenLine=line;if (source[pos] == '\r' && Peek(1) == '\n') pos++; pos++; Add(TokenKind.NewLine, "\n", start,pos,line++); }
     private void BlockComment() { int start=pos,tokenLine=line;pos += 2; while (pos < source.Length && !Starts("!#")) { if (source[pos] == '\n') line++; pos++; } if (pos == source.Length) throw Error("unterminated block comment"); pos += 2;if(includeComments)Add(TokenKind.Comment,source[start..pos],start,pos,tokenLine); }
-    private void Name(bool allowDigits=false) { int start = pos++,tokenLine=line; while (char.IsLetter(Peek(0))||(allowDigits&&char.IsDigit(Peek(0)))) pos++; Add(TokenKind.Name, source[start..pos],start,pos,tokenLine); }
+    private void Name(bool allowDigits=false) { bool qualifiedSegment=tokens.Count>0&&tokens[^1] is {Kind:TokenKind.Operator,Text:"."};int start = pos++,tokenLine=line; while (char.IsLetter(Peek(0))||((allowDigits||qualifiedSegment)&&char.IsDigit(Peek(0)))) pos++; Add(TokenKind.Name, source[start..pos],start,pos,tokenLine); }
     private void Label() { int tokenStart=pos++; int start = pos,tokenLine=line; while (char.IsLetterOrDigit(Peek(0))) pos++; if (start == pos) throw Error("label requires a name"); Add(TokenKind.Label, source[start..pos],tokenStart,pos,tokenLine); }
     private void Integer() { int start = pos,tokenLine=line; pos += 2; if (Peek(0) == '-') pos++; while (char.IsDigit(Peek(0))) pos++; if (Peek(0) != ')') throw Error("integer constant must end with )"); pos++; Add(TokenKind.Integer, source[start..pos],start,pos,tokenLine); }
     private void Decimal()
@@ -82,6 +82,6 @@ internal sealed class Lexer(string source, bool includeComments = false)
         }
         if(!closed)throw Error("unterminated regular expression");int flagsStart=pos;while(char.IsLetter(Peek(0)))pos++;Add(TokenKind.Regex,pattern+"\0"+source[flagsStart..pos],tokenStart,pos,tokenLine);
     }
-    private void Operator() { int start=pos,tokenLine=line;string op = ""; foreach (var candidate in new[] { "|*", "|+", "|<", "|>", "^^", "==", "=+", "=-", "*=", ":=", "++", "+", "-", "~", ":", "*", "=", "&", "%", "$", "_", "/", "@", "#", "{", "}", "(", ")", "<", ">", "[", "]", "^", "\"", "`", "," }) if (Starts(candidate)) { op=candidate; break; } if (op.Length == 0) throw Error("unknown operator"); pos += op.Length; Add(TokenKind.Operator,op,start,pos,tokenLine); }
+    private void Operator() { int start=pos,tokenLine=line;string op = ""; foreach (var candidate in new[] { "|*", "|+", "|<", "|>", "^^", "==", "=+", "=-", "*=", ":=", "++", "+", "-", "~", ":", "*", "=", "&", "%", "$", "_", "/", "@", "#", "|", "{", "}", "(", ")", "<", ">", "[", "]", "^", "\"", "`", ",", "!", "." }) if (Starts(candidate)) { op=candidate; break; } if (op.Length == 0) throw Error("unknown operator"); pos += op.Length; Add(TokenKind.Operator,op,start,pos,tokenLine); }
     private Exception Error(string message) => new($"line {line}: {message}");
 }

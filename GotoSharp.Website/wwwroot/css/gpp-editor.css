@@ -4,6 +4,8 @@
 .editor-highlight{pointer-events:none;color:#283324}
 .editor-stack .code-editor{z-index:1;resize:none;outline:0;background:transparent;color:transparent;-webkit-text-fill-color:transparent;caret-color:#315b19}
 .editor-stack .code-editor::selection{background:#87a96955}
+.gpp-error-token{text-decoration-line:underline;text-decoration-style:wavy;text-decoration-color:#c44737;text-decoration-thickness:1px;text-underline-offset:2px}
+.error-line-number{color:#b43e36;font-weight:700}
 .gpp-keyword{color:#7650a4;font-weight:600}.gpp-builtin{color:#236e9b}.gpp-label{color:#b34f31;font-weight:600}.gpp-string,.gpp-character{color:#538228}.gpp-number{color:#a05d18}.gpp-comment{color:#81877c;font-style:italic}.gpp-regex{color:#a13d6b}.gpp-operator{color:#51594d}.gpp-case{color:#985b19}.gpp-identifier{color:#283324}
 .completion-popup{position:absolute;z-index:3;right:8px;bottom:8px;display:flex;flex-wrap:wrap;gap:4px;max-width:85%;padding:6px;border:1px solid #dfe3d8;border-radius:6px;background:#fff;box-shadow:0 5px 18px #17200f22}
 .completion-popup button{display:flex;gap:6px;align-items:baseline;padding:3px 6px;border:0;border-radius:4px;background:#f4f6ef;color:#20251d;cursor:pointer;font:10px var(--mono)}

@@ -1,4 +1,26 @@
+let pendingSource = null;
+let sourceSaveTimer = null;
+const sourceStorageKey = "gotopp.playground.source.v1";
+
+function flushPendingSource() {
+    if (pendingSource === null) return;
+    try { localStorage.setItem(sourceStorageKey, pendingSource); }
+    catch { /* Storage can be unavailable or full; editing should still work. */ }
+    pendingSource = null;
+}
+
+window.addEventListener("pagehide", flushPendingSource);
+
 window.gotoSharpEditor = {
+    loadSource: function () {
+        try { return localStorage.getItem(sourceStorageKey); }
+        catch { return null; }
+    },
+    saveSource: function (source) {
+        pendingSource = source ?? "";
+        clearTimeout(sourceSaveTimer);
+        sourceSaveTimer = setTimeout(flushPendingSource, 150);
+    },
     attach: function (editor) {
         if (!editor || editor.dataset.gppAttached) return;
         editor.dataset.gppAttached = "true";

@@ -63,7 +63,7 @@
                 <div class="line-numbers" aria-hidden="true">@((MarkupString)LineNumbers)</div>
                 <div class="editor-stack">
                     <pre class="editor-highlight" aria-hidden="true">@((MarkupString)HighlightedSource)</pre>
-                    <textarea @ref="editor" class="code-editor" @bind="Source" @bind:event="oninput" @onkeydown="EditorKeyDown" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Code source GOTO++"></textarea>
+                    <textarea @ref="editor" class="code-editor" value="@Source" @oninput="SourceInput" @onkeydown="EditorKeyDown" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Code source GOTO++"></textarea>
                     @if (Completions.Count > 0)
                     {
                         <div class="completion-popup" aria-label="Suggestions GOTO++">
@@ -135,8 +135,8 @@
     private GotoLanguageAnalysis? analysis;
     private IReadOnlyList<GotoCompletion>? completions;
     private int LineCount => Math.Max(1, Source.Count(character => character == '\n') + 1);
-    private string LineNumbers => string.Join("<br>", Enumerable.Range(1, LineCount));
-    private string HighlightedSource => GotoLanguageService.RenderHtml(Source) + "\n";
+    private string LineNumbers => string.Join("<br>", Enumerable.Range(1, LineCount).Select(line => line == Diagnostic?.Line ? $"<span class=\"error-line-number\">{line}</span>" : line.ToString(CultureInfo.InvariantCulture)));
+    private string HighlightedSource => GotoLanguageService.RenderHtml(Source, Diagnostic?.Start ?? -1, Diagnostic?.Length ?? 0) + "\n";
     private GotoDiagnostic? Diagnostic => (analysis ??= GotoLanguageService.Analyze(Source, GuruLevel)).Diagnostics.FirstOrDefault();
     private IReadOnlyList<GotoCompletion> Completions => completions ??= Source.Length > 0 && (char.IsLetterOrDigit(Source[^1]) || Source[^1] == '_')
         ? GotoLanguageService.Complete(Source, Source.Length)
@@ -144,7 +144,20 @@
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
-        if (firstRender) await JS.InvokeVoidAsync("gotoSharpEditor.attach", editor);
+        if (!firstRender) return;
+        await JS.InvokeVoidAsync("gotoSharpEditor.attach", editor);
+        var savedSource=await JS.InvokeAsync<string?>("gotoSharpEditor.loadSource");
+        if(savedSource is not null)
+        {
+            Source=savedSource;
+            StateHasChanged();
+        }
+    }
+
+    private async Task SourceInput(ChangeEventArgs args)
+    {
+        Source=args.Value?.ToString()??string.Empty;
+        await JS.InvokeVoidAsync("gotoSharpEditor.saveSource",Source);
     }
 
     private async Task InsertCompletion(string value) => await JS.InvokeVoidAsync("gotoSharpEditor.insertAtCaret", editor, value);
@@ -174,13 +187,13 @@
         try
         {
             var modules = new GotoModuleRegistry();
-            var program = Compiler.Compile($"niveaugourou {GuruLevel}\n{Source}", modules);
+            var program = Compiler.Compile(Source, modules, GuruLevel);
             new VirtualMachine(program, output: output, input: input, error: error, modules: modules).Run();
         }
         catch (Exception exception)
         {
             Error = exception.Message.StartsWith("line ", StringComparison.Ordinal) || exception.Message.StartsWith("GOTO++:", StringComparison.Ordinal)
-                ? exception.Message
+                ? System.Text.RegularExpressions.Regex.Replace(exception.Message, @"^(?:GOTO\+\+: )?line \d+:\s*", "")
                 : $"GOTO++: {exception.Message}";
         }
         Output = output.ToString();
@@ -191,18 +204,20 @@
         isRunning = false;
     }
 
-    private void LoadExample(ChangeEventArgs args)
+    private async Task LoadExample(ChangeEventArgs args)
     {
         selectedExample = args.Value?.ToString() ?? string.Empty;
         var example = Examples.FirstOrDefault(candidate => candidate.Name == selectedExample);
         if (example.Name is null) return;
         Source = example.Source;
+        await JS.InvokeVoidAsync("gotoSharpEditor.saveSource",Source);
         ClearOutput();
     }
 
-    private void ResetEditor()
+    private async Task ResetEditor()
     {
         Source = DefaultSource;
+        await JS.InvokeVoidAsync("gotoSharpEditor.saveSource",Source);
         ProgramInput = string.Empty;
         selectedExample = string.Empty;
         ClearOutput();

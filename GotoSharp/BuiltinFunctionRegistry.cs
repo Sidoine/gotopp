@@ -29,6 +29,7 @@ public sealed class BuiltinCallContext
         ChanceValue chance=>chance.Value.ToString("F6",CultureInfo.InvariantCulture),
         ReferenceValue reference=>reference.Description,
         RecordValue record=>record.TypeName,
+        ClrObjectInstance clr=>Convert.ToString(clr.Instance,CultureInfo.InvariantCulture)??"",
         _=>Convert.ToString(value,CultureInfo.InvariantCulture)??""
     };
 }

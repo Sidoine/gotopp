@@ -94,6 +94,15 @@ try
 finally{Directory.Delete(listingDirectory,true);}
 Console.WriteLine("PASS: standard Repertoire module works without GOTOMODULE");
 
+var predefinedSource="colonie! c\nc<«clef»>=*(42)\nGOTOPRINTDUTEXTE(&c<«clef»>)\nGOTOPRINTDUTEXTE(c@Count)\nmachineapingouin! m\nm=%target\nGOTOPRINTDUTEXTE(&m@Name)\nGOTOFIN\n§target GOTOFIN\n";
+using var predefinedOutput=new StringWriter(CultureInfo.InvariantCulture);
+new VirtualMachine(Compiler.Compile(predefinedSource),predefinedOutput).Run();
+if(predefinedOutput.ToString()!="421target")
+{
+    Console.Error.WriteLine($"Predefined colonie/machineapingouin values mismatch: [{predefinedOutput}]");return 1;
+}
+Console.WriteLine("PASS: predefined colonie hash table and machine opcode reference");
+
 var testRoot=Path.GetFullPath(Path.Combine(AppContext.BaseDirectory,"../../../../.."));
 var defaultsProject=GotoProjectFile.Load(Path.Combine(testRoot,"tests/projects/default-discovery/majeur.yml"));
 if(defaultsProject.EntryPoint!=Path.GetFullPath(Path.Combine(testRoot,"tests/projects/default-discovery/majeur.gpp"))||defaultsProject.NiveauGourou!=3||defaultsProject.Version!="pi")
@@ -130,6 +139,250 @@ catch (Exception error) when (error.Message.Contains("must be declared before us
 {
     Console.WriteLine("PASS: pastrespermissif rejects undeclared variables");
 }
+var typedRecordSource = "niveaugourou 2\ntroupeau Compteur\npingouin total\nmachineapingouins Ajouter\nfintroupeau\nCompteur c\nc@Ajouter(*(4))\nGOTOFIN\n§Ajouter:ASV(x):Compteur\ntotal=+&x\nAPLUS\n";
+Compiler.Compile(typedRecordSource);
+Console.WriteLine("PASS: declared troupeau methods and arguments are statically resolved");
+var sourceNamespaceRoot=Path.Combine(Path.GetTempPath(),"gotopp-type-namespace-"+Guid.NewGuid().ToString("N"));
+Directory.CreateDirectory(Path.Combine(sourceNamespaceRoot,"tututu"));
+try
+{
+    var projectFile=Path.Combine(sourceNamespaceRoot,"majeur.yml");
+    File.WriteAllText(projectFile,"entree: tututu/bonjour.gpp\nniveaugourou: 2\n");
+    var namespaceSource="troupeau Pingouin\npingouin nom\nfintroupeau\nPingouin! p\np@nom=«Gaston»\nGOTOPRINTDUTEXTE(&p@nom)\n";
+    var entry=Path.Combine(sourceNamespaceRoot,"tututu","bonjour.gpp");File.WriteAllText(entry,namespaceSource);
+    var namespaced=Compiler.CompileFile(entry,initialGuruLevel:2,projectPath:projectFile);
+    string expectedNamespace=Path.GetFileName(sourceNamespaceRoot).Replace('-','_')+".tututu.bonjour.Pingouin";
+    if(namespaced.GotoTypeNames.Count!=1||namespaced.GotoTypeNames.Single()!=expectedNamespace)
+    {
+        Console.Error.WriteLine($"Project source namespace was not attached to its troupeau: expected [{expectedNamespace}], got [{string.Join(", ",namespaced.GotoTypeNames)}]");return 1;
+    }
+    using var namespacedOutput=new StringWriter(CultureInfo.InvariantCulture);
+    new VirtualMachine(namespaced,namespacedOutput).Run();
+    if(namespacedOutput.ToString()!="Gaston")
+    {
+        Console.Error.WriteLine($"Type! failed to instantiate its source troupeau: [{namespacedOutput}]");return 1;
+    }
+    var standalone=Path.Combine(sourceNamespaceRoot,"bonjour.gpp");File.WriteAllText(standalone,namespaceSource);
+    var standaloneProgram=Compiler.CompileFile(standalone,initialGuruLevel:2);
+    if(!standaloneProgram.GotoTypeNames.Contains("bonjour.Pingouin",StringComparer.Ordinal))
+    {
+        Console.Error.WriteLine($"Standalone file namespace should be bonjour: {string.Join(", ",standaloneProgram.GotoTypeNames)}");return 1;
+    }
+}
+finally { Directory.Delete(sourceNamespaceRoot,true); }
+Console.WriteLine("PASS: Type ! resolves source troupeaux under project file namespaces");
+var clrFieldSource="troupeau test\nentier! a\nfintroupeau\ntest t\nt@a=*(12)\nGOTOPRINTDUTEXTE(&t@a)\n";
+using var clrFieldOutput=new StringWriter(CultureInfo.InvariantCulture);
+new VirtualMachine(Compiler.Compile(clrFieldSource),clrFieldOutput).Run();
+if(clrFieldOutput.ToString()!="12")
+{
+    Console.Error.WriteLine($"A CLR-typed troupeau property should store an Int32 and print as 12: [{clrFieldOutput}]");return 1;
+}
+try
+{
+    Compiler.Compile("troupeau test\nentier! a\nfintroupeau\ntest t\nt@a=«texte»\n");
+    Console.Error.WriteLine("Expected assigning text to an Int32 troupeau property to fail at compile time");return 1;
+}
+catch(Exception error) when(error.Message.Contains("cannot assign chaine to a of type entier",StringComparison.Ordinal)) { }
+Console.WriteLine("PASS: CLR-typed troupeau properties are initialized and checked");
+var constantSource="bush answer = *(1) + *(2)\nGOTOPRINTDUTEXTE() answer\n";
+using var constantOutput=new StringWriter(CultureInfo.InvariantCulture);
+new VirtualMachine(Compiler.Compile(constantSource),constantOutput).Run();
+if(constantOutput.ToString()!="3")
+{
+    Console.Error.WriteLine($"A bush integer expression should be folded to 3: [{constantOutput}]");return 1;
+}
+try { Compiler.Compile("bush answer = *(1) + *(2)\nanswer=*(4)\n");Console.Error.WriteLine("Expected bush constants to reject reassignment");return 1; }
+catch(Exception error) when(error.Message.Contains("cannot assign to constant answer",StringComparison.Ordinal)) { }
+Console.WriteLine("PASS: bush constants fold integer arithmetic and reject reassignment");
+foreach(var anonymousSource in new[]
+{
+    "UnTroupeau = troupeau\npingouin a\npingouin b\nfintroupeau\nUnTroupeau@a=*(12)\nUnTroupeau@b=*(30)\nGOTOPRINTDUTEXTE(&UnTroupeau@a)\nGOTOPRINTDUTEXTE(&UnTroupeau@b)\n",
+    "UnTroupeau = pingouin a avec pingouin b\nUnTroupeau@a=*(12)\nUnTroupeau@b=*(30)\nGOTOPRINTDUTEXTE(&UnTroupeau@a)\nGOTOPRINTDUTEXTE(&UnTroupeau@b)\n"
+})
+{
+    using var anonymousOutput=new StringWriter(CultureInfo.InvariantCulture);
+    new VirtualMachine(Compiler.Compile(anonymousSource),anonymousOutput).Run();
+    if(anonymousOutput.ToString()!="1230")
+    {
+        Console.Error.WriteLine($"Anonymous troupeau declaration mismatch: [{anonymousOutput}]");return 1;
+    }
+}
+Console.WriteLine("PASS: anonymous troupeaux support block and avec declarations");
+Compiler.Compile("niveaugourou 2\ntroupeau Item\n:# pingouin secret\n:| entier! protectedValue\nmachineapingouins ReadSecret\nfintroupeau\n§ReadSecret:ASV():Item\nmonpitipingouin@secret=*(1)\nAPLUS\n");
+foreach(var (visibilitySource,expectedVisibility) in new[]
+{
+    ("niveaugourou 2\ntroupeau Item\n:# pingouin secret\nfintroupeau\nItem item\nitem@secret=*(1)\n","private"),
+    ("niveaugourou 2\ntroupeau Item\n:| pingouin secret\nfintroupeau\nItem item\nitem@secret=*(1)\n","protected")
+})
+{
+    try { Compiler.Compile(visibilitySource); Console.Error.WriteLine($"Expected {expectedVisibility} property access to fail outside its type"); return 1; }
+    catch(Exception error) when(error.Message.Contains($"is {expectedVisibility}",StringComparison.Ordinal)) { }
+}
+Console.WriteLine("PASS: private and protected GOTO++ properties restrict typed access");
+Compiler.Compile("niveaugourou 2\ntroupeau Base\nfintroupeau\ntroupeau Child:Base\npingouin field\nfintroupeau\nBase parent\nChild child\nparent=child\n");
+Console.WriteLine("PASS: derived troupeau values can be assigned to base-typed variables");
+var interfaceSource="troupeau Alpha\nentier! commun\npingouin priveAlpha\nmachineapingouins Faire\nfintroupeau\ntroupeau Beta\nentier! commun\nchaine priveBeta\nmachineapingouins Faire\nfintroupeau\ntroupeau Gamma\nentier! commun\nbooleen priveGamma\nmachineapingouins Faire\nfintroupeau\nAlphaOuBeta = Alpha ou Beta\nAlphaOuGamma = Alpha ou Gamma\nCommun = AlphaOuBeta ou AlphaOuGamma\nAlpha alpha\nBeta beta\nCommun! commun\ncommun=alpha\ncommun@commun=*(23)\ncommun@Faire()\nGOTOPRINTDUTEXTE(&commun@commun)\nGOTOFIN\n§Faire:ASV():Alpha\nAPLUS\n§Faire:ASV():Beta\nAPLUS\n§Faire:ASV():Gamma\nAPLUS\n";
+using var interfaceOutput=new StringWriter(CultureInfo.InvariantCulture);
+new VirtualMachine(Compiler.Compile(interfaceSource),interfaceOutput).Run();
+if(interfaceOutput.ToString()!="23")
+{
+    Console.Error.WriteLine($"Generated interface common property did not dispatch to its GOTO++ instance: [{interfaceOutput}]");return 1;
+}
+try
+{
+    Compiler.Compile("troupeau Alpha\nentier! commun\npingouin priveAlpha\nfintroupeau\ntroupeau Beta\nentier! commun\nchaine priveBeta\nfintroupeau\nCommun = Alpha ou Beta\nCommun! commun\ncommun@priveAlpha=*(1)\n");
+    Console.Error.WriteLine("Expected generated interface to exclude non-common properties");return 1;
+}
+catch(Exception error) when(error.Message.Contains("no property priveAlpha",StringComparison.Ordinal)) { }
+Console.WriteLine("PASS: type unions generate structural interfaces, including interface operands");
+
+foreach (var (typeErrorSource, expected) in new[]
+{
+    ("niveaugourou 2\ntroupeau Item\npingouin name\nfintroupeau\nItem item\nitem@missing=*(1)\n", "no property missing"),
+    ("niveaugourou 2\ntroupeau Item\nmachineapingouins Act\nfintroupeau\nItem item\nitem@missing()\n", "no method or callable property missing"),
+    ("niveaugourou 2\ntroupeau Item\nmachineapingouins Act\nfintroupeau\nItem item\nitem@Act(*(1))\nGOTOFIN\n§Act:ASV():Item\nAPLUS\n", "has no overload with 1 argument(s)"),
+    ("niveaugourou 2\ntroupeau Item\nfintroupeau\ntroupeau Other\nfintroupeau\nItem item\nOther other\nitem=other\n", "cannot assign Other to item of type Item")
+})
+{
+    try
+    {
+        Compiler.Compile(typeErrorSource);
+        Console.Error.WriteLine($"Expected static type error containing [{expected}]");
+        return 1;
+    }
+    catch (Exception error) when (error.Message.Contains(expected, StringComparison.Ordinal)) { }
+}
+Console.WriteLine("PASS: invalid troupeau properties, methods, arity, and assignments fail at compile time");
+
+// Inferred pingouin values intentionally keep JavaScript-like dynamic member access.
+Compiler.Compile("dynamic=*(1)\ndynamic@notStaticallyKnown()\n");
+Console.WriteLine("PASS: inferred pingouin variables remain dynamically typed");
+
+var clrTypes = new GotoModuleRegistry();
+clrTypes.RegisterClrType<InteropCounter>("CompteurClr");
+clrTypes.RegisterClrType<InteropPoint>("PointClr");
+clrTypes.RegisterClrType<InteropBase>("BaseClr");
+clrTypes.RegisterClrType<InteropDerived>("DerivedClr");
+var clrSource = "CompteurClr ! compteur(*(7))\ncompteur@Add(*(5))\nGOTOPRINTDUTEXTE(&compteur@Value)\nPointClr ! point\npoint@X=*(9)\nGOTOPRINTDUTEXTE(&point@X)\n";
+using var clrOutput = new StringWriter(CultureInfo.InvariantCulture);
+new VirtualMachine(Compiler.Compile(clrSource, clrTypes), clrOutput, modules: clrTypes).Run();
+if (clrOutput.ToString() != "129")
+{
+    Console.Error.WriteLine($"CLR classes and structs did not behave as expected: [{clrOutput}]");
+    return 1;
+}
+Console.WriteLine("PASS: Type ! variable creates CLR classes and structs with reflected members");
+var builtinScalarSource="entier! toto\nGOTOPRINTDUTEXTE(&toto)\nGOTOPRINTDUTEXTE(toto@ToString())\ntoto=*(42)\nGOTOPRINTDUTEXTE(&toto)\nGOTOPRINTDUTEXTE(toto+*(1))\nchaine! texte\ntexte=«ok»\nGOTOPRINTDUTEXTE(texte@ToUpper())\n";
+using var builtinScalarOutput=new StringWriter(CultureInfo.InvariantCulture);
+new VirtualMachine(Compiler.Compile(builtinScalarSource),builtinScalarOutput).Run();
+if(builtinScalarOutput.ToString()!="004243OK")
+{
+    Console.Error.WriteLine($"Built-in scalar CLR mappings did not preserve their CLR types: [{builtinScalarOutput}]");return 1;
+}
+Console.WriteLine("PASS: built-in scalar bang declarations use CLR types and preserve typed assignments");
+var postfixAssignment="a=*(3) *(2) +\nGOTOPRINTDUTEXTE(&a)\n";
+using var postfixAssignmentOutput=new StringWriter(CultureInfo.InvariantCulture);
+new VirtualMachine(Compiler.Compile(postfixAssignment),postfixAssignmentOutput).Run();
+if(postfixAssignmentOutput.ToString()!="5")
+{
+    Console.Error.WriteLine($"Postfix operations in assignment expressions should evaluate to 5: [{postfixAssignmentOutput}]");return 1;
+}
+Console.WriteLine("PASS: postfix stack operations work in assignment expressions");
+var chainedPostfix="a=*(3) *(5) *(2) + +\nGOTOPRINTDUTEXTE(&a)\n";
+using var chainedPostfixOutput=new StringWriter(CultureInfo.InvariantCulture);
+new VirtualMachine(Compiler.Compile(chainedPostfix),chainedPostfixOutput).Run();
+if(chainedPostfixOutput.ToString()!="10")
+{
+    Console.Error.WriteLine($"A valid chained postfix expression should evaluate to 10: [{chainedPostfixOutput}]");return 1;
+}
+try
+{
+    Compiler.Compile("a=*(3) *(5) *(2) + + +\n");
+    Console.Error.WriteLine("Expected postfix stack underflow to be rejected during compilation");return 1;
+}
+catch(Exception error) when(error.Message.Contains("postfix operator + requires two stack values",StringComparison.Ordinal)) { }
+Console.WriteLine("PASS: postfix stack underflow is rejected during compilation");
+try
+{
+    Compiler.Compile("entier! a\na=*(3) «Ceci est du texte» *(2) + +\n");
+    Console.Error.WriteLine("Expected a string-valued postfix expression to fail when assigned to an Int32 variable");return 1;
+}
+catch(Exception error) when(error.Message.Contains("cannot assign chaine to a of type entier",StringComparison.Ordinal)) { }
+Console.WriteLine("PASS: postfix expression types are checked before CLR assignment");
+var postfixPrint="a=*(3) *(5) +\n&a GOTOPRINTDUTEXTE()\n";
+using var postfixPrintOutput=new StringWriter(CultureInfo.InvariantCulture);
+new VirtualMachine(Compiler.Compile(postfixPrint),postfixPrintOutput).Run();
+if(postfixPrintOutput.ToString()!="8")
+{
+    Console.Error.WriteLine($"A low-priority function after its reference argument should print 8: [{postfixPrintOutput}]");return 1;
+}
+var babyReferenceSource="a=BEBEPINGOUIN\n&a=*(3)\n&a=*(5)\n&a GOTOPRINTDUTEXTE()\nGOTOPRINTDUTEXTE() &a#\n";
+using var babyReferenceOutput=new StringWriter(CultureInfo.InvariantCulture);
+new VirtualMachine(Compiler.Compile(babyReferenceSource),babyReferenceOutput).Run();
+if(babyReferenceOutput.ToString()!="55")
+{
+    Console.Error.WriteLine($"Reference assignment must update the baby while leaving its reference in a: [{babyReferenceOutput}]");return 1;
+}
+Console.WriteLine("PASS: reference assignments update the baby without replacing its reference variable");
+var clrNamedScalar="System.Int32! compteur\ncompteur=*(7)\nGOTOPRINTDUTEXTE(compteur@ToString())\n";
+using var clrNamedOutput=new StringWriter(CultureInfo.InvariantCulture);
+new VirtualMachine(Compiler.Compile(clrNamedScalar),clrNamedOutput).Run();
+if(clrNamedOutput.ToString()!="7")
+{
+    Console.Error.WriteLine($"The CLR scalar full name did not map to Int32: [{clrNamedOutput}]");return 1;
+}
+try
+{
+    Compiler.Compile("entier! toto\ntoto=«pas un entier»\n");
+    Console.Error.WriteLine("Expected an incompatible assignment to an entier CLR variable to fail at compile time");return 1;
+}
+catch(Exception error) when(error.Message.Contains("cannot assign chaine to toto of type entier",StringComparison.Ordinal)) { }
+var qualifiedClrSource = "System.Text.StringBuilder ! builder\nbuilder@Append(«namespaced» )\nGOTOPRINTDUTEXTE(&builder@ToString())\n";
+clrTypes.RegisterClrType<System.Text.StringBuilder>();
+using var qualifiedClrOutput = new StringWriter(CultureInfo.InvariantCulture);
+new VirtualMachine(Compiler.Compile(qualifiedClrSource, clrTypes), qualifiedClrOutput, modules: clrTypes).Run();
+if(qualifiedClrOutput.ToString()!="namespaced")
+{
+    Console.Error.WriteLine($"Qualified CLR type name failed: [{qualifiedClrOutput}]");
+    return 1;
+}
+Console.WriteLine("PASS: fully qualified CLR type names are accepted");
+Compiler.Compile("BaseClr ! parent\nDerivedClr ! child\nparent=child\n", clrTypes);
+Console.WriteLine("PASS: CLR-derived instances are assignable to registered base classes");
+
+foreach (var (clrErrorSource, expected) in new[]
+{
+    ("CompteurClr compteur(*(1))\n", "must be declared with `!`"),
+    ("CompteurClr ! compteur(*(1))\ncompteur@Missing()\n", "no method or callable property Missing"),
+    ("CompteurClr ! compteur(*(1))\ncompteur@Add(«bad»)\n", "no overload of CLR method CompteurClr@Add accepts these argument types"),
+    ("CompteurClr ! compteur(*(1))\ncompteur@Value=«bad»\n", "cannot assign chaine to Value of type entier")
+})
+{
+    try
+    {
+        Compiler.Compile(clrErrorSource, clrTypes);
+        Console.Error.WriteLine($"Expected CLR type error containing [{expected}]");
+        return 1;
+    }
+    catch (Exception error) when (error.Message.Contains(expected, StringComparison.Ordinal)) { }
+}
+Console.WriteLine("PASS: invalid CLR members, argument types, and property assignments fail at compile time");
 return 0;
 
 sealed class Counter { public int Value { get; set; } }
+
+public sealed class InteropCounter
+{
+    public InteropCounter(int value) => Value = value;
+    public int Value { get; set; }
+    public void Add(int amount) => Value += amount;
+}
+
+public struct InteropPoint
+{
+    public int X { get; set; }
+}
+
+public class InteropBase { }
+public sealed class InteropDerived : InteropBase { }

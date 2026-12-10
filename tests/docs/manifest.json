@@ -23,10 +23,5 @@
     "file": "doc/markdown/grammaire.md",
     "sha256": "94af45d4ece8867e6fe26634f42acbadb0809c9faf5f88973444a539bd04d25a",
     "initialization": "troupeau Machin\npingouin Jules\npingouin Gustave\npingouin Bertrand\nfintroupeau"
-  },
-  {
-    "file": "doc/markdown/reference-modules-natifs.md",
-    "sha256": "66fcaa45ba1df84778c7564a9ff5814c260474e218c62e4a2f4433a2d01ce250",
-    "initialization": "§3\nGOTOFIN\n§4\nGOTOFIN"
   }
 ]

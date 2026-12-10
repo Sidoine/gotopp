@@ -24,7 +24,12 @@ internal sealed class Linker
         var output=new List<Instruction>(input.Count);
         foreach(var instruction in input)
         {
-            if(instruction.Operand is LabelReference reference)
+            if(instruction.Op==OpCode.Constant&&instruction.Operand is LabelReference machineReference)
+            {
+                if(!labels.TryGetValue(machineReference.Name,out int target))throw new Exception($"line {instruction.Line}: undefined label %{machineReference.Name}");
+                output.Add(instruction with { Operand=new ResolvedMachineReference(target) });
+            }
+            else if(instruction.Operand is LabelReference reference)
             {
                 if(!labels.TryGetValue(reference.Name,out int target)) throw new Exception($"line {instruction.Line}: undefined label %{reference.Name}");
                 output.Add(instruction with { Operand=target });

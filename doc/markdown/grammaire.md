@@ -50,6 +50,14 @@ GOTOPRINTDUTEXTE() *(2) *(3) *(5) +
 GOTO Affiche à chaque fois 8 et 2.
 ```
 
+La même écriture postfixée peut être utilisée dans une affectation :
+
+```gotopp
+resultat=*(3) *(2) +
+GOTOPRINTDUTEXTE(&resultat)
+GOTO Affiche 5.
+```
+
 Notez que comme les + sont prioritaires sur les fonctions telles que `GOTOPRINTDUTEXTE`, les additions sont effectuées avant l'affichage, ce qui explique qu'il n'est pas nécessaires de mettre les arguments entre les parenthèses, il suffit qu'ils soient après la parenthèse ouvrante.
 
 ## Types
@@ -175,6 +183,23 @@ Les troupeaux permettent de regrouper plusieurs pingouins. On distingue deux typ
 
 ## Troupeaux de pingouins anonymes
 
+Un troupeau anonyme peut être créé directement dans une variable en listant ses pingouins. La forme en bloc est :
+
+```gotopp
+UnTroupeau = troupeau
+  pingouin a
+  pingouin b
+fintroupeau
+```
+
+Pour une déclaration courte, `avec` sépare les pingouins :
+
+```gotopp
+UnTroupeau = pingouin a avec pingouin b
+```
+
+Dans les deux cas, `UnTroupeau` est un pingouin dynamique dont les propriétés `a` et `b` sont initialisées à zéro.
+
 Toute variable est potentiellement un troupeau de pingouins. Si vous la considérez en tant que tel, alors ce sera un troupeau de pingouins. Pour accéder à un pingouin du troupeau, il suffit de donner son numéro entre < et > (le premier pingouin a le numéro 0). Exemple :
 
 ```gotopp
@@ -253,6 +278,30 @@ Aie<*(2)>@Troupeau<*(5)>@Bertrand=*(5)
 ```
 
 ## Machines à pingouins
+
+Les déclarations explicites `NomDuTroupeau variable` donnent à la variable un type connu. Le compilateur vérifie alors les propriétés et les machines déclarées par ce troupeau, ainsi que le nombre de paramètres des machines dont la fonction est définie. Une propriété inexistante, une machine inconnue ou une affectation entre deux types de troupeau incompatibles provoque une erreur de compilation.
+
+La syntaxe `Interface = TypeA ou TypeB` crée une interface structurelle contenant les propriétés publiques communes aux deux types (même nom et même type) et leurs méthodes communes. Les deux types, ainsi que leurs éventuelles interfaces sources, sont compatibles avec l'interface créée. On peut déclarer une variable de cette interface avec `Interface! variable`, puis lui affecter une instance de l'un des types sources. Une interface créée ainsi ne s'instancie pas directement.
+
+Les variables créées par affectation sans déclaration de type restent des pingouins dynamiques : elles conservent le comportement souple historique de GOTO++, proche des objets JavaScript. Un pingouin d'un troupeau peut notamment contenir une étiquette de fonction et être appelé comme une machine, sans vérification statique de cette fonction.
+
+Une propriété d'un troupeau est publique par défaut. Pour la rendre privée, préfixez sa déclaration par `:#`; pour la rendre protégée, utilisez `:|`. Une propriété privée est accessible depuis les machines à pingouins du troupeau qui la déclare. Une propriété protégée est également accessible depuis les troupeaux qui en héritent. Les accès connus grâce au type statique sont vérifiés par le compilateur.
+
+```gotopp
+troupeau Compte
+:# entier! solde
+:| chaine! titulaire
+entier! numero
+fintroupeau
+```
+
+Ici, `solde` est privé, `titulaire` est protégé et `numero` est public.
+
+Pour déclarer une instance d'un type CLR exposé à l'interpréteur, on place `!` entre le nom du type et celui de la variable : `TypeCLR ! objet`. Des arguments de constructeur peuvent suivre le nom de la variable entre parenthèses. Le compilateur vérifie alors les propriétés, les méthodes, les constructeurs et les types d'arguments connus. L'hôte doit référencer l'assembly et enregistrer le type CLR avant la compilation.
+
+Un troupeau déclaré dans le programme peut aussi être instancié avec cette notation : `MonTroupeau ! objet`. Le compilateur crée alors son symbole de type à partir de la déclaration `troupeau MonTroupeau`, et vérifie l'instance comme une variable typée. Le namespace de ce type est dérivé du fichier source : pour `bonjour.gpp`, il est `bonjour`; dans un projet, les dossiers depuis celui qui contient `majeur.yml` sont ajoutés au namespace, précédés du nom de ce dossier. Ainsi `blabla/tututu/bonjour.gpp` dans un projet situé dans `blabla` définit `blabla.tututu.bonjour.MonTroupeau`.
+
+Les types scalaires prédéfinis disposent également d'un nom CLR pour cette notation : `entier` correspond à `System.Int32`, `chances` à `System.Double`, `booleen` à `System.Boolean`, `chaine` à `System.String` et `caractere` à `System.Char`. Ainsi `entier! compteur` crée une variable `Int32`; ses affectations sont converties en entier et contrôlées à la compilation. `pingouin` reste le type dynamique du langage. `bush` sert à déclarer une constante ; ce mot-clef n'est pas un type CLR.
 
 GOTO++ mérite son nom acquis de fière lutte de langage objet grâce à certaines particularités.
 

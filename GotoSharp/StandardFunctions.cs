@@ -354,7 +354,7 @@ Alias de Valeur pour lire une capture de l'expression régulière précédente.
 
     private static object? Arg(IReadOnlyList<object?> args,int index,string name)=>index>=args.Count?throw new ArgumentException($"{name} received too few arguments"):args[index];
     private static void Arity(IReadOnlyList<object?> args,int count,string name){if(args.Count!=count)throw new ArgumentException($"{name} expects {count} argument(s)");}
-    private static object? Read(object? value){while(value is ReferenceValue reference)value=reference.Read();return value;}
+    private static object? Read(object? value){while(value is ReferenceValue reference)value=reference.Read();return value is ClrObjectInstance clr?clr.Instance:value;}
     private static string Text(object? value)=>Read(value) switch{CharacterValue character=>character.Value.ToString(),ChanceValue chance=>chance.Value.ToString("F6",CultureInfo.InvariantCulture),null=>string.Empty,var result=>Convert.ToString(result,CultureInfo.InvariantCulture)??string.Empty};
     private static double Number(object? value)=>Read(value) switch{CharacterValue character=>character.Value,ChanceValue chance=>chance.Value,null=>0d,var result=>Convert.ToDouble(result,CultureInfo.InvariantCulture)};
     private static long Long(object? value)=>Convert.ToInt64(Number(value),CultureInfo.InvariantCulture);

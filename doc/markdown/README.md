@@ -4,6 +4,7 @@ Les guides de syntaxe viennent de `doc/src/`; la référence des fonctions et mo
 
 - [Introduction](introduction.md)
 - [Grammaire et langage](grammaire.md)
+- [Types prédéfinis](types.md)
 - [Utilisation et lancement](utilisation.md)
 - [Mots-clefs](motsclefs.md)
 - [Opérateurs](operateurs.md)

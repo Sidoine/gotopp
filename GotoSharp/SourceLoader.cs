@@ -13,26 +13,53 @@ internal static partial class GotoSourceLoader
 
     public static string Load(string entryPath,int initialGuruLevel=1)
     {
-        var loaded=new HashSet<string>(OperatingSystem.IsWindows()?StringComparer.OrdinalIgnoreCase:StringComparer.Ordinal);
-        int guruLevel=initialGuruLevel;return Expand(Path.GetFullPath(entryPath),loaded,ref guruLevel);
+        return LoadWithNamespaces(entryPath,initialGuruLevel).Text;
     }
 
-    private static string Expand(string path,HashSet<string> loaded,ref int guruLevel)
+    public static LoadedGotoSource LoadWithNamespaces(string entryPath,int initialGuruLevel=1,string? projectPath=null)
+    {
+        var loaded=new HashSet<string>(OperatingSystem.IsWindows()?StringComparer.OrdinalIgnoreCase:StringComparer.Ordinal);
+        var output=new StringBuilder();var namespaces=new List<string>();int guruLevel=initialGuruLevel;
+        Expand(Path.GetFullPath(entryPath),loaded,ref guruLevel,projectPath,output,namespaces);
+        return new LoadedGotoSource(output.ToString(),namespaces);
+    }
+
+    private static void Expand(string path,HashSet<string> loaded,ref int guruLevel,string? projectPath,StringBuilder output,List<string> namespaces)
     {
         path=Path.GetFullPath(path);
-        if(!loaded.Add(path))return "";
-        var output=new StringBuilder();
+        if(!loaded.Add(path))return;
+        string sourceNamespace=NamespaceForFile(path,projectPath);
         foreach(var line in File.ReadLines(path))
         {
             var guru=GuruDirective().Match(line);if(guru.Success)guruLevel=int.Parse(guru.Groups[1].Value,System.Globalization.CultureInfo.InvariantCulture);
             var match=IncludeLine().Match(line);
-            if(!match.Success){output.AppendLine(line);continue;}
+            if(!match.Success){output.AppendLine(line);namespaces.Add(sourceNamespace);continue;}
             if(guruLevel>2)throw new Exception($"GOTOBIBLIOTHEQUE is unavailable at guru level {guruLevel}; maximum is 2");
             var includePath=Resolve(match.Groups[1].Value,Path.GetDirectoryName(path)!);
-            output.Append(Expand(includePath,loaded,ref guruLevel));
-            if(output.Length>0&&output[^1]!='\n')output.AppendLine();
+            Expand(includePath,loaded,ref guruLevel,projectPath,output,namespaces);
         }
-        return output.ToString();
+    }
+
+    internal static string NamespaceForFile(string sourcePath,string? projectPath=null)
+    {
+        string fullSource=Path.GetFullPath(sourcePath);string namespacePath;
+        if(projectPath is null)namespacePath=Path.GetFileNameWithoutExtension(fullSource);
+        else
+        {
+            string projectParent=Path.GetDirectoryName(Path.GetFullPath(projectPath))!;
+            string relative=Path.GetRelativePath(projectParent,Path.ChangeExtension(fullSource,null));
+            namespacePath=relative.StartsWith(".."+Path.DirectorySeparatorChar,StringComparison.Ordinal)||relative==".."
+                ?Path.GetFileNameWithoutExtension(fullSource):Path.Combine(Path.GetFileName(projectParent),relative);
+        }
+        return string.Join('.',namespacePath.Split([Path.DirectorySeparatorChar,Path.AltDirectorySeparatorChar],StringSplitOptions.RemoveEmptyEntries).Select(SanitizeNamespaceSegment));
+    }
+
+    private static string SanitizeNamespaceSegment(string segment)
+    {
+        var normalized=new string(segment.Select(character=>char.IsLetterOrDigit(character)||character=='_'?character:'_').ToArray());
+        if(normalized.Length==0)normalized="_";
+        if(!char.IsLetter(normalized[0])&&normalized[0]!='_')normalized="_"+normalized;
+        return normalized;
     }
 
     private static string Resolve(string name,string sourceDirectory)
@@ -47,4 +74,9 @@ internal static partial class GotoSourceLoader
             }
         throw new FileNotFoundException($"GOTOBIBLIOTHEQUE source '{name}' was not found",name);
     }
+}
+
+internal sealed record LoadedGotoSource(string Text,IReadOnlyList<string> NamespacesByLine)
+{
+    public string NamespaceForLine(int line)=>line>0&&line<=NamespacesByLine.Count?NamespacesByLine[line-1]:"";
 }

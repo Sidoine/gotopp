@@ -54,7 +54,7 @@ public sealed class VirtualMachine
             }
             switch(ins.Op)
             {
-                case OpCode.Constant: Push(ins.Operand); break;
+                case OpCode.Constant: Push(ins.Operand is ResolvedMachineReference machine ? new ClrObjectInstance(typeof(MachineApingouin),new MachineApingouin(program,machine.Target)) : ins.Operand); break;
                 case OpCode.Load: {var name=(string)ins.Operand!;if(locals is not null&&locals.TryGetValue(name,out var local))Push(local);else if(currentThis is not null&&currentThis.Fields.TryGetValue(name,out var member))Push(member);else Push(globals.GetValueOrDefault(name)??0d);break;}
                 case OpCode.LoadType:{var typeName=(string)ins.Operand!;Push(typeName=="TuerOgre"?new BuiltinTypeValue(typeName):GetStaticRecord(typeName,0));break;}
                 case OpCode.NewRecord:
@@ -68,6 +68,19 @@ public sealed class VirtualMachine
                     }
                     else Push(CreateRecord(typeName,0));
                     break;
+                }
+                case OpCode.NewAnonymousTroupeau:
+                {
+                    var names=(IReadOnlyList<string>)ins.Operand!;
+                    var record=new RecordValue("$anonymous") { AnonymousFieldNames=names };
+                    foreach(var name in names)record.Fields[name]=0d;
+                    Push(record);break;
+                }
+                case OpCode.NewClrObject:
+                {
+                    var site=(ClrObjectCreationSite)ins.Operand!;var args=new object?[site.ArgumentCount];for(int i=args.Length-1;i>=0;i--)args[i]=Pop();
+                    if(!modules.TryGetClrType(site.TypeName,out var clrType))throw new Exception($"unknown CLR type {site.TypeName}");
+                    Push(CreateClrObject(clrType,args));break;
                 }
                 case OpCode.NewTypedArray:{var info=(TypedArrayInfo)ins.Operand!;Push(new TypedArrayValue(info.TypeName,info.ArrayDepth));break;}
                 case OpCode.ZapRecord:
@@ -123,17 +136,17 @@ public sealed class VirtualMachine
                 }
                 case OpCode.IsReferenceValid:{var value=Pop();if(value is not ReferenceValue reference)throw new Exception("estrefvalide requires a reference");Push(reference.IsValid?1d:0d);break;}
                 case OpCode.Exists:{var value=Pop();Push(value is ReferenceValue reference?reference.IsValid?1d:0d:value is not null?1d:0d);break;}
-                case OpCode.LoadMember:{var receiver=Dereference(Pop()) as RecordValue??throw new Exception("member access requires a declared troupeau value");var record=GetFieldRecord(receiver,(string)ins.Operand!);Push(record.Fields.GetValueOrDefault((string)ins.Operand!)??0d);break;}
+                case OpCode.LoadMember:{var target=Dereference(Pop());var name=(string)ins.Operand!;if(target is ClrObjectInstance clr)Push(ReadClrMember(clr,name));else{var receiver=target as RecordValue??throw new Exception("member access requires a declared troupeau or CLR value");var record=GetFieldRecord(receiver,name);Push(record.Fields.GetValueOrDefault(name)??0d);}break;}
                 case OpCode.LoadThis:Push(currentThis??throw new Exception("monpitipingouin used outside a machine method"));break;
                 case OpCode.ReferenceVariable:Push(CreateVariableReference((string)ins.Operand!));break;
-                case OpCode.ReferenceMember:{var receiver=Dereference(Pop()) as RecordValue??throw new Exception("member reference requires a declared troupeau value");var name=(string)ins.Operand!;var record=GetFieldRecord(receiver,name);Push(new ReferenceValue(()=>record.Fields.GetValueOrDefault(name)??0d,value=>record.Fields[name]=value,$"member {name}"));break;}
+                case OpCode.ReferenceMember:{var target=Dereference(Pop());var name=(string)ins.Operand!;if(target is ClrObjectInstance clr)Push(new ReferenceValue(()=>ReadClrMember(clr,name),value=>WriteClrMember(clr,name,value),$"CLR member {name}"));else{var receiver=target as RecordValue??throw new Exception("member reference requires a declared troupeau or CLR value");var record=GetFieldRecord(receiver,name);Push(CreateMemberReference(record,name));}break;}
                 case OpCode.ReferenceIndex:{var key=Dereference(Pop());var target=Dereference(Pop());Push(CreateIndexReference(target,key));break;}
                 case OpCode.Dereference:{var value=Pop();if(value is not ReferenceValue reference)throw new Exception("# requires a reference");Push(reference.Read());break;}
                 case OpCode.ReferenceKey:{var value=Pop();if(value is not ReferenceValue{Key:string key})throw new Exception("\" requires a reference to a hash table entry");Push(key);break;}
                 case OpCode.NewBaby:{var cell=new object?[]{0d};Push(new ReferenceValue(()=>cell[0],value=>cell[0]=value,"baby penguin"));break;}
                 case OpCode.LoadIndex:{var key=Dereference(Pop());var target=Dereference(Pop());Push(ReadIndex(target,key));break;}
                 case OpCode.ParameterCount:Push((double)parameterCount);break;
-                case OpCode.Length:{var value=Dereference(Pop());Push(value switch{List<object?> list=>(double)list.Count,Dictionary<string,object?> table=>(double)table.Count,string text=>(double)text.Length,_=>0d});break;}
+                case OpCode.Length:{var value=Dereference(Pop());Push(value switch{List<object?> list=>(double)list.Count,Dictionary<string,object?> table=>(double)table.Count,ClrObjectInstance{Instance:Colonie table}=>(double)table.Count,string text=>(double)text.Length,_=>0d});break;}
                 case OpCode.ToInteger:Push(ToInteger(Pop()));break;
                 case OpCode.ToNumber:Push(Num(Pop()));break;
                 case OpCode.ToChance:Push(new ChanceValue(Num(Pop())));break;
@@ -141,9 +154,10 @@ public sealed class VirtualMachine
                 case OpCode.LastValue: Push(lastValue); break;
                 case OpCode.Store: {var name=(string)ins.Operand!;var value=Pop();StoreVariable(name,value);lastValue=CreateVariableReference(name);break;}
                 case OpCode.StoreLocal: {var name=(string)ins.Operand!;var value=Pop();if(locals is null)throw new Exception("local store used outside an ASV function");locals[name]=PreserveDeclaredArray(locals.GetValueOrDefault(name),value);lastValue=CreateVariableReference(name);break;}
+                case OpCode.StoreClr:{var site=(ClrVariableStoreSite)ins.Operand!;StoreClrVariable(site,Pop());lastValue=CreateVariableReference(site.Name);break;}
                 case OpCode.StoreReference:{var target=Pop() as ReferenceValue??throw new Exception("reference assignment requires a reference");var value=Pop();object? previous=target.Read();target.Write(PreserveDeclaredArray(previous,value));lastValue=target;break;}
-                case OpCode.StoreIndex:{var key=Dereference(Pop());var target=Dereference(Pop());var value=Pop();if(target is Dictionary<string,object?> table){if(key is not string text)throw new Exception("hash table keys must be strings");table[text]=value;lastValue=CreateIndexReference(table,text);}else if(target is List<object?> array){int index=Convert.ToInt32(key,CultureInfo.InvariantCulture);if(index<0)throw new Exception("array index cannot be negative");EnsureArrayIndex(array,index);array[index]=array is TypedArrayValue typed?ConvertTypedItem(typed,value):value;lastValue=CreateIndexReference(array,index);}else if(target is RecordValue record&&program.RecordTypes.TryGetValue(record.TypeName,out var recordInfo)){int memberIndex=Convert.ToInt32(key,CultureInfo.InvariantCulture);if((uint)memberIndex>=(uint)recordInfo.Fields.Count)throw new Exception($"property index {memberIndex} is outside troupeau {record.TypeName}");var field=recordInfo.Fields[memberIndex];var owner=GetFieldRecord(record,field.Name);owner.Fields[field.Name]=value;lastValue=CreateMemberReference(owner,field.Name);}else if(target is double&&ins.Operand is string variableName){if(key is string hashKey){var created=new Dictionary<string,object?>(StringComparer.Ordinal){{hashKey,value}};StoreVariable(variableName,created);lastValue=CreateIndexReference(created,hashKey);}else{int index=Convert.ToInt32(key,CultureInfo.InvariantCulture);if(index<0)throw new Exception("array index cannot be negative");var created=new List<object?>();EnsureArrayIndex(created,index);created[index]=value;StoreVariable(variableName,created);lastValue=CreateIndexReference(created,index);}}else throw new Exception("indexed assignment requires an array, hash table, or troupeau property");break;}
-                case OpCode.StoreMember:{var receiver=Dereference(Pop()) as RecordValue??throw new Exception("member assignment requires a declared troupeau value");var value=Pop();var name=(string)ins.Operand!;var record=GetFieldRecord(receiver,name);record.Fields[name]=value;lastValue=CreateMemberReference(record,name);break;}
+                case OpCode.StoreIndex:{var key=Dereference(Pop());var target=Dereference(Pop());var value=Pop();if(target is ClrObjectInstance{Instance:Colonie colony}){if(key is not string colonyKey)throw new Exception("colonie keys must be strings");colony[colonyKey]=value;lastValue=CreateColonieReference(colony,colonyKey);}else if(target is Dictionary<string,object?> table){if(key is not string text)throw new Exception("hash table keys must be strings");table[text]=value;lastValue=CreateIndexReference(table,text);}else if(target is List<object?> array){int index=Convert.ToInt32(key,CultureInfo.InvariantCulture);if(index<0)throw new Exception("array index cannot be negative");EnsureArrayIndex(array,index);array[index]=array is TypedArrayValue typed?ConvertTypedItem(typed,value):value;lastValue=CreateIndexReference(array,index);}else if(target is RecordValue record&&program.RecordTypes.TryGetValue(record.TypeName,out var recordInfo)){int memberIndex=Convert.ToInt32(key,CultureInfo.InvariantCulture);if((uint)memberIndex>=(uint)recordInfo.Fields.Count)throw new Exception($"property index {memberIndex} is outside troupeau {record.TypeName}");var field=recordInfo.Fields[memberIndex];var owner=GetFieldRecord(record,field.Name);owner.Fields[field.Name]=ConvertRecordFieldValue(owner,field.Name,value);lastValue=CreateMemberReference(owner,field.Name);}else if(target is RecordValue anonymous&&anonymous.TypeName=="$anonymous"){int memberIndex=Convert.ToInt32(key,CultureInfo.InvariantCulture);if((uint)memberIndex>=(uint)anonymous.AnonymousFieldNames.Count)throw new Exception("property index is outside anonymous troupeau");var name=anonymous.AnonymousFieldNames[memberIndex];anonymous.Fields[name]=value;lastValue=CreateMemberReference(anonymous,name);}else if(target is double&&ins.Operand is string variableName){if(key is string hashKey){var created=new Dictionary<string,object?>(StringComparer.Ordinal){{hashKey,value}};StoreVariable(variableName,created);lastValue=CreateIndexReference(created,hashKey);}else{int index=Convert.ToInt32(key,CultureInfo.InvariantCulture);if(index<0)throw new Exception("array index cannot be negative");var created=new List<object?>();EnsureArrayIndex(created,index);created[index]=value;StoreVariable(variableName,created);lastValue=CreateIndexReference(created,index);}}else throw new Exception("indexed assignment requires an array, hash table, or troupeau property");break;}
+                case OpCode.StoreMember:{var target=Dereference(Pop());var value=Pop();var name=(string)ins.Operand!;if(target is ClrObjectInstance clr){WriteClrMember(clr,name,value);lastValue=new ReferenceValue(()=>ReadClrMember(clr,name),updated=>WriteClrMember(clr,name,updated),$"CLR member {name}");}else{var receiver=target as RecordValue??throw new Exception("member assignment requires a declared troupeau or CLR value");var record=GetFieldRecord(receiver,name);record.Fields[name]=ConvertRecordFieldValue(record,name,value);lastValue=CreateMemberReference(record,name);}break;}
                 case OpCode.Add: {var b=Pop();var a=Pop();Push(a is string||b is string?Text(a)+Text(b):Num(a)+Num(b));break;}
                 case OpCode.SuperPlus:{var b=Convert.ToInt32(Pop(),CultureInfo.InvariantCulture);var original=Pop();if(original is ReferenceValue{CanAdvance:true} reference)Push(reference.Advance(b));else{var a=Dereference(original);Push(a is CharacterValue ch?new CharacterValue((char)(ch.Value+b)):Num(a)+b);}break;}
                 case OpCode.Subtract:{var b=Num(Pop());var a=Num(Pop());Push(a-b);break;}
@@ -157,6 +171,8 @@ public sealed class VirtualMachine
                 case OpCode.ShiftLeft:{var b=(int)Num(Pop());var a=(int)Num(Pop());Push(a<<b);break;}
                 case OpCode.ShiftRight:{var b=(int)Num(Pop());var a=(int)Num(Pop());Push(a>>b);break;}
                 case OpCode.LogicalNot:Push(Truthy(Pop())?0d:1d);break;
+                case OpCode.LogicalAnd:{var right=Pop();var left=Pop();Push(Truthy(left)&&Truthy(right)?1d:0d);break;}
+                case OpCode.LogicalOr:{var right=Pop();var left=Pop();Push(Truthy(left)||Truthy(right)?1d:0d);break;}
                 case OpCode.ToBoolean:Push(Truthy(Pop())?1d:0d);break;
                 case OpCode.Concat:{var right=Text(Pop());var left=Text(Pop());Push(right+left);break;}
                 case OpCode.Call:{var call=(CallSite)ins.Operand!; var args=new object?[call.ArgumentCount];for(int i=0;i<args.Length;i++)args[i]=Pop();if(call.Name=="GOTOerreur"){if(args.Length>1)throw new Exception("GOTOerreur accepts zero or one argument");if(args.Length==1)globals["TexteErreur"]=args[0];HandleGotoError();break;}if(builtins.TryInvoke(call.Name,builtinContext!,args,out var value)||TryInvokeModuleFunction(call.Name,args,out value)){if(pendingGoto is int target){pendingGoto=null;ip=target;}else Push(value);break;}throw new Exception($"unknown function {call.Name}");}
@@ -181,6 +197,7 @@ public sealed class VirtualMachine
                         if(!moduleType.Methods.TryGetValue(call.Name,out var method))throw new Exception($"unknown module method {call.Name} on {moduleInstance.TypeName}");
                         Push(method(ModuleContext(),moduleInstance.Instance,args));break;
                     }
+                    if(targetObject is ClrObjectInstance clrInstance){Push(InvokeClrMethod(clrInstance,call.Name,args));break;}
                     var receiver=targetObject as RecordValue??throw new Exception("machine call requires a troupeau instance");
                     int target;
                     if(!receiver.Methods.TryGetValue(call.Name,out target))
@@ -207,6 +224,100 @@ public sealed class VirtualMachine
             }
         }
         return "";
+    }
+    private static ClrObjectInstance CreateClrObject(Type type,IReadOnlyList<object?> args)
+    {
+        if(args.Count==0&&type==typeof(string))return new ClrObjectInstance(type,string.Empty);
+        if(args.Count==0&&type==typeof(object))return new ClrObjectInstance(type,new object());
+        if(args.Count==1&&(type.IsPrimitive||type==typeof(string)||type==typeof(decimal)))
+        {
+            if(TryConvertClrValue(args[0],type,out var scalar,out _))return new ClrObjectInstance(type,scalar!);
+            throw new Exception($"cannot convert constructor argument to CLR type {type.Name}");
+        }
+        foreach(var constructor in type.GetConstructors(System.Reflection.BindingFlags.Public|System.Reflection.BindingFlags.Instance).Where(candidate=>candidate.GetParameters().Length==args.Count))
+            if(TryPrepareClrArguments(constructor.GetParameters(),args,out var converted,out _))
+                try{return new ClrObjectInstance(type,constructor.Invoke(converted));}catch(System.Reflection.TargetInvocationException error){throw new Exception($"CLR constructor {type.Name} failed: {error.InnerException?.Message??error.Message}");}
+        if(args.Count==0&&type.IsValueType)return new ClrObjectInstance(type,Activator.CreateInstance(type)!);
+        throw new Exception($"no compatible public constructor for CLR type {type.Name} with {args.Count} argument(s)");
+    }
+    private static object? InvokeClrMethod(ClrObjectInstance target,string name,IReadOnlyList<object?> args)
+    {
+        var candidates=target.Type.GetMethods(System.Reflection.BindingFlags.Public|System.Reflection.BindingFlags.Instance)
+            .Where(method=>method.Name==name&&!method.IsSpecialName&&!method.ContainsGenericParameters&&method.GetParameters().Length==args.Count)
+            .Select(method=>{bool compatible=TryPrepareClrArguments(method.GetParameters(),args,out var converted,out int score);return(Method:method,Compatible:compatible,Arguments:converted,Score:score);})
+            .Where(candidate=>candidate.Compatible).OrderBy(candidate=>candidate.Score).ToArray();
+        if(candidates.Length==0)throw new Exception($"no compatible CLR method {target.Type.Name}@{name} with {args.Count} argument(s)");
+        try
+        {
+            var selected=candidates[0];var result=selected.Method.Invoke(target.Instance,selected.Arguments);
+            return selected.Method.ReturnType==typeof(void)?0d:WrapClrResult(result);
+        }
+        catch(System.Reflection.TargetInvocationException error){throw new Exception($"CLR method {target.Type.Name}@{name} failed: {error.InnerException?.Message??error.Message}");}
+    }
+    private static object? ReadClrMember(ClrObjectInstance target,string name)
+    {
+        var property=target.Type.GetProperty(name,System.Reflection.BindingFlags.Public|System.Reflection.BindingFlags.Instance);
+        if(property is not null&&property.GetIndexParameters().Length==0&&property.GetMethod is not null)return WrapClrResult(property.GetValue(target.Instance));
+        var field=target.Type.GetField(name,System.Reflection.BindingFlags.Public|System.Reflection.BindingFlags.Instance);
+        if(field is not null)return WrapClrResult(field.GetValue(target.Instance));
+        throw new Exception($"CLR type {target.Type.Name} has no readable property or field {name}");
+    }
+    private static void WriteClrMember(ClrObjectInstance target,string name,object? value)
+    {
+        var property=target.Type.GetProperty(name,System.Reflection.BindingFlags.Public|System.Reflection.BindingFlags.Instance);
+        if(property is not null&&property.GetIndexParameters().Length==0&&property.SetMethod is not null)
+        {
+            if(!TryConvertClrValue(value,property.PropertyType,out var converted,out _))throw new Exception($"cannot assign {Text(value)} to CLR property {name} of type {property.PropertyType.Name}");
+            property.SetValue(target.Instance,converted);return;
+        }
+        var field=target.Type.GetField(name,System.Reflection.BindingFlags.Public|System.Reflection.BindingFlags.Instance);
+        if(field is not null&&!field.IsInitOnly&&!field.IsLiteral)
+        {
+            if(!TryConvertClrValue(value,field.FieldType,out var converted,out _))throw new Exception($"cannot assign {Text(value)} to CLR field {name} of type {field.FieldType.Name}");
+            field.SetValue(target.Instance,converted);return;
+        }
+        throw new Exception($"CLR type {target.Type.Name} has no writable property or field {name}");
+    }
+    private static object? WrapClrResult(object? value)
+    {
+        if(value is null)return null;
+        var type=value.GetType();
+        if(type==typeof(string)||type==typeof(char)||type.IsPrimitive||type.IsEnum||type==typeof(decimal))return value is char character?new CharacterValue(character):value;
+        return new ClrObjectInstance(type,value);
+    }
+    private static bool TryPrepareClrArguments(System.Reflection.ParameterInfo[] parameters,IReadOnlyList<object?> args,out object?[] converted,out int score)
+    {
+        converted=new object?[args.Count];score=0;
+        if(parameters.Length!=args.Count)return false;
+        for(int i=0;i<parameters.Length;i++)
+        {
+            if(!TryConvertClrValue(args[i],parameters[i].ParameterType,out converted[i],out int itemScore))return false;
+            score+=itemScore;
+        }
+        return true;
+    }
+    private static bool TryConvertClrValue(object? value,Type targetType,out object? converted,out int score)
+    {
+        value=Dereference(value);
+        if(value is ClrObjectInstance clrValue)value=clrValue.Instance;
+        var nullable=Nullable.GetUnderlyingType(targetType);if(nullable is not null)targetType=nullable;
+        if(value is null){converted=null;score=targetType.IsValueType?int.MaxValue:0;return !targetType.IsValueType;}
+        if(targetType==value.GetType()){converted=value;score=0;return true;}
+        if(targetType.IsInstanceOfType(value)){converted=value;score=1;return true;}
+        if(value is CharacterValue character)
+        {
+            value=character.Value;
+            if(targetType==typeof(char)){converted=value;score=0;return true;}
+        }
+        try
+        {
+            if(targetType.IsEnum){converted=Enum.ToObject(targetType,Convert.ToInt64(value,CultureInfo.InvariantCulture));score=2;return true;}
+            if(targetType==typeof(string)){converted=Text(value);score=3;return true;}
+            converted=Convert.ChangeType(value,targetType,CultureInfo.InvariantCulture);score=targetType==typeof(double)&&value is double?0:1;return true;
+        }
+        catch(InvalidCastException){converted=null;score=0;return false;}
+        catch(FormatException){converted=null;score=0;return false;}
+        catch(OverflowException){converted=null;score=0;return false;}
     }
     private GotoModuleCallContext ModuleContext()=>new(writer);
     private void ExecuteNestedSource(string source)
@@ -258,6 +369,11 @@ public sealed class VirtualMachine
     private object? CreateFieldValue(RecordFieldInfo field,int depth)
     {
         if(field.ArrayDepth>0)return new TypedArrayValue(field.TypeName,field.ArrayDepth);
+        if(field.IsClrType)
+        {
+            if(!modules.TryGetClrType(field.TypeName!,out var clrType))throw new Exception($"unknown CLR type {field.TypeName}");
+            return CreateClrObject(clrType,Array.Empty<object?>());
+        }
         return field.TypeName is null?0d:CreateRecord(field.TypeName,depth);
     }
     private ReferenceValue CreateVariableReference(string name)
@@ -278,7 +394,29 @@ public sealed class VirtualMachine
         if(locals is not null){locals[name]=value;return;}
         globals[name]=value;
     }
-    private static ReferenceValue CreateMemberReference(RecordValue record,string name)=>new(()=>record.Fields.GetValueOrDefault(name)??0d,value=>record.Fields[name]=value,$"member {name}");
+    private void StoreClrVariable(ClrVariableStoreSite site,object? value)
+    {
+        if(!modules.TryGetClrType(site.TypeName,out var type))throw new Exception($"unknown CLR type {site.TypeName}");
+        if(!TryConvertClrValue(value,type,out var converted,out _))throw new Exception($"cannot assign {Text(value)} to CLR variable {site.Name} of type {type.Name}");
+        object? stored=converted is null?null:new ClrObjectInstance(type,converted);
+        if(site.IsLocal)
+        {
+            if(locals is null)throw new Exception("local CLR store used outside an ASV function");
+            locals[site.Name]=stored;
+        }
+        else StoreVariable(site.Name,stored);
+    }
+    private ReferenceValue CreateMemberReference(RecordValue record,string name)=>new(()=>record.Fields.GetValueOrDefault(name)??0d,value=>record.Fields[name]=ConvertRecordFieldValue(record,name,value),$"member {name}");
+    private object? ConvertRecordFieldValue(RecordValue record,string name,object? value)
+    {
+        if(program.RecordTypes.TryGetValue(record.TypeName,out var info)&&info.Fields.FirstOrDefault(field=>field.Name==name) is {IsClrType:true,TypeName:string typeName})
+        {
+            if(!modules.TryGetClrType(typeName,out var type))throw new Exception($"unknown CLR type {typeName}");
+            if(!TryConvertClrValue(value,type,out var converted,out _))throw new Exception($"cannot assign {Text(value)} to CLR field {name} of type {type.Name}");
+            return converted is null?null:new ClrObjectInstance(type,converted);
+        }
+        return value;
+    }
     private object? ReadIndex(object? target,object? key)
     {
         if(target is RecordValue record&&program.RecordTypes.TryGetValue(record.TypeName,out var recordInfo))
@@ -287,6 +425,11 @@ public sealed class VirtualMachine
             if((uint)memberIndex>=(uint)recordInfo.Fields.Count)throw new Exception($"property index {memberIndex} is outside troupeau {record.TypeName}");
             var field=recordInfo.Fields[memberIndex];var owner=GetFieldRecord(record,field.Name);return owner.Fields.GetValueOrDefault(field.Name)??0d;
         }
+        if(target is RecordValue anonymous&&anonymous.TypeName=="$anonymous")
+        {
+            int memberIndex=Convert.ToInt32(key,CultureInfo.InvariantCulture);
+            return (uint)memberIndex<(uint)anonymous.AnonymousFieldNames.Count?anonymous.Fields.GetValueOrDefault(anonymous.AnonymousFieldNames[memberIndex])??0d:0d;
+        }
         if(target is List<object?> array)
         {
             int index=Convert.ToInt32(key,CultureInfo.InvariantCulture);
@@ -294,6 +437,7 @@ public sealed class VirtualMachine
             if(array is TypedArrayValue)EnsureArrayIndex(array,index);
             return index<array.Count?array[index]:0d;
         }
+        if(target is ClrObjectInstance{Instance:Colonie colony}&&key is string colonyKey)return colony.GetValueOrDefault(colonyKey)??0d;
         if(target is Dictionary<string,object?> table&&key is string text)return table.GetValueOrDefault(text)??0d;
         return 0d;
     }
@@ -351,6 +495,13 @@ public sealed class VirtualMachine
             if((uint)memberIndex>=(uint)recordInfo.Fields.Count)throw new Exception($"property index {memberIndex} is outside troupeau {record.TypeName}");
             return CreateMemberReference(GetFieldRecord(record,recordInfo.Fields[memberIndex].Name),recordInfo.Fields[memberIndex].Name);
         }
+        if(target is RecordValue anonymous&&anonymous.TypeName=="$anonymous")
+        {
+            int memberIndex=Convert.ToInt32(key,CultureInfo.InvariantCulture);
+            if((uint)memberIndex>=(uint)anonymous.AnonymousFieldNames.Count)throw new Exception($"property index {memberIndex} is outside anonymous troupeau");
+            return CreateMemberReference(anonymous,anonymous.AnonymousFieldNames[memberIndex]);
+        }
+        if(target is ClrObjectInstance{Instance:Colonie colony}&&key is string colonyKey)return CreateColonieReference(colony,colonyKey);
         if(target is Dictionary<string,object?> table&&key is string text)
         {
             int index=table.Keys.ToList().IndexOf(text);return CreateHashReference(table,index);
@@ -369,6 +520,7 @@ public sealed class VirtualMachine
         string? KeyAt(){var keys=table.Keys.ToList();return index>=0&&index<keys.Count?keys[index]:null;}
         var key=KeyAt();return new ReferenceValue(()=>{var current=KeyAt();return current is not null?table.GetValueOrDefault(current):0d;},value=>{var current=KeyAt()??throw new Exception("invalid hash reference");table[current]=value;},$"hash key {key}",()=>KeyAt() is not null,key,offset=>CreateHashReference(table,index+offset));
     }
+    private static ReferenceValue CreateColonieReference(Colonie colony,string key)=>new(()=>colony.GetValueOrDefault(key)??0d,value=>colony[key]=value,$"colonie key {key}",()=>colony.ContainsKey(key),key);
     private static object? Dereference(object? value)
     {
         int depth=0;
@@ -399,7 +551,7 @@ public sealed class VirtualMachine
         }
         return value;
     }
-    private static double Num(object? v){v=Dereference(v);return v switch{CharacterValue ch=>ch.Value,ChanceValue chance=>chance.Value,_=>Convert.ToDouble(v??0d,CultureInfo.InvariantCulture)};}
+    private static double Num(object? v){v=Dereference(v);if(v is ClrObjectInstance clr)v=clr.Instance;return v switch{MachineApingouin machine=>machine.EntryPoint,CharacterValue ch=>ch.Value,ChanceValue chance=>chance.Value,_=>Convert.ToDouble(v??0d,CultureInfo.InvariantCulture)};}
     private static double ToInteger(object? value)
     {
         value=Dereference(value);
@@ -422,7 +574,7 @@ public sealed class VirtualMachine
         return digits==index||!long.TryParse(text[start..index],NumberStyles.AllowLeadingSign,CultureInfo.InvariantCulture,out long value)?0d:value;
     }
     private static bool Truthy(object? v)=>v is string s?s.Length>0:Num(v)!=0;
-    private static string Text(object? v){v=Dereference(v);return v switch{CharacterValue ch=>ch.Value.ToString(),ChanceValue chance=>chance.Value.ToString("F6",CultureInfo.InvariantCulture),_=>Convert.ToString(v,CultureInfo.InvariantCulture)??""};}
+    private static string Text(object? v){v=Dereference(v);return v switch{CharacterValue ch=>ch.Value.ToString(),ChanceValue chance=>chance.Value.ToString("F6",CultureInfo.InvariantCulture),ClrObjectInstance clr=>Convert.ToString(clr.Instance,CultureInfo.InvariantCulture)??"",_=>Convert.ToString(v,CultureInfo.InvariantCulture)??""};}
     private static void SetConsoleCursorVisible(bool visible)
     {
         if(OperatingSystem.IsBrowser()||Console.IsOutputRedirected)return;

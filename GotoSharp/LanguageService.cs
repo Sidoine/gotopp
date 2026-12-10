@@ -12,7 +12,7 @@ public static class GotoLanguageService
         "AC", "ASV", "BLOC", "FINBLOC", "TantQue", "FinTantQue", "Si", "Alors", "Sinon", "FinSi",
         "Pour", "FinPour", "Choix", "FinChoix", "troupeau", "fintroupeau", "GOTOFIN", "GOTOMODULE",
         "GOTOCHARGEMODULE", "GOTOGOTO", "GOTOCHEPA", "REGOTO", "RETOUR", "niveaugourou", "pastrespermissif",
-        "encasderreurGOTO", "entier", "chaine", "chances", "caractere", "pingouin", "bush", "zap", "enentier",
+        "encasderreurGOTO", "entier", "chaine", "chances", "caractere", "pingouin", "bush", "deubeulyou", "zap", "enentier",
         "et", "ou", "non", "inf", "sup", "diff", "eg", "infeg", "supeg", "default", "défaut"
     };
 
@@ -34,7 +34,7 @@ public static class GotoLanguageService
         try { tokens = Tokenize(source); }
         catch (Exception exception) { return new([], [ToDiagnostic(source, exception.Message)]); }
 
-        try { Compiler.Compile($"niveaugourou {Math.Clamp(guruLevel, 0, 3)}\n" + source); }
+        try { Compiler.Compile(source,initialGuruLevel:Math.Clamp(guruLevel,0,3)); }
         catch (Exception exception) { return new(tokens, [ToDiagnostic(source, exception.Message)]); }
         return new(tokens, []);
     }
@@ -54,7 +54,7 @@ public static class GotoLanguageService
             {
                 if (token.Kind == TokenKind.Label) { candidates.Add(token.Text); candidates.Add("§" + token.Text); }
                 if (token.Kind == TokenKind.Name && !Keywords.Contains(token.Text)) candidates.Add(token.Text);
-                if (token.Kind == TokenKind.Name && (token.Text == "niveaugourou" || token.Text is "entier" or "chaine" or "chances" or "pingouin" or "bush" or "caractere"))
+                if (token.Kind == TokenKind.Name && (token.Text == "niveaugourou" || token.Text is "entier" or "chaine" or "chances" or "pingouin" or "bush" or "deubeulyou" or "caractere"))
                 {
                     int next = token.Start + token.Length;
                     while (next < source.Length && char.IsWhiteSpace(source[next])) next++;
@@ -71,7 +71,9 @@ public static class GotoLanguageService
             .ToArray();
     }
 
-    public static string RenderHtml(string source)
+    public static string RenderHtml(string source) => RenderHtml(source, -1, 0);
+
+    public static string RenderHtml(string source, int errorStart, int errorLength)
     {
         ArgumentNullException.ThrowIfNull(source);
         IReadOnlyList<Token> tokens;
@@ -85,7 +87,16 @@ public static class GotoLanguageService
             if (token.Start > cursor) html.Append(WebUtility.HtmlEncode(source[cursor..token.Start]));
             var raw = source.Substring(token.Start, token.Length);
             string category = Classify(token);
-            html.Append("<span class=\"gpp-token gpp-").Append(category).Append("\">")
+            int tokenEnd = token.Start + token.Length;
+            if (errorLength > 0 && errorStart >= token.Start && errorStart + errorLength <= tokenEnd)
+            {
+                int localStart = errorStart - token.Start;
+                html.Append("<span class=\"gpp-token gpp-").Append(category).Append("\">")
+                    .Append(WebUtility.HtmlEncode(raw[..localStart]))
+                    .Append("<span class=\"gpp-error-token\">").Append(WebUtility.HtmlEncode(raw.Substring(localStart, errorLength))).Append("</span>")
+                    .Append(WebUtility.HtmlEncode(raw[(localStart + errorLength)..])).Append("</span>");
+            }
+            else html.Append("<span class=\"gpp-token gpp-").Append(category).Append("\">")
                 .Append(WebUtility.HtmlEncode(raw)).Append("</span>");
             cursor = token.Start + token.Length;
         }
@@ -112,7 +123,7 @@ public static class GotoLanguageService
     {
         int line = 1;
         var match = Regex.Match(message, @"line (\d+):");
-        if (match.Success && int.TryParse(match.Groups[1].Value, out int parsed)) line = Math.Max(1, parsed - 1);
+        if (match.Success && int.TryParse(match.Groups[1].Value, out int parsed)) line = Math.Max(1, parsed);
         int lineStart = 0;
         for (int current = 1; current < line && lineStart < source.Length; current++)
         {
@@ -122,8 +133,24 @@ public static class GotoLanguageService
         }
         int lineEnd = source.IndexOf('\n', lineStart);
         if (lineEnd < 0) lineEnd = source.Length;
-        string detail = Regex.Replace(message, @"^line \d+:\s*", "");
-        return new(line, lineStart, Math.Max(0, lineEnd - lineStart), detail);
+        string detail = Regex.Replace(message, @"^(?:GOTO\+\+: )?line \d+:\s*", "");
+        int spanStart = lineStart;
+        int spanLength = Math.Max(0, lineEnd - lineStart);
+        var unknownProperty = Regex.Match(message, @"has no property\s+([^\s,;]+)", RegexOptions.CultureInvariant);
+        if (unknownProperty.Success)
+        {
+            string symbol = unknownProperty.Groups[1].Value.Trim('`', '\'', '"');
+            int candidate = source.IndexOf(symbol, lineStart, Math.Max(0, lineEnd - lineStart), StringComparison.Ordinal);
+            if (candidate >= lineStart && candidate + symbol.Length <= lineEnd && IsIdentifierAt(source, candidate, symbol.Length))
+            { spanStart = candidate; spanLength = symbol.Length; }
+        }
+        return new(line, spanStart, spanLength, detail);
+    }
+
+    private static bool IsIdentifierAt(string source, int start, int length)
+    {
+        static bool IsIdentifierCharacter(char value) => char.IsLetterOrDigit(value) || value == '_';
+        return (start == 0 || !IsIdentifierCharacter(source[start - 1])) && (start + length >= source.Length || !IsIdentifierCharacter(source[start + length]));
     }
 }
 

@@ -10,8 +10,11 @@ internal sealed class BytecodeEmitter
     private bool insideFunction;
     private HashSet<string> functionLocals=[];
     private readonly Dictionary<string,bool> constructorTypes=new(StringComparer.Ordinal);
+    private readonly Dictionary<string,string> clrVariables=new(StringComparer.Ordinal);
+    private readonly HashSet<string> interfaceTypes=new(StringComparer.Ordinal);
     public IReadOnlyList<Instruction> Emit(ParsedProgram program)
     {
+        foreach(var declaration in program.Statements.OfType<TypeUnionDeclarationStatement>())interfaceTypes.Add(declaration.QualifiedName);
         foreach(var statement in program.Statements) EmitStatement(statement);
         instructions.Add(new(OpCode.Stop));
         return instructions;
@@ -30,6 +33,9 @@ internal sealed class BytecodeEmitter
                 if(declaration.IsZap&&declaration.Initializer is null)break;
                 if(declaration.Initializer is null)instructions.Add(new(OpCode.Constant,declaration.ArrayDepth>0?new List<object?>():declaration.Type=="chaine"?"":declaration.Type=="caractere"?new CharacterValue('\0'):0d,declaration.Line));else EmitExpression(declaration.Initializer);
                 EmitStore(declaration.Name,declaration.Line);break;
+            case AnonymousTroupeauStatement declaration:
+                instructions.Add(new(OpCode.NewAnonymousTroupeau,declaration.Properties,declaration.Line));
+                EmitStore(declaration.Name,declaration.Line);break;
             case LoadModuleStatement module: instructions.Add(new(OpCode.LoadModule,module.Name,module.Line));break;
             case StopStatement stop: instructions.Add(new(OpCode.Stop,null,stop.Line)); break;
             case FinishTaskStatement finish: instructions.Add(new(OpCode.FinishTask,null,finish.Line));break;
@@ -40,16 +46,17 @@ internal sealed class BytecodeEmitter
                 else {string skip=$"__conditional_jump_skip_{loopNumber++}";instructions.Add(new(OpCode.JumpIfFalse,new LabelReference(skip),jump.Line));instructions.Add(new(OpCode.Jump,new LabelReference(jump.Label),jump.Line));instructions.Add(new(OpCode.LabelMark,skip,jump.Line));}
                 break;
             case TypeDeclarationStatement declaration:
-                constructorTypes[declaration.Name]=declaration.HasBerger&&!declaration.IsGivre;
-                var methods=declaration.Methods.Select(method=>method with{LabelName=$"__method_{declaration.Name}_{method.Name}"}).ToArray();
-                instructions.Add(new(OpCode.TypeMetadata,new RecordTypeInfo(declaration.Name,declaration.Fields,methods,declaration.IsGivre,declaration.HasBerger?$"__method_{declaration.Name}_0{declaration.Name}":null),declaration.Line));
+                constructorTypes[declaration.QualifiedName]=declaration.HasBerger&&!declaration.IsGivre;
+                var methods=declaration.Methods.Select(method=>method with{LabelName=$"__method_{declaration.QualifiedName}_{method.Name}"}).ToArray();
+                instructions.Add(new(OpCode.TypeMetadata,new RecordTypeInfo(declaration.QualifiedName,declaration.Fields,methods,declaration.IsGivre,declaration.HasBerger?$"__method_{declaration.QualifiedName}_0{declaration.QualifiedName}":null),declaration.Line));
                 if(declaration.IsGivre&&declaration.HasBerger)
                 {
-                    instructions.Add(new(OpCode.LoadType,declaration.Name,declaration.Line));
+                    instructions.Add(new(OpCode.LoadType,declaration.QualifiedName,declaration.Line));
                     instructions.Add(new(OpCode.CallMethod,new MethodCallSite("__constructor",0),declaration.Line));
                     instructions.Add(new(OpCode.Pop,null,declaration.Line));
                 }
                 break;
+            case TypeUnionDeclarationStatement: break;
             case NewInstanceStatement instance:
                 if(instance.IsZap){instructions.Add(new(OpCode.ZapRecord,new ZapInfo(instance.TypeName,instance.VariableName),instance.Line));break;}
                 var constructorArguments=instance.ConstructorArguments??[];
@@ -71,6 +78,29 @@ internal sealed class BytecodeEmitter
                 }
                 else if(constructorArguments.Count>0)throw new Exception($"line {instance.Line}: troupeau {instance.TypeName} has no berger constructor");
                 EmitStore(instance.VariableName,instance.Line);break;
+            case ClrObjectDeclarationStatement declaration:
+                if(interfaceTypes.Contains(declaration.TypeName))
+                {
+                    if(declaration.ConstructorArguments.Count>0)throw new Exception($"line {declaration.Line}: interface {declaration.TypeName} cannot have constructor arguments");
+                    instructions.Add(new(OpCode.Constant,null,declaration.Line));EmitStore(declaration.VariableName,declaration.Line);break;
+                }
+                if(constructorTypes.ContainsKey(declaration.TypeName))
+                {
+                    instructions.Add(new(OpCode.NewRecord,declaration.TypeName,declaration.Line));
+                    if(constructorTypes[declaration.TypeName])
+                    {
+                        instructions.Add(new(OpCode.Duplicate,null,declaration.Line));
+                        foreach(var argument in declaration.ConstructorArguments)EmitExpression(argument);
+                        instructions.Add(new(OpCode.CallMethod,new MethodCallSite("__constructor",declaration.ConstructorArguments.Count),declaration.Line));
+                        instructions.Add(new(OpCode.Pop,null,declaration.Line));
+                    }
+                    else if(declaration.ConstructorArguments.Count>0)throw new Exception($"line {declaration.Line}: troupeau {declaration.TypeName} has no berger constructor");
+                    EmitStore(declaration.VariableName,declaration.Line);break;
+                }
+                foreach(var argument in declaration.ConstructorArguments)EmitExpression(argument);
+                instructions.Add(new(OpCode.NewClrObject,new ClrObjectCreationSite(declaration.TypeName,declaration.ConstructorArguments.Count),declaration.Line));
+                clrVariables[declaration.VariableName]=declaration.TypeName;
+                EmitStore(declaration.VariableName,declaration.Line);break;
             case AssignmentStatement assignment:
                 if(assignment.Target is ReferenceExpression referenceTarget)
                 {
@@ -167,7 +197,11 @@ internal sealed class BytecodeEmitter
         }
     }
     private void EmitStore(string name,int line,bool forceLocal=false)
-        =>instructions.Add(new(forceLocal||insideFunction&&functionLocals.Contains(name)?OpCode.StoreLocal:OpCode.Store,name,line));
+    {
+        bool local=forceLocal||insideFunction&&functionLocals.Contains(name);
+        if(clrVariables.TryGetValue(name,out var typeName))instructions.Add(new(OpCode.StoreClr,new ClrVariableStoreSite(name,typeName,local),line));
+        else instructions.Add(new(local?OpCode.StoreLocal:OpCode.Store,name,line));
+    }
     private static HashSet<string> CollectFunctionLocals(FunctionStatement function)
     {
         var result=new HashSet<string>(function.Parameters,StringComparer.Ordinal);
@@ -246,6 +280,10 @@ internal sealed class BytecodeEmitter
             case DuplicateExpression duplicate: instructions.Add(new(OpCode.Duplicate,null,duplicate.Line));break;
             case BabyExpression baby: instructions.Add(new(OpCode.NewBaby,null,baby.Line));break;
             case StackProgramExpression sequence: foreach(var operation in sequence.Operations)if(operation is null)instructions.Add(new(OpCode.Pop,null,sequence.Line));else EmitExpression(operation);break;
+            case StackOperatorExpression postfix:
+                if(postfix.Operator is "inf" or "sup" or "diff" or "eg" or "infeg" or "supeg")instructions.Add(new(OpCode.Compare,postfix.Operator,postfix.Line));
+                else instructions.Add(new(postfix.Operator switch {"+"=>OpCode.Add,"++"=>OpCode.SuperPlus,"-"=>OpCode.Subtract,"MULTIPLICATION" or "*"=>OpCode.Multiply,":"=>OpCode.Divide,"RESTEDELADIVISIONPAR"=>OpCode.Modulo,"|*"=>OpCode.BitwiseAnd,"|+"=>OpCode.BitwiseOr,"|<"=>OpCode.ShiftLeft,"|>"=>OpCode.ShiftRight,"_"=>OpCode.Concat,"et"=>OpCode.LogicalAnd,"ou"=>OpCode.LogicalOr,_=>throw new InvalidOperationException($"Unsupported postfix operator {postfix.Operator}")},null,postfix.Line));
+                break;
             case SecondaryStackTransferExpression transfer:
                 EmitExpression(transfer.Value);instructions.Add(new(transfer.Operation switch{"@+"=>OpCode.SecondaryPush,"@+*"=>OpCode.SecondaryPushAll,"@-"=>OpCode.SecondaryPop,"@-*"=>OpCode.SecondaryPopAll,"@:"=>OpCode.SecondaryPeek,"@:*"=>OpCode.SecondaryPeekAll,_=>throw new InvalidOperationException($"Unsupported secondary stack operation {transfer.Operation}")},null,transfer.SourceLine));break;
             case SecondaryStackReadExpression secondaryRead:
