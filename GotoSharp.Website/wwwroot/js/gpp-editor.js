@@ -1,6 +1,7 @@
 let pendingSource = null;
 let sourceSaveTimer = null;
 const sourceStorageKey = "gotopp.playground.source.v1";
+const guruLevelStorageKey = "gotopp.playground.guruLevel.v1";
 
 function flushPendingSource() {
     if (pendingSource === null) return;
@@ -12,6 +13,18 @@ function flushPendingSource() {
 window.addEventListener("pagehide", flushPendingSource);
 
 window.gotoSharpEditor = {
+    loadGuruLevel: function () {
+        try {
+            const value = Number.parseInt(localStorage.getItem(guruLevelStorageKey), 10);
+            return Number.isInteger(value) && value >= 0 && value <= 3 ? value : null;
+        }
+        catch { return null; }
+    },
+    saveGuruLevel: function (level) {
+        if (!Number.isInteger(level) || level < 0 || level > 3) return;
+        try { localStorage.setItem(guruLevelStorageKey, String(level)); }
+        catch { /* Storage can be unavailable; the current selection still works. */ }
+    },
     loadSource: function () {
         try { return localStorage.getItem(sourceStorageKey); }
         catch { return null; }

@@ -103,6 +103,28 @@ if(predefinedOutput.ToString()!="421target")
 }
 Console.WriteLine("PASS: predefined colonie hash table and machine opcode reference");
 
+var pingouinUnionSource="pingouin entier=*(12)\npingouin chance=?1,5\npingouin texte=«ok»\ncolonie! table\npingouin hachage=table\nmachineapingouin! machine\nmachine=%cible\npingouin etiquette=machine\nbebepingouin! bebe\nbebe=BEBEPINGOUIN\npingouin reference=bebe\nGOTOPRINTDUTEXTE(bebe@Description)\nGOTOFIN\n§cible GOTOFIN\n";
+using var pingouinUnionOutput=new StringWriter(CultureInfo.InvariantCulture);
+new VirtualMachine(Compiler.Compile(pingouinUnionSource),pingouinUnionOutput).Run();
+if(pingouinUnionOutput.ToString()!="baby penguin")
+{
+    Console.Error.WriteLine($"A CLR baby reference should retain its reference behavior: [{pingouinUnionOutput}]");return 1;
+}
+Compiler.Compile("pingouin logique=*(1) eg *(1)\n",initialGuruLevel:0);
+try
+{
+    Compiler.Compile("troupeau Autre\nfintroupeau\nAutre instance\npingouin valeur\nvaleur=instance\n");
+    Console.Error.WriteLine("Expected pingouin union to reject a user troupeau not listed among its built-in alternatives");return 1;
+}
+catch(Exception error) when(error.Message.Contains("cannot assign Autre to valeur of type pingouin",StringComparison.Ordinal)) { }
+try
+{
+    Compiler.Compile("entier! cible\npingouin source=«texte»\ncible=source\n");
+    Console.Error.WriteLine("Expected a pingouin union to be rejected where a specific CLR alternative is required");return 1;
+}
+catch(Exception error) when(error.Message.Contains("cannot assign pingouin to cible of type entier",StringComparison.Ordinal)) { }
+Console.WriteLine("PASS: pingouin is the union of built-in values, machine labels, colonies, and baby references");
+
 var testRoot=Path.GetFullPath(Path.Combine(AppContext.BaseDirectory,"../../../../.."));
 var defaultsProject=GotoProjectFile.Load(Path.Combine(testRoot,"tests/projects/default-discovery/majeur.yml"));
 if(defaultsProject.EntryPoint!=Path.GetFullPath(Path.Combine(testRoot,"tests/projects/default-discovery/majeur.gpp"))||defaultsProject.NiveauGourou!=3||defaultsProject.Version!="pi")
@@ -236,6 +258,32 @@ try
 }
 catch(Exception error) when(error.Message.Contains("no property priveAlpha",StringComparison.Ordinal)) { }
 Console.WriteLine("PASS: type unions generate structural interfaces, including interface operands");
+var compositionSource=File.ReadAllText(Path.Combine(testRoot,"tests/cases/type_composition.gpp"));
+using var compositionOutput=new StringWriter(CultureInfo.InvariantCulture);
+new VirtualMachine(Compiler.Compile(compositionSource),compositionOutput).Run();
+if(compositionOutput.ToString()!="37ok9x"){Console.Error.WriteLine($"Class composition did not retain both same-name methods: [{compositionOutput}]");return 1;}
+foreach(var (compositionInvalidSource,expected) in new[]
+{
+    ("troupeau B\nfintroupeau\ntroupeau C\nfintroupeau\nI=B ou C\nA=I et B\n","I is an interface"),
+    ("troupeau B\nfintroupeau\ntroupeau C\nfintroupeau\nI=B ou C\nA=B et I\n","I is an interface"),
+    ("troupeau Un\nfintroupeau\ntroupeau Deux\nfintroupeau\ntroupeau B\nUn valeur\nfintroupeau\ntroupeau C\nDeux valeur\nfintroupeau\nA=B et C\n","conflicting property valeur")
+})
+{
+    try{Compiler.Compile(compositionInvalidSource);Console.Error.WriteLine($"Expected `et` type composition to reject [{expected}]");return 1;}
+    catch(Exception error) when(error.Message.Contains(expected,StringComparison.Ordinal)) { }
+}
+Console.WriteLine("PASS: `et` creates a class with distinct inherited method identities and rejects interfaces/conflicts");
+foreach(var (overloadSource,expected) in new[]
+{
+    ("troupeau X\nfintroupeau\nX item\nanswer=%choose(item)\nGOTOFIN\n§choose:ASV(value zap entier)\nREGOTO *(1)\nAPLUS\n§choose:ASV(value zap chaine)\nREGOTO *(2)\nAPLUS\n","no overload of function choose accepts these argument types"),
+    ("answer=%choose(*(1))\nGOTOFIN\n§choose:ASV(value zap entier)\nREGOTO *(1)\nAPLUS\n§choose:ASV(other)\nREGOTO *(2)\nAPLUS\n","ambiguous call to function choose"),
+    ("troupeau X\npingouin valeur\nmachineapingouins Set\nfintroupeau\nX item\nitem@Set(*(1))\nGOTOFIN\n§Set:ASV(value zap entier):X\nvaleur=value\nAPLUS\n§Set:ASV(other):X\nvaleur=other\nAPLUS\n","ambiguous method X@Set")
+})
+{
+    try{Compiler.Compile(overloadSource);Console.Error.WriteLine($"Expected overload resolution error containing [{expected}]");return 1;}
+    catch(Exception error) when(error.Message.Contains(expected,StringComparison.Ordinal)) { }
+}
+Console.WriteLine("PASS: overload resolution rejects incompatible and ambiguous calls");
 
 foreach (var (typeErrorSource, expected) in new[]
 {
@@ -243,6 +291,7 @@ foreach (var (typeErrorSource, expected) in new[]
     ("niveaugourou 2\ntroupeau Item\nmachineapingouins Act\nfintroupeau\nItem item\nitem@missing()\n", "no method or callable property missing"),
     ("niveaugourou 2\ntroupeau Item\nmachineapingouins Act\nfintroupeau\nItem item\nitem@Act(*(1))\nGOTOFIN\n§Act:ASV():Item\nAPLUS\n", "has no overload with 1 argument(s)"),
     ("niveaugourou 2\ntroupeau Item\nfintroupeau\ntroupeau Other\nfintroupeau\nItem item\nOther other\nitem=other\n", "cannot assign Other to item of type Item")
+    ,("niveaugourou 2\ntroupeau Alpha\nfintroupeau\ntroupeau Beta\nfintroupeau\nCommun = Alpha ou Beta\nCommun direct\n", "interface")
 })
 {
     try
@@ -348,6 +397,25 @@ if(qualifiedClrOutput.ToString()!="namespaced")
     return 1;
 }
 Console.WriteLine("PASS: fully qualified CLR type names are accepted");
+try
+{
+    Compiler.Compile("result=%needsInteger(«bad»)\nGOTOFIN\n§needsInteger:ASV(value zap entier)\nREGOTO &value\nAPLUS\n");
+    Console.Error.WriteLine("Expected a typed ASV parameter to reject a statically incompatible argument");return 1;
+}
+catch(Exception error) when(error.Message.Contains("cannot assign chaine to parameter value",StringComparison.Ordinal)) { }
+try
+{
+    Compiler.Compile("troupeau Compte\npingouin valeur\nberger:ASV(initial zap entier)\nvaleur=initial\nAPLUS\nfintroupeau\nCompte c = BEBE Compte(«bad»)\n");
+    Console.Error.WriteLine("Expected a typed inline berger parameter to reject an incompatible argument");return 1;
+}
+catch(Exception error) when(error.Message.Contains("cannot assign chaine to parameter initial",StringComparison.Ordinal)) { }
+try
+{
+    Compiler.Compile("troupeau Compte\npingouin valeur\nmachineapingouin:ASV(ajout zap entier)\nvaleur=ajout\nAPLUS\nfintroupeau\nCompte c\nc@machineapingouin(«bad»)\n");
+    Console.Error.WriteLine("Expected a typed inline machineapingouin parameter to reject an incompatible argument");return 1;
+}
+catch(Exception error) when(error.Message.Contains("cannot assign chaine to parameter ajout",StringComparison.Ordinal)) { }
+Console.WriteLine("PASS: zap-typed parameters reject statically incompatible calls at compile time");
 Compiler.Compile("BaseClr ! parent\nDerivedClr ! child\nparent=child\n", clrTypes);
 Console.WriteLine("PASS: CLR-derived instances are assignable to registered base classes");
 
@@ -368,6 +436,39 @@ foreach (var (clrErrorSource, expected) in new[]
     catch (Exception error) when (error.Message.Contains(expected, StringComparison.Ordinal)) { }
 }
 Console.WriteLine("PASS: invalid CLR members, argument types, and property assignments fail at compile time");
+
+var typeTestSource="troupeau Personne\npingouin nom\npingouin age\nfintroupeau\ncolonie! candidat\ncandidat[«nom»]=«Ada»\ncandidat[«age»]=*(37)\ncandidat[«extra»]=«ignore»\nGOTOZAP Personne candidat\nGOTOPRINTDUTEXTE(candidat@nom)\ncandidat@age=*(38)\nPAZ\nGOTOPRINTDUTEXTE(candidat[«age»])\n";
+using var typeTestOutput=new StringWriter(CultureInfo.InvariantCulture);
+new VirtualMachine(Compiler.Compile(typeTestSource),typeTestOutput).Run();
+if(typeTestOutput.ToString()!="Ada38")
+{
+    Console.Error.WriteLine($"GOTOZAP structural colony test failed: [{typeTestOutput}]");return 1;
+}
+var failedTypeTestSource="troupeau Personne\npingouin nom\npingouin age\nfintroupeau\ncolonie! candidat\ncandidat[«nom»]=«Ada»\nGOTOZAP Personne candidat\nGOTOPRINTDUTEXTE(«incorrect» )\nPAZ\nGOTOPRINTDUTEXTE(«ok» )\n";
+using var failedTypeTestOutput=new StringWriter(CultureInfo.InvariantCulture);
+new VirtualMachine(Compiler.Compile(failedTypeTestSource),failedTypeTestOutput).Run();
+if(failedTypeTestOutput.ToString()!="ok")
+{
+    Console.Error.WriteLine($"GOTOZAP should skip a colony missing a required field: [{failedTypeTestOutput}]");return 1;
+}
+Console.WriteLine("PASS: GOTOZAP narrows colonies to troupeau types and skips incomplete colonies");
+
+clrTypes.RegisterClrType<InteropContract>("InteropContract");
+var clrTypeTestSource="InteropDerived! instance\nGOTOZAP InteropBase! instance\nGOTOPRINTDUTEXTE(«base» )\nPAZ\nGOTOZAP InteropContract! instance\nGOTOPRINTDUTEXTE(instance@Value)\nPAZ\n";
+using var clrTypeTestOutput=new StringWriter(CultureInfo.InvariantCulture);
+new VirtualMachine(Compiler.Compile(clrTypeTestSource,clrTypes),clrTypeTestOutput,modules:clrTypes).Run();
+if(clrTypeTestOutput.ToString()!="base7")
+{
+    Console.Error.WriteLine($"GOTOZAP CLR base/interface test failed: [{clrTypeTestOutput}]");return 1;
+}
+var failedClrTypeTestSource="InteropDerived! instance\nGOTOZAP CompteurClr! instance\nGOTOPRINTDUTEXTE(«incorrect» )\nPAZ\nGOTOPRINTDUTEXTE(«ok» )\n";
+using var failedClrTypeTestOutput=new StringWriter(CultureInfo.InvariantCulture);
+new VirtualMachine(Compiler.Compile(failedClrTypeTestSource,clrTypes),failedClrTypeTestOutput,modules:clrTypes).Run();
+if(failedClrTypeTestOutput.ToString()!="ok")
+{
+    Console.Error.WriteLine($"GOTOZAP should skip a value that does not match the CLR type: [{failedClrTypeTestOutput}]");return 1;
+}
+Console.WriteLine("PASS: GOTOZAP checks CLR inheritance and interfaces");
 return 0;
 
 sealed class Counter { public int Value { get; set; } }
@@ -385,4 +486,5 @@ public struct InteropPoint
 }
 
 public class InteropBase { }
-public sealed class InteropDerived : InteropBase { }
+public interface InteropContract { int Value { get; } }
+public sealed class InteropDerived : InteropBase,InteropContract { public int Value=>7; }

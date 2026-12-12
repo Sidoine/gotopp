@@ -1,0 +1,18 @@
+result=%double(*(4))
+GOTOPRINTDUTEXTE(&result)
+troupeau Compte
+pingouin valeur
+berger:ASV(initial zap entier)
+valeur=initial
+APLUS
+machineapingouin:ASV(ajout zap entier)
+valeur=+&ajout
+APLUS
+fintroupeau
+Compte c = BEBE Compte(*(5))
+c@machineapingouin(*(3))
+GOTOPRINTDUTEXTE(&c@valeur)
+GOTOFIN
+§double:ASV(x zap entier)
+REGOTO &x + &x
+APLUS

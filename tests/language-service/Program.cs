@@ -8,6 +8,8 @@ static void Require(bool value, string message)
 const string valid = "GOTO commentaire\n#! commentaire bloc !#\n§debut\nGOTOPRINTDUTEXTE(«Salut» )";
 var analysis = GotoLanguageService.Analyze(valid);
 Require(analysis.Diagnostics.Count == 0, "valid source must have no diagnostics");
+var bebeKeyword=GotoLanguageService.Analyze("BEBE AutreType");
+Require(bebeKeyword.Tokens.First(token=>token.Text=="BEBE").Kind=="keyword", "BEBE must be highlighted as a language keyword");
 var label = analysis.Tokens.Single(token => token.Kind == "label");
 Require(valid.Substring(label.Start, label.Length) == "§debut", "label token offsets must include its sigil");
 var text = analysis.Tokens.Single(token => token.Kind == "string");

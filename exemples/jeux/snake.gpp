@@ -110,7 +110,7 @@ GOTOPASMALIN %Clavier
 	AUTOGOTOZ } &y inf *(0) { / y=+&hauteur
 	AUTOGOTOZ } &y supeg &hauteur { / y=-&hauteur
 	%Afficher(&x &y «<>»)
-	entier coll
+	pingouin coll
 	coll=%Collision(&x &y)
 	Pousse(Serpent $ tab(&x &y))
 	GOTOMULTIPLE &coll

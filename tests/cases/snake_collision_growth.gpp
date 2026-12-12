@@ -12,7 +12,7 @@ entier x
 entier y
 x=*(16)
 y=*(10)
-entier coll
+pingouin coll
 coll=%Collision(&x &y)
 Pousse(Serpent $ tab(&x $ &y))
 GOTOMULTIPLE &coll

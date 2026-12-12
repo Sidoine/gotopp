@@ -1,0 +1,35 @@
+troupeau AutreType
+pingouin valeur
+berger
+fintroupeau
+troupeau AutreTypeDeux
+pingouin valeur
+fintroupeau
+troupeau DefaultType
+pingouin valeur
+fintroupeau
+troupeau MultiType
+pingouin valeur
+berger
+fintroupeau
+Commun = AutreType ou AutreTypeDeux
+§0AutreType:ASV(v):AutreType
+    valeur=&v
+APLUS
+§0MultiType:ASV(a b):MultiType
+    valeur=&a+&b
+APLUS
+Commun resultat = *(2) BEBE AutreType()
+GOTOPRINTDUTEXTE(&resultat@valeur)
+dynamic = BEBE AutreType(*(3))
+GOTOPRINTDUTEXTE(&dynamic@valeur)
+MultiType plusieursAvant = *(4) *(5) BEBE MultiType()
+GOTOPRINTDUTEXTE(&plusieursAvant@valeur)
+MultiType plusieursDedans = BEBE MultiType(*(2) *(3))
+GOTOPRINTDUTEXTE(&plusieursDedans@valeur)
+DefaultType sansParentheses = BEBE DefaultType
+GOTOPRINTDUTEXTE(&sansParentheses@valeur)
+DefaultType avecParentheses = BEBE DefaultType()
+GOTOPRINTDUTEXTE(&avecParentheses@valeur)
+DefaultType sansParenthesesPourType = BEBE DefaultType
+GOTOPRINTDUTEXTE(&sansParenthesesPourType@valeur)

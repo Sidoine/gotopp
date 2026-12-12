@@ -1,0 +1,12 @@
+troupeau Definition
+pingouin a
+berger:ASV
+    a = *(1)
+APLUS
+machineapingouin:ASV(b)
+    a = &b
+APLUS
+fintroupeau
+Definition instance
+instance@machineapingouin(*(9))
+GOTOPRINTDUTEXTE(&instance@a)

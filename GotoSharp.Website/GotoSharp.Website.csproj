@@ -12,7 +12,7 @@
     <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" Version="10.0.15" />
     <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.DevServer" Version="10.0.15" PrivateAssets="all" />
     <PackageReference Include="Markdig" Version="1.6.0" />
-    <EmbeddedResource Include="../doc/markdown/*.md" Exclude="../doc/markdown/README.md" LogicalName="GotoSharp.Website.Documentation.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="../doc/markdown/**/*.md" Exclude="../doc/markdown/README.md" LogicalName="GotoSharp.Website.Documentation.%(RecursiveDir)%(Filename)%(Extension)" />
     <EmbeddedResource Include="Content/actualites.fr.xml" LogicalName="GotoSharp.Website.Actualites.fr.xml" WithCulture="false" />
   </ItemGroup>
 

@@ -1,0 +1,38 @@
+<div class="docs-nav-node">
+    <div class="docs-nav-item">
+        <NavLink href="@($"/documentation/{Node.Route}")"
+                 Match="NavLinkMatch.All"
+                 @onclick="OnTitleClick">@Node.Title</NavLink>
+        @if (Node.Children.Count > 0)
+        {
+            <button type="button"
+                    class="docs-nav-toggle"
+                    aria-label="@(isExpanded ? $"Replier {Node.Title}" : $"Déplier {Node.Title}")"
+                    aria-expanded="@isExpanded"
+                    aria-controls="@ChildrenId"
+                    @onclick="ToggleChildren">
+                <span aria-hidden="true">›</span>
+            </button>
+        }
+    </div>
+    @if (Node.Children.Count > 0 && isExpanded)
+    {
+        <div class="docs-nav-children" id="@ChildrenId">
+            @foreach (var child in Node.Children)
+            {
+                <DocumentationTreeNode Node="child" />
+            }
+        </div>
+    }
+</div>
+
+@code {
+    [Parameter, EditorRequired] public DocumentationNavigationItem Node { get; set; } = null!;
+
+    private bool isExpanded;
+    private string ChildrenId => $"docs-nav-{Node.Route.Replace('/', '-')}-children";
+
+    private void ToggleChildren() => isExpanded = !isExpanded;
+
+    private void OnTitleClick() => isExpanded = Node.Children.Count > 0 && !isExpanded;
+}

@@ -1,0 +1,9 @@
+GOTOPRINTDUTEXTE(%presenter(*(12)))
+GOTOPRINTDUTEXTE(%presenter(«texte»))
+GOTOFIN
+§presenter:ASV(value zap entier)
+REGOTO «entier»
+APLUS
+§presenter:ASV(value zap chaine)
+REGOTO «chaine»
+APLUS

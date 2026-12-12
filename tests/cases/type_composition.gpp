@@ -1,0 +1,41 @@
+troupeau B
+pingouin deB
+    berger:ASV(initial zap entier)
+    deB=initial
+    APLUS
+machineapingouins Afficher
+fintroupeau
+troupeau C
+pingouin deC
+machineapingouins Afficher
+fintroupeau
+A = B et C
+A valeur = BEBE A(*(3))
+GOTOPRINTDUTEXTE(&valeur@deB)
+valeur@Afficher(*(7))
+valeur@Afficher(«ok»)
+GOTOPRINTDUTEXTE(&valeur@deB)
+GOTOPRINTDUTEXTE(&valeur@deC)
+troupeau Overloaded
+pingouin integerValue
+pingouin stringValue
+machineapingouins Set
+fintroupeau
+Overloaded overloaded
+overloaded@Set(*(9))
+overloaded@Set(«x»)
+GOTOPRINTDUTEXTE(&overloaded@integerValue)
+GOTOPRINTDUTEXTE(&overloaded@stringValue)
+GOTOFIN
+§Afficher:ASV(contenu zap entier):B
+deB=contenu
+APLUS
+§Afficher:ASV(contenu zap chaine):C
+deC=contenu
+APLUS
+§Set:ASV(value zap entier):Overloaded
+integerValue=value
+APLUS
+§Set:ASV(value zap chaine):Overloaded
+stringValue=value
+APLUS

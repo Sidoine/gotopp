@@ -18,7 +18,7 @@
         </div>
         <label class="level-control">
             <span>Niveau gourou</span>
-            <select @bind="GuruLevel" aria-label="Niveau gourou">
+            <select value="@GuruLevel" @onchange="GuruLevelChanged" aria-label="Niveau gourou">
                 <option value="0">0 · sans limite</option>
                 <option value="1">1 · débutant</option>
                 <option value="2">2 · intermédiaire</option>
@@ -146,6 +146,11 @@
     {
         if (!firstRender) return;
         await JS.InvokeVoidAsync("gotoSharpEditor.attach", editor);
+        var savedGuruLevel=await JS.InvokeAsync<int?>("gotoSharpEditor.loadGuruLevel");
+        if(savedGuruLevel is >= 0 and <= 3)
+        {
+            GuruLevel=savedGuruLevel.Value;
+        }
         var savedSource=await JS.InvokeAsync<string?>("gotoSharpEditor.loadSource");
         if(savedSource is not null)
         {
@@ -158,6 +163,13 @@
     {
         Source=args.Value?.ToString()??string.Empty;
         await JS.InvokeVoidAsync("gotoSharpEditor.saveSource",Source);
+    }
+
+    private async Task GuruLevelChanged(ChangeEventArgs args)
+    {
+        if(!int.TryParse(args.Value?.ToString(),NumberStyles.Integer,CultureInfo.InvariantCulture,out var level)||level is < 0 or > 3)return;
+        GuruLevel=level;
+        await JS.InvokeVoidAsync("gotoSharpEditor.saveGuruLevel",GuruLevel);
     }
 
     private async Task InsertCompletion(string value) => await JS.InvokeVoidAsync("gotoSharpEditor.insertAtCaret", editor, value);

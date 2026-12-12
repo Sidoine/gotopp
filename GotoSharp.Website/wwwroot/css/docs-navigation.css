@@ -1,0 +1,10 @@
+.docs-sidebar a{display:block}
+.docs-nav-item{display:flex;align-items:center;gap:4px}
+.docs-nav-item>a{flex:1;min-width:0}
+.docs-nav-toggle{display:grid;place-items:center;flex:none;width:24px;height:24px;padding:0;border:0;border-radius:4px;background:transparent;color:inherit;cursor:pointer}
+.docs-nav-toggle:hover{background:#ffffff12}
+.docs-nav-toggle:focus-visible{outline:2px solid currentColor;outline-offset:1px}
+.docs-nav-toggle span{display:block;font-size:18px;line-height:1;transition:transform .15s ease}
+.docs-nav-toggle[aria-expanded="true"] span{transform:rotate(90deg)}
+.docs-nav-children{margin:2px 0 5px 12px;padding-left:8px;border-left:1px solid #ffffff14}
+.docs-nav-children a{padding-top:6px;padding-bottom:6px;font-size:10px}

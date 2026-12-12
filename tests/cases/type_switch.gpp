@@ -1,0 +1,18 @@
+troupeau TypeUn
+    pingouin p
+fintroupeau
+troupeau TypeDeux
+    pingouin q
+fintroupeau
+TypeUn a
+a@p=*(7)
+GOTOZAPMULTIPLE a
+?TypeUn?
+    GOTOPRINTDUTEXTE(«un»)
+    arret
+?TypeDeux?
+    GOTOPRINTDUTEXTE(«deux»)
+    arret
+?défaut?
+    GOTOPRINTDUTEXTE(«aucun»)
+FINGOTOZAPMULTIPLE

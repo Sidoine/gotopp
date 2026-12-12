@@ -1,4 +1,4 @@
 niveaugourou 0
 a=tab(*(5) *(6))
-x=a<*(0)> * dup
+x=a<*(0)> MULTIPLICATION a<*(0)>
 GOTOPRINTDUTEXTE(&x)

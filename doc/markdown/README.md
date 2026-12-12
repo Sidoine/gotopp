@@ -1,18 +1,13 @@
 # Documentation GOTO++
 
-Les guides de syntaxe viennent de `doc/src/`; la référence des fonctions et modules natifs est générée depuis les blocs `/*AIDE ... */` du code actuellement supporté.
+Les fichiers Markdown de ce dossier sont la source de référence du manuel. La référence du code natif est générée depuis les blocs `/*AIDE ... */` du code actuellement supporté.
 
 - [Introduction](introduction.md)
-- [Grammaire et langage](grammaire.md)
-- [Types prédéfinis](types.md)
+- [Grammaire et langage](grammaire/index.md)
 - [Utilisation et lancement](utilisation.md)
-- [Mots-clefs](motsclefs.md)
-- [Opérateurs](operateurs.md)
-- [Variables prédéfinies](variables.md)
-- [Instructions du code machine](code-machine.md)
-- [Informations techniques](technique.md)
 - [Interpréteur en ligne de commande](ligne-de-commande.md)
-- [Fonctions et modules natifs](reference-modules-natifs.md)
 - [Projets GOTO++](projets.md)
+- [Référence](reference/index.md)
+- [Informations techniques](technique/index.md)
 
-Ce script régénère les pages Markdown UTF-8 et la référence native du code courant.
+Ce script régénère la référence native et les pages par catégorie depuis les fichiers Markdown.

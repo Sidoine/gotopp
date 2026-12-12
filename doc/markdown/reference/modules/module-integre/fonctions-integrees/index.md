@@ -1,0 +1,58 @@
+# Fonctions intégrées
+
+Fonctions et méthodes documentées dans le code courant.
+
+- [`ENTRETONTEXTE`](entretontexte.md) — Lit une ligne de texte sur l'entrée standard.
+- [`ENTRETONTEXTEFURTIF`](entretontextefurtif.md) — Lit une ligne de texte sur l'entrée standard.
+- [`BEGUEBEGUE`](beguebegue.md) — Répète une chaîne le nombre de fois demandé.
+- [`tab`](tab.md) — Crée un tableau contenant tous les paramètres de l'appel.
+- [`BOITEAPINGOUINS`](boiteapingouins.md) — Alias historique de tab, crée un tableau à partir des paramètres.
+- [`PremierPingouin`](premierpingouin.md) — Renvoie une référence vers le premier élément d'un tableau ou hachage.
+- [`GOTOPRINT`](gotoprint.md) — Affiche la dernière valeur affectée et termine par un retour à la ligne.
+- [`GOTOPRINTDUTEXTE`](gotoprintdutexte.md) — Affiche ses paramètres sans retour à la ligne, dans l'ordre de consommation de la pile.
+- [`BigCrunch`](bigcrunch.md) — Attend la fin d'une tâche parallèle.
+- [`GOTOCHEPA`](gotochepa.md) — Effectue un saut probabiliste sans adresse de retour.
+- [`GOTOGOTO`](gotogoto.md) — Effectue un saut probabiliste avec adresse de retour exploitable par REGOTO.
+- [`INITIALISATION`](initialisation.md) — Initialise toutes les références reçues avec une valeur aléatoire entre 0 et 100.
+- [`OUQUILESTLETEXTE`](ouquilestletexte.md) — Recherche une chaîne ou expression régulière et renvoie la position à partir de 1, ou 0.
+- [`bananasplit`](bananasplit.md) — Sépare un texte en tableau à partir d'une chaîne ou expression régulière.
+- [`Chomp`](chomp-a1697d.md) — Supprime tous les retours à la ligne à la fin d'une chaîne.
+- [`chomp`](chomp-6775b5.md) — Alias historique de Chomp, supprime les retours à la ligne à la fin d'une chaîne.
+- [`NombreDeLettres`](nombredelettres.md) — Renvoie la longueur d'une chaîne.
+- [`LeCaracNumero`](lecaracnumero.md) — Renvoie le caractère à la position indiquée, à partir de 1.
+- [`PrendsUnMorceau`](prendsunmorceau.md) — Extrait une portion de chaîne entre deux positions, la fin étant exclue.
+- [`ORDRALPHABETIX`](ordralphabetix.md) — Compare deux chaînes selon l'ordre ordinal Unicode.
+- [`Marijuana`](marijuana.md) — Joint les éléments d'un tableau en les séparant par une chaîne.
+- [`Rxmplacxr`](rxmplacxr.md) — Remplace le premier motif, ou toutes ses occurrences si l'expression porte le modificateur g.
+- [`Pousse`](pousse.md) — Ajoute un élément à la fin d'un tableau.
+- [`Plop`](plop.md) — Retire et renvoie le dernier élément d'un tableau.
+- [`MetsDessous`](metsdessous.md) — Ajoute un élément au début d'un tableau.
+- [`EnleveDessous`](enlevedessous.md) — Retire et renvoie le premier élément d'un tableau.
+- [`EnleveMilieu`](enlevemilieu.md) — Retire et renvoie un élément d'un tableau à l'indice donné.
+- [`Carotte`](carotte.md) — Renvoie la racine carrée d'un nombre.
+- [`CentMegaWatts`](centmegawatts.md) — Élève un nombre à la puissance d'un autre.
+- [`tOUTeNpLUS`](toutenplus.md) — Renvoie la valeur absolue d'un nombre.
+- [`DODO`](dodo.md) — Suspend l'exécution pendant un nombre de millisecondes.
+- [`ENTREUNNOMBRE`](entreunnombre.md) — Lit un entier sur l'entrée standard; un texte invalide renvoie zéro.
+- [`MontrerCurseur`](montrercurseur.md) — Affiche ou cache le curseur texte (sans effet si la sortie n'est pas un terminal).
+- [`TapeUneTouche`](tapeunetouche.md) — Attend une touche et renvoie sa valeur; les flèches ont des valeurs négatives dédiées.
+- [`gotoXY`](gotoxy.md) — Déplace le curseur texte (sans effet si la sortie n'est pas un terminal).
+- [`CouleurTexte`](couleurtexte.md) — Change la couleur du texte et du fond quand la console le permet.
+- [`NettoyerEcran`](nettoyerecran.md) — Efface l'écran si la sortie est une console interactive.
+- [`InfosConsole`](infosconsole.md) — Écrit la largeur et la hauteur de la console dans un tableau.
+- [`ProtegeonsLaNature`](protegeonslanature.md) — Renvoie la valeur d'une variable d'environnement.
+- [`RepCourant`](repcourant.md) — Renvoie le chemin relatif du répertoire courant.
+- [`RepParent`](repparent.md) — Renvoie le chemin du répertoire parent.
+- [`ConcatRep`](concatrep.md) — Assemble un chemin et un nom de sous-répertoire ou fichier.
+- [`Quelleheureestil`](quelleheureestil.md) — Renvoie la date actuelle au format UNIX.
+- [`TexteDate`](textedate.md) — Formate une date UNIX en texte lisible en UTC.
+- [`DateFichierEnDate`](datefichierendate.md) — Convertit une date de fichier au format UNIX. Cette conversion est sans effet sur .NET.
+- [`DateIncomprehensible`](dateincomprehensible.md) — Convertit des composantes de date locale en secondes UNIX.
+- [`ETTelephone`](ettelephone.md) — Renvoie le répertoire de données utilisateur de GOTO++ et crée le sous-répertoire demandé.
+- [`GOTODOS`](gotodos.md) — Exécute une commande système et renvoie son code de sortie.
+- [`boum`](boum.md) — Provoque volontairement une erreur d'exécution.
+- [`nombreCHEPA`](nombrechepa.md) — Renvoie le nombre d'appels de fonctions actuellement imbriqués.
+- [`Markov`](markov.md) — Remplace la première occurrence d'un motif à caractères variables et saute à l'étiquette fournie.
+- [`GOTODANSTEXTE`](gotodanstexte.md) — Compile et exécute une chaîne contenant du code GOTO++.
+- [`GOTOerreur`](gotoerreur.md) — Lève une erreur GOTO++ et la transmet au gestionnaire encasderreurGOTO le plus proche.
+- [`ChoisisUnEntier`](choisisunentier.md) — Choisit un indice d'après les poids des éléments d'un tableau.

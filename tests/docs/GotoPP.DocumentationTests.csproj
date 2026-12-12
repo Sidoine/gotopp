@@ -6,6 +6,6 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
   <ItemGroup>
-    <ProjectReference Include="../../GotoSharp/GotoSharp.csproj" />
+    <ProjectReference Include="../../GotoSharp.Core/GotoSharp.Core.csproj" />
   </ItemGroup>
 </Project>

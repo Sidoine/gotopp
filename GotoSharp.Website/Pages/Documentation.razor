@@ -1,7 +1,8 @@
 @page "/documentation"
-@page "/documentation/{Slug}"
+@page "/documentation/{**Slug}"
 @using Markdig
 @using GotoPP
+@using System.Text.RegularExpressions
 
 <PageTitle>@PageTitleText — Documentation GOTO++</PageTitle>
 
@@ -15,9 +16,9 @@
     <div class="docs-layout">
         <aside class="docs-sidebar" aria-label="Sommaire de la documentation">
             <p>GUIDES & RÉFÉRENCES</p>
-            @foreach (var section in Sections)
+            @foreach (var item in Navigation)
             {
-                <NavLink href="@($"/documentation/{section.Slug}")" Match="NavLinkMatch.All">@section.Title</NavLink>
+                <DocumentationTreeNode Node="item" />
             }
         </aside>
         <article class="docs-article">
@@ -41,64 +42,237 @@
 
 @code {
     [Parameter] public string? Slug { get; set; }
+    private const string ResourcePrefix = "GotoSharp.Website.Documentation.";
     private string Html { get; set; } = string.Empty;
     private string LoadError { get; set; } = string.Empty;
     private bool isLoading = true;
     private string CurrentFile = "introduction.md";
     private string PageTitleText = "Introduction";
-
-    private static readonly (string Slug, string Title, string File)[] Sections =
-    [
-        ("introduction", "Introduction", "introduction.md"),
-        ("grammaire", "Grammaire et langage", "grammaire.md"),
-        ("types", "Types prédéfinis", "types.md"),
-        ("utilisation", "Utilisation et lancement", "utilisation.md"),
-        ("motsclefs", "Mots-clefs", "motsclefs.md"),
-        ("operateurs", "Opérateurs", "operateurs.md"),
-        ("variables", "Variables prédéfinies", "variables.md"),
-        ("code-machine", "Instructions du code machine", "code-machine.md"),
-        ("technique", "Informations techniques", "technique.md"),
-        ("ligne-de-commande", "Interpréteur en ligne de commande", "ligne-de-commande.md"),
-        ("reference-modules-natifs", "Fonctions et modules natifs", "reference-modules-natifs.md"),
-        ("projets", "Projets GOTO++", "projets.md")
-    ];
+    private DocumentationPage? currentPage;
+    private readonly Dictionary<string, DocumentationPage> pages = new(StringComparer.OrdinalIgnoreCase);
+    private IReadOnlyList<DocumentationNavigationItem> Navigation { get; set; } = [];
 
     protected override async Task OnParametersSetAsync()
     {
         isLoading = true;
         LoadError = string.Empty;
-        var page = Sections.FirstOrDefault(section => section.Slug == (Slug ?? "introduction"));
-        if (page.Slug is null)
+        if (pages.Count == 0)
+        {
+            try
+            {
+                await LoadPagesAsync();
+                Navigation = BuildNavigation(pages.Values);
+            }
+            catch (Exception exception)
+            {
+                LoadError = $"Impossible de charger l’index de la documentation : {exception.Message}";
+                isLoading = false;
+                return;
+            }
+        }
+
+        string route = NormalizeRoute(Slug ?? "introduction");
+        if (!pages.TryGetValue(route, out currentPage))
         {
             LoadError = $"La page « {Slug} » n’existe pas.";
             isLoading = false;
             return;
         }
-        CurrentFile = page.File;
-        PageTitleText = page.Title;
+
+        CurrentFile = currentPage.RelativePath;
+        PageTitleText = currentPage.Title;
         try
         {
-            await using var documentStream = typeof(Documentation).Assembly.GetManifestResourceStream($"GotoSharp.Website.Documentation.{page.File}")
-                ?? throw new FileNotFoundException($"Le document {page.File} n’est pas embarqué dans le site.");
-            using var reader = new StreamReader(documentStream);
-            var markdown = await reader.ReadToEndAsync();
-            var pipeline = new Markdig.MarkdownPipelineBuilder().UseAdvancedExtensions().DisableHtml().Build();
-            Html = Markdig.Markdown.ToHtml(markdown, pipeline);
-            Html = System.Text.RegularExpressions.Regex.Replace(Html,
-                "<pre><code class=\\\"language-(?:gotopp|gpp)\\\">([\\s\\S]*?)</code></pre>", match =>
-                "<pre class=\\\"gpp-code-block\\\"><code class=\\\"language-gotopp\\\">" + GotoLanguageService.RenderHtml(System.Net.WebUtility.HtmlDecode(match.Groups[1].Value)) + "</code></pre>",
-                System.Text.RegularExpressions.RegexOptions.IgnoreCase);
-            Html = System.Text.RegularExpressions.Regex.Replace(Html, "href=\\\"([^\\\"]+)\\.md(?:#([^\\\"]*))?\\\"", match =>
-            {
-                var target = Path.GetFileNameWithoutExtension(match.Groups[1].Value);
-                var targetPage = Sections.FirstOrDefault(section => section.Slug == target || Path.GetFileNameWithoutExtension(section.File) == target);
-                return targetPage.Slug is null ? match.Value : $"href=\"/documentation/{targetPage.Slug}{(match.Groups[2].Success ? $"#{match.Groups[2].Value}" : string.Empty)}\"";
-            }, System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+            var pipeline = new MarkdownPipelineBuilder().UseAdvancedExtensions().DisableHtml().Build();
+            Html = Markdown.ToHtml(currentPage.Markdown, pipeline);
+            Html = RegexReplaceCode(Html);
+            Html = RewriteMarkdownLinks(Html, currentPage);
         }
         catch (Exception exception)
         {
-            LoadError = $"Impossible de charger {page.File} : {exception.Message}";
+            LoadError = $"Impossible de charger {currentPage.RelativePath} : {exception.Message}";
         }
         isLoading = false;
     }
+
+    private async Task LoadPagesAsync()
+    {
+        var assembly = typeof(Documentation).Assembly;
+        var resources = assembly.GetManifestResourceNames()
+            .Where(name => name.StartsWith(ResourcePrefix, StringComparison.Ordinal) && name.EndsWith(".md", StringComparison.OrdinalIgnoreCase))
+            .Order(StringComparer.Ordinal);
+        foreach (var resource in resources)
+        {
+            string relativePath = ResourcePath(resource[ResourcePrefix.Length..]);
+            if (relativePath.Equals("README.md", StringComparison.OrdinalIgnoreCase)) continue;
+            await using var stream = assembly.GetManifestResourceStream(resource) ?? throw new FileNotFoundException($"Le document {relativePath} n’est pas embarqué dans le site.");
+            using var reader = new StreamReader(stream);
+            string markdown = await reader.ReadToEndAsync();
+            string title = Regex.Match(markdown, "(?m)^#\\s+(.+?)\\s*$").Groups[1].Value.Trim();
+            if (string.IsNullOrEmpty(title)) title = Path.GetFileNameWithoutExtension(relativePath);
+            string route = RouteFor(relativePath);
+            pages.Add(route, new DocumentationPage(relativePath, route, title, markdown));
+        }
+        if (pages.Count == 0) throw new InvalidDataException("Aucune page Markdown n’est embarquée.");
+    }
+
+    private static string ResourcePath(string resourceSuffix)
+    {
+        string suffix = resourceSuffix.Replace('\\', '/');
+        if (suffix.Contains('/')) return suffix;
+        if (!suffix.EndsWith(".md", StringComparison.OrdinalIgnoreCase)) return suffix;
+        string stem = suffix[..^3];
+        return stem.Contains('.') ? stem.Replace('.', '/') + ".md" : suffix;
+    }
+
+    private static string RouteFor(string relativePath)
+    {
+        string route = relativePath[..^3];
+        if (route.EndsWith("/index", StringComparison.OrdinalIgnoreCase)) route = route[..^6];
+        return NormalizeRoute(route);
+    }
+
+    private static string NormalizeRoute(string route) => route.Trim('/').Replace('\\', '/').ToLowerInvariant();
+
+    private static IReadOnlyList<DocumentationNavigationItem> BuildNavigation(IEnumerable<DocumentationPage> sourcePages)
+    {
+        var items = new List<DocumentationNavigationItem>();
+        var rootPages = sourcePages.Where(page => !page.RelativePath.Contains('/')).OrderBy(page => RootOrder(page.Route)).ThenBy(page => page.Title, StringComparer.CurrentCultureIgnoreCase);
+        foreach (var page in rootPages)
+        {
+            // These guides belong to the Utilisation section in the navigation,
+            // while their Markdown files stay at the documentation root.
+            if (page.Route is "ligne-de-commande" or "projets") continue;
+            items.Add(new DocumentationNavigationItem { Title = page.Title, Route = page.Route, Order = RootOrder(page.Route) });
+        }
+
+        var folders = new Dictionary<string, DocumentationNavigationItem>(StringComparer.OrdinalIgnoreCase);
+        foreach (var page in sourcePages.Where(page => page.RelativePath.Contains('/')).OrderBy(page => page.RelativePath, StringComparer.OrdinalIgnoreCase))
+        {
+            string[] parts = page.RelativePath.Split('/');
+            string route = string.Empty;
+            var parentItems = items;
+            for (int i = 0; i < parts.Length - 1; i++)
+            {
+                string folder = parts[i];
+                route = string.IsNullOrEmpty(route) ? folder : route + "/" + folder;
+                if (!folders.TryGetValue(route, out var node))
+                {
+                    node = new DocumentationNavigationItem { Title = Humanize(folder), Route = route, Order = NavigationOrder(route) };
+                    folders.Add(route, node);
+                    parentItems.Add(node);
+                }
+                parentItems = node.Children;
+            }
+            if (Path.GetFileName(page.RelativePath).Equals("index.md", StringComparison.OrdinalIgnoreCase))
+            {
+                if (folders.TryGetValue(route, out var folderNode))
+                {
+                    folderNode.Title = page.Title;
+                    folderNode.Route = page.Route;
+                    folderNode.Order = NavigationOrder(page.Route);
+                }
+                else parentItems.Add(new DocumentationNavigationItem { Title = page.Title, Route = page.Route, Order = NavigationOrder(page.Route) });
+            }
+            else parentItems.Add(new DocumentationNavigationItem { Title = page.Title, Route = page.Route, Order = NavigationOrder(page.Route) });
+        }
+        var usageSection = items.FirstOrDefault(item => item.Route == "utilisation");
+        if (usageSection is not null)
+        {
+            foreach (var route in new[] { "ligne-de-commande", "projets" })
+            {
+                var page = sourcePages.FirstOrDefault(candidate => candidate.Route == route);
+                if (page is not null)
+                    usageSection.Children.Add(new DocumentationNavigationItem { Title = page.Title, Route = page.Route, Order = route == "ligne-de-commande" ? 10 : 20 });
+            }
+        }
+
+        Sort(items);
+        return items;
+    }
+
+    private static void Sort(List<DocumentationNavigationItem> items)
+    {
+        items.Sort((left, right) => left.Order != right.Order ? left.Order.CompareTo(right.Order) : StringComparer.CurrentCultureIgnoreCase.Compare(left.Title, right.Title));
+        foreach (var item in items) Sort(item.Children);
+    }
+
+    private static int RootOrder(string route) => route switch
+    {
+        "introduction" => 0,
+        "grammaire" => 10,
+        "utilisation" => 30,
+        "ligne-de-commande" => 40,
+        "projets" => 50,
+        "reference" => 10000,
+        "technique" => 11000,
+        _ => 1000
+    };
+
+    // Grammaire et langage suit l'ordre pédagogique de son index et de ses groupes,
+    // qui n'est pas alphabétique. Les autres pages gardent le tri par titre.
+    private static int NavigationOrder(string route) => route.ToLowerInvariant() switch
+    {
+        "grammaire" => 10,
+        "grammaire/presentation" => 10,
+        "grammaire/notions-de-base" => 20,
+        "grammaire/types" => 30,
+        "grammaire/types/variables-dynamiques-et-variables-typees" => 10,
+        "grammaire/types/entiers" => 20,
+        "grammaire/types/chances" => 30,
+        "grammaire/types/caractere" => 40,
+        "grammaire/types/caractere-de-controle" => 50,
+        "grammaire/types/chaine-de-caracteres" => 60,
+        "grammaire/etiquettes" => 40,
+        "grammaire/troupeaux" => 50,
+        "grammaire/troupeaux/troupeaux-de-pingouins-anonymes" => 10,
+        "grammaire/troupeaux/troupeaux-de-pingouins-declares" => 20,
+        "grammaire/troupeaux/troupeau-anonyme-de-troupeaux-declares" => 30,
+        "grammaire/troupeaux/machines-a-pingouins" => 40,
+        "grammaire/troupeaux/derivation-de-troupeau" => 50,
+        "grammaire/troupeaux/berger" => 60,
+        "grammaire/troupeaux/pingouins-givre" => 70,
+        "grammaire/troupeaux/tables-de-hachage" => 80,
+        "grammaire/troupeaux/interfaces-communes" => 90,
+        "grammaire/les-modules" => 60,
+        "grammaire/trucs-avances" => 70,
+        "grammaire/trucs-avances/probabilite-de-sauter-une-ligne" => 10,
+        "grammaire/trucs-avances/changement-de-type-de-troupeau" => 20,
+        "grammaire/trucs-avances/numero-d-une-propriete" => 30,
+        "grammaire/trucs-avances/machins-en-vrac" => 40,
+        "grammaire/trucs-avances/constantes-bush" => 50,
+        "grammaire/expressions-regulieres" => 80,
+        "grammaire/expressions-regulieres/creation" => 10,
+        "grammaire/expressions-regulieres/utilisation" => 20,
+        "grammaire/expressions-regulieres/syntaxe" => 30,
+        _ => 1000
+    };
+
+    private static string Humanize(string text) => string.Join(' ', text.Split('-', StringSplitOptions.RemoveEmptyEntries).Select(part => char.ToUpperInvariant(part[0]) + part[1..]));
+
+    private static string RegexReplaceCode(string html) => Regex.Replace(html,
+        "<pre><code class=\\\"language-(?:gotopp|gpp)\\\">([\\s\\S]*?)</code></pre>", match =>
+            "<pre class=\\\"gpp-code-block\\\"><code class=\\\"language-gotopp\\\">" + GotoLanguageService.RenderHtml(System.Net.WebUtility.HtmlDecode(match.Groups[1].Value)) + "</code></pre>",
+        RegexOptions.IgnoreCase);
+
+    private string RewriteMarkdownLinks(string html, DocumentationPage page) => Regex.Replace(html, "href=\\\"([^\\\"]+)\\.md(?:#([^\\\"]*))?\\\"", match =>
+    {
+        string targetPath = ResolveRelativePath(page.RelativePath, match.Groups[1].Value + ".md");
+        var target = pages.Values.FirstOrDefault(candidate => candidate.RelativePath.Equals(targetPath, StringComparison.OrdinalIgnoreCase));
+        return target is null ? match.Value : $"href=\"/documentation/{target.Route}{(match.Groups[2].Success ? $"#{match.Groups[2].Value}" : string.Empty)}\"";
+    }, RegexOptions.IgnoreCase);
+
+    private static string ResolveRelativePath(string currentFile, string target)
+    {
+        var parts = currentFile[..Math.Max(0, currentFile.LastIndexOf('/') + 1)].Split('/', StringSplitOptions.RemoveEmptyEntries).ToList();
+        foreach (var part in target.Replace('\\', '/').Split('/', StringSplitOptions.RemoveEmptyEntries))
+        {
+            if (part == ".") continue;
+            if (part == "..") { if (parts.Count > 0) parts.RemoveAt(parts.Count - 1); continue; }
+            parts.Add(part);
+        }
+        return string.Join('/', parts);
+    }
+
+    private sealed record DocumentationPage(string RelativePath, string Route, string Title, string Markdown);
 }

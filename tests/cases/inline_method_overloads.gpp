@@ -1,0 +1,15 @@
+troupeau InlineOverloaded
+pingouin nombre
+pingouin texte
+machineapingouin:ASV(valeur zap entier)
+nombre=valeur
+APLUS
+machineapingouin:ASV(valeur zap chaine)
+texte=valeur
+APLUS
+fintroupeau
+InlineOverloaded instance
+instance@machineapingouin(*(2))
+instance@machineapingouin(«z»)
+GOTOPRINTDUTEXTE(&instance@nombre)
+GOTOPRINTDUTEXTE(&instance@texte)
